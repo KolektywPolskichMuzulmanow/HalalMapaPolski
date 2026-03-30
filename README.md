@@ -24,9 +24,7 @@ iOS:
 
 Android:
 
-**EN** Currently we are doing closed testing. If you want to help us with testing, please join using the [link](https://docs.google.com/forms/d/e/1FAIpQLSd-YU-aKWvsn8uvIBkPqEYa-G1KlPz42AbqW0vw-549r2tFgw/viewform)
-
-**PL** Obecnie prowadzimy zamknięte testy. Jeżeli chcesz nam pomóc, proszę dołącz używając [linku](https://docs.google.com/forms/d/e/1FAIpQLSd-YU-aKWvsn8uvIBkPqEYa-G1KlPz42AbqW0vw-549r2tFgw/viewform)
+[![Get it on Google Play](https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg)](https://play.google.com/store/apps/details?id=pl.kolektywmuzulmanow.halalmapapolski)
 
 ## Current version / Obecna wersja 
 
