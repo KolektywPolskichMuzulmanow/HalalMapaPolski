@@ -15,7 +15,7 @@ void main() {
     // Corrected, localised app name (006 FR-001).
     expect(find.text('Halal Mapa Polski'), findsWidgets);
     expect(find.textContaining('Polskie'), findsNothing);
-    expect(find.textContaining('Wersja 1.1.0'), findsOneWidget);
+    expect(find.textContaining('Wersja 1.0.0'), findsOneWidget);
     expect(find.text('Strona internetowa'), findsOneWidget);
     expect(find.text('Regulamin'), findsOneWidget);
     expect(find.text('Licencje open-source'), findsOneWidget);

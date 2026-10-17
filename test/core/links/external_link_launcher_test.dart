@@ -21,7 +21,7 @@ void main() {
     });
 
     test('AppInfo.version is the launch version string', () {
-      expect(AppInfo.version, '1.1.0');
+      expect(AppInfo.version, '1.0.0');
     });
   });
 

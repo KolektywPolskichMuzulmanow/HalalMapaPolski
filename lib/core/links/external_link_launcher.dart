@@ -32,7 +32,7 @@ final externalLinkLauncherProvider =
 /// `package_info_plus` dependency); wiring to package metadata is deferred
 /// (spec §5). Shown verbatim per the design ("v 1.0.0").
 abstract final class AppInfo {
-  static const version = '1.1.0';
+  static const version = '1.0.0';
 
   const AppInfo._();
 }
