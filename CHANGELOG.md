@@ -24,8 +24,8 @@ Client feedback release (spec `specs/006-shops-and-rebrand/`, ADR-001).
 
 - **The app is called "Halal Mapa Polski"** (English "Halal Map Poland",
   Arabic "خريطة حلال بولندا") everywhere it shows its name.
-- **Splash**: the client's own loading-screen artwork, static, sharp at every
-  screen density, and identical between the system launch screen and the
+- **Splash**: the client's own loading-screen artwork, rendered from their
+  design file, static, sharp on modern phones, and identical between the system launch screen and the
   app (Android 12+ starts with the plum background and the map mark). It
   stays up at least 1.5 s on first launch and 0.8 s afterwards.
 - **New look**: one Helvetica-style typeface (TeX Gyre Heros) with Noto Sans
