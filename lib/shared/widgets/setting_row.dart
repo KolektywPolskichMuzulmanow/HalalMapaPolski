@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 
-import 'pressable_scale.dart';
+import 'tappable.dart';
 
 /// Trailing affordance for a [SettingRow].
 enum SettingRowTrailing {
@@ -64,9 +64,9 @@ class SettingRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final tileColor = accent
-        ? HmpColors.umber600.withValues(alpha: 0.12)
-        : const Color(0x0D261713);
-    final glyphColor = accent ? HmpColors.umber600 : HmpColors.cocoa800;
+        ? HmpColors.mauve600.withValues(alpha: 0.12)
+        : const Color(0x0D2A2021);
+    final glyphColor = accent ? HmpColors.mauve600 : HmpColors.plum800;
 
     final reduceMotion = MediaQuery.of(context).disableAnimations;
 
@@ -78,7 +78,7 @@ class SettingRow extends StatelessWidget {
       hint: trailing == SettingRowTrailing.external
           ? _externalHint(context)
           : null,
-      child: PressableScale(
+      child: Tappable(
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: HmpSpacing.minTapTarget),
@@ -109,8 +109,8 @@ class SettingRow extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: labelFontFamily ?? HmpFonts.ui,
                         fontSize: labelFontFamily == HmpFonts.arabic ? 16 : 14,
-                        fontWeight: FontWeight.w600,
-                        color: HmpColors.cocoa900,
+                        fontWeight: FontWeight.w700,
+                        color: HmpColors.plum900,
                       ),
                     ),
                     if (sub != null) ...[
@@ -120,7 +120,7 @@ class SettingRow extends StatelessWidget {
                         style: const TextStyle(
                           fontFamily: HmpFonts.ui,
                           fontSize: 11.5,
-                          color: HmpColors.cocoa700,
+                          color: HmpColors.plum700,
                         ),
                       ),
                     ],
@@ -135,7 +135,7 @@ class SettingRow extends StatelessWidget {
                   style: const TextStyle(
                     fontFamily: HmpFonts.ui,
                     fontSize: 12,
-                    color: HmpColors.cocoa700,
+                    color: HmpColors.plum700,
                   ),
                 ),
               ],
@@ -181,14 +181,14 @@ class _Trailing extends StatelessWidget {
         return Icon(
           isRtl ? Icons.chevron_left : Icons.chevron_right,
           size: 20,
-          color: HmpColors.cocoa700,
+          color: HmpColors.plum700,
         );
       case SettingRowTrailing.external:
         // 45° "open external" arrow, umber — points up-and-outward (↗ LTR / ↖ RTL).
         return Icon(
           isRtl ? Icons.north_west : Icons.north_east,
           size: 18,
-          color: HmpColors.umber600,
+          color: HmpColors.mauve600,
         );
       case SettingRowTrailing.radio:
         return _Radio(selected: selected, reduceMotion: reduceMotion);
@@ -217,7 +217,7 @@ class _Radio extends StatelessWidget {
         color: selected ? HmpColors.verify : Colors.transparent,
         border: selected
             ? null
-            : Border.all(color: const Color(0x2E261713), width: 1.5),
+            : Border.all(color: const Color(0x2E2A2021), width: 1.5),
       ),
       child: selected
           ? const Icon(Icons.check, size: 14, color: Colors.white)

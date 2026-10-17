@@ -90,7 +90,6 @@ class MapMarkerLayer extends ConsumerWidget {
                 category: place.category,
                 size: _pinSize,
                 selected: place.id == selectedId,
-                dropDelay: Duration(milliseconds: index * 60),
               ),
             ),
           ),

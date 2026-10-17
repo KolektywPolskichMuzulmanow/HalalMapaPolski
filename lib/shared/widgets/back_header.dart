@@ -45,24 +45,23 @@ class BackHeader extends StatelessWidget {
               children: [
                 if (kicker != null)
                   Text(
-                    kicker!.toUpperCase(),
+                    kicker!,
                     style: const TextStyle(
                       fontFamily: HmpFonts.ui,
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      letterSpacing: HmpType.kickerSpread * 12,
-                      color: HmpColors.umber600,
+                      color: HmpColors.mauve600,
                     ),
                   ),
                 if (kicker != null) const SizedBox(height: 2),
                 Text(
                   title,
                   style: const TextStyle(
-                    fontFamily: HmpFonts.display,
+                    fontFamily: HmpFonts.ui,
                     fontSize: 24,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: FontWeight.w700,
                     height: 1.1,
-                    color: HmpColors.cocoa900,
+                    color: HmpColors.plum900,
                   ),
                 ),
               ],
@@ -95,13 +94,13 @@ class _BackTile extends StatelessWidget {
           decoration: BoxDecoration(
             color: HmpColors.parchment.withValues(alpha: 0.85),
             borderRadius: BorderRadius.circular(HmpRadii.iconSm),
-            border: Border.all(color: const Color(0x0D261713)),
+            border: Border.all(color: const Color(0x0D2A2021)),
           ),
           // Chevron points back: left in LTR, right in RTL.
           child: Icon(
             isRtl ? Icons.chevron_right : Icons.chevron_left,
             size: 22,
-            color: HmpColors.cocoa800,
+            color: HmpColors.plum800,
           ),
         ),
       ),

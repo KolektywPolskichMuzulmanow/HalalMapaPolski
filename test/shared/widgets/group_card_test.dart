@@ -33,7 +33,7 @@ void main() {
     expect(find.byType(Divider), findsNothing);
   });
 
-  testWidgets('renders the uppercase section label when provided',
+  testWidgets('renders the section label as written when provided',
       (tester) async {
     await tester.pumpWidget(
       _wrap(
@@ -43,6 +43,6 @@ void main() {
         ),
       ),
     );
-    expect(find.text('PREFERENCJE'), findsOneWidget);
+    expect(find.text('Preferencje'), findsOneWidget); // 006: no uppercase
   });
 }

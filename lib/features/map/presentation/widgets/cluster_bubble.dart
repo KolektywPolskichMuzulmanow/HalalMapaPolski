@@ -18,12 +18,12 @@ class ClusterBubble extends StatelessWidget {
       height: diameter,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: HmpColors.cocoa800,
+        color: HmpColors.plum800,
         shape: BoxShape.circle,
         border: Border.all(color: HmpColors.cream50, width: 3),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x80261713),
+            color: Color(0x802A2021),
             blurRadius: 22,
             offset: Offset(0, 8),
             spreadRadius: -8,

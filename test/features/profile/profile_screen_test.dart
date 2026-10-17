@@ -12,10 +12,10 @@ void main() {
       (tester) async {
     await pumpProfile(tester);
 
-    // Section labels for all three groups (uppercased by GroupCard).
-    expect(find.text('PREFERENCJE'), findsOneWidget);
-    expect(find.text('SPOŁECZNOŚĆ'), findsOneWidget);
-    expect(find.text('INFORMACJE'), findsOneWidget);
+    // Section labels for all three groups (sentence case since 006 FR-017).
+    expect(find.text('Preferencje'), findsOneWidget);
+    expect(find.text('Społeczność'), findsOneWidget);
+    expect(find.text('Informacje'), findsOneWidget);
     expect(find.byType(GroupCard), findsNWidgets(3));
 
     // Profile title (tab root, no back chevron).

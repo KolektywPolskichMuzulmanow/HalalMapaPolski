@@ -43,10 +43,10 @@ class FilterSheet extends ConsumerWidget {
                   child: Text(
                     l10n.mapFiltersTitle,
                     style: const TextStyle(
-                      fontFamily: HmpFonts.display,
-                      fontWeight: FontWeight.w500,
+                      fontFamily: HmpFonts.ui,
+                      fontWeight: FontWeight.w700,
                       fontSize: 20,
-                      color: HmpColors.cocoa900,
+                      color: HmpColors.plum900,
                     ),
                   ),
                 ),
@@ -58,7 +58,7 @@ class FilterSheet extends ConsumerWidget {
                       style: const TextStyle(
                         fontFamily: HmpFonts.ui,
                         fontWeight: FontWeight.w700,
-                        color: HmpColors.umber600,
+                        color: HmpColors.mauve600,
                       ),
                     ),
                   ),
@@ -79,9 +79,9 @@ class FilterSheet extends ConsumerWidget {
                     selectedColor: c.color.withValues(alpha: 0.18),
                     labelStyle: const TextStyle(
                       fontFamily: HmpFonts.ui,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w700,
                       fontSize: 13,
-                      color: HmpColors.cocoa800,
+                      color: HmpColors.plum800,
                     ),
                     shape: const StadiumBorder(),
                   ),

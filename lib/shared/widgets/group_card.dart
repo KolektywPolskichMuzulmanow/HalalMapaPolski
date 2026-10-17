@@ -25,7 +25,7 @@ class GroupCard extends StatelessWidget {
           const Divider(
             height: 1,
             thickness: 1,
-            color: Color(0x0D261713),
+            color: Color(0x0D2A2021),
             indent: 14,
             endIndent: 14,
           ),
@@ -44,13 +44,13 @@ class GroupCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(8, 0, 0, 8),
               child: Text(
-                sectionLabel!.toUpperCase(),
+                sectionLabel!,
                 style: const TextStyle(
                   fontFamily: HmpFonts.ui,
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.5,
-                  color: HmpColors.umber600,
+                  color: HmpColors.mauve600,
                 ),
               ),
             ),
@@ -58,7 +58,7 @@ class GroupCard extends StatelessWidget {
             decoration: BoxDecoration(
               color: HmpColors.parchment.withValues(alpha: 0.85),
               borderRadius: BorderRadius.circular(HmpRadii.cardCompact),
-              border: Border.all(color: const Color(0x0D261713)),
+              border: Border.all(color: const Color(0x0D2A2021)),
               boxShadow: HmpShadows.card,
             ),
             child: ClipRRect(

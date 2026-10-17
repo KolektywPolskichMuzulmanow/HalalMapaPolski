@@ -12,11 +12,11 @@ class HomeHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     const titleBase = TextStyle(
-      fontFamily: HmpFonts.display,
-      fontWeight: FontWeight.w500,
+      fontFamily: HmpFonts.ui,
+      fontWeight: FontWeight.w700,
       fontSize: HmpType.homeH1,
       height: 1.12,
-      color: HmpColors.cocoa900,
+      color: HmpColors.plum900,
     );
 
     return Padding(
@@ -36,8 +36,7 @@ class HomeHeader extends StatelessWidget {
                 TextSpan(
                   text: l10n.homeH1Accent,
                   style: const TextStyle(
-                    fontStyle: FontStyle.italic,
-                    color: HmpColors.umber600,
+                    color: HmpColors.mauve600,
                   ),
                 ),
                 TextSpan(text: l10n.homeH1After),
@@ -52,7 +51,7 @@ class HomeHeader extends StatelessWidget {
               fontFamily: HmpFonts.ui,
               fontWeight: FontWeight.w400,
               fontSize: HmpType.tiny,
-              color: HmpColors.cocoa700,
+              color: HmpColors.plum700,
             ),
           ),
         ],

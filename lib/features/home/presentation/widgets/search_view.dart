@@ -4,14 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:go_router/go_router.dart';
+import 'package:halal_map_polskie/core/links/open_external_link.dart';
 import 'package:halal_map_polskie/core/places/domain/category.dart';
 import 'package:halal_map_polskie/core/places/domain/place.dart';
 import 'package:halal_map_polskie/core/places/presentation/category_style.dart';
 import 'package:halal_map_polskie/core/routing/app_router.dart';
+import 'package:halal_map_polskie/core/shops/domain/shop.dart';
+import 'package:halal_map_polskie/core/shops/presentation/shop_row.dart';
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
-import 'package:halal_map_polskie/shared/widgets/fade_rise_in.dart';
-import 'package:halal_map_polskie/shared/widgets/pressable_scale.dart';
+import 'package:halal_map_polskie/shared/widgets/tappable.dart';
 
 import '../state/home_notifier.dart';
 import '../state/search_notifier.dart';
@@ -21,7 +23,7 @@ import 'home_header.dart';
 /// a dimmed header peek, a focused field with native caret, and a suggestions
 /// panel with three groups — Ostatnie (recent), Podpowiedzi (live place
 /// matches), Kategorie (category shortcuts). Dock stays mounted (this renders
-/// inside the Home tab body). Reduced motion disables the entrance animation.
+/// inside the Home tab body).
 class SearchView extends ConsumerStatefulWidget {
   const SearchView({super.key});
 
@@ -29,13 +31,9 @@ class SearchView extends ConsumerStatefulWidget {
   ConsumerState<SearchView> createState() => _SearchViewState();
 }
 
-class _SearchViewState extends ConsumerState<SearchView>
-    with TickerProviderStateMixin, EntranceController<SearchView> {
+class _SearchViewState extends ConsumerState<SearchView> {
   late final TextEditingController _controller;
   late final FocusNode _focusNode;
-
-  @override
-  Duration get entranceDuration => const Duration(milliseconds: 520);
 
   @override
   void initState() {
@@ -70,6 +68,12 @@ class _SearchViewState extends ConsumerState<SearchView>
     _close();
   }
 
+  void _openShop(Shop shop) {
+    ref.read(recentSearchesProvider.notifier).add(_controller.text);
+    openExternalUri(context, ref, shop.uri);
+    _close();
+  }
+
   void _selectCategory(Category category) {
     ref.read(selectedCategoryProvider.notifier).select(category);
     _close();
@@ -82,19 +86,9 @@ class _SearchViewState extends ConsumerState<SearchView>
     final suggestions = ref.watch(searchSuggestionsProvider);
     final categories = ref.watch(availableCategoriesProvider);
     final query = ref.watch(searchQueryProvider);
-
-    // Build the ordered list of animated rows for the stagger.
-    var rowIndex = 0;
-    Widget staggered(Widget child) {
-      final i = rowIndex++;
-      final start = (i * 0.06).clamp(0.0, 0.6);
-      return FadeRiseIn(
-        controller: entrance,
-        start: start,
-        end: (start + 0.4).clamp(0.0, 1.0),
-        child: child,
-      );
-    }
+    final shops = ref.watch(searchShopSuggestionsProvider);
+    final shopsUnavailable = ref.watch(shopSearchUnavailableProvider);
+    final hasQuery = query.trim().isNotEmpty;
 
     return SafeArea(
       bottom: false,
@@ -132,34 +126,56 @@ class _SearchViewState extends ConsumerState<SearchView>
                 padding: const EdgeInsetsDirectional.fromSTEB(20, 6, 20, 24),
                 children: [
                   if (recents.isNotEmpty) ...[
-                    staggered(_GroupLabel(l10n.searchGroupRecent)),
+                    _GroupLabel(l10n.searchGroupRecent),
                     for (final q in recents)
-                      staggered(
-                        _RecentRow(
-                          query: q,
-                          refillLabel: l10n.searchRefill,
-                          onTap: () => _refill(q),
-                        ),
+                      _RecentRow(
+                        query: q,
+                        refillLabel: l10n.searchRefill,
+                        onTap: () => _refill(q),
                       ),
                   ],
-                  staggered(_GroupLabel(l10n.searchGroupSuggestions)),
-                  if (query.trim().isNotEmpty && suggestions.isEmpty)
-                    staggered(_EmptyResults(l10n.searchNoResults))
+                  _GroupLabel(l10n.searchGroupSuggestions),
+                  // "No results" only when neither places nor shops match
+                  // and the shop lists are not merely unavailable (006 FR-032).
+                  if (hasQuery &&
+                      suggestions.isEmpty &&
+                      shops.isEmpty &&
+                      !shopsUnavailable)
+                    _EmptyResults(l10n.searchNoResults)
                   else
                     for (var i = 0; i < suggestions.length; i++)
-                      staggered(
-                        _SuggestionRow(
-                          place: suggestions[i],
-                          showDivider: i > 0,
-                          onTap: () => _openPlace(suggestions[i]),
+                      _SuggestionRow(
+                        place: suggestions[i],
+                        showDivider: i > 0,
+                        onTap: () => _openPlace(suggestions[i]),
+                      ),
+                  // Online shops below the (unchanged) place results.
+                  if (hasQuery && shops.isNotEmpty) ...[
+                    _GroupLabel(l10n.searchGroupShops),
+                    for (final shop in shops)
+                      ShopRow(
+                        shop: shop,
+                        showSectionLabel: true,
+                        padding: const EdgeInsetsDirectional.symmetric(
+                          vertical: 10,
+                        ),
+                        onTap: () => _openShop(shop),
+                      ),
+                  ] else if (hasQuery && shopsUnavailable)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 14),
+                      child: Text(
+                        l10n.searchShopsUnavailable,
+                        style: const TextStyle(
+                          fontSize: HmpType.meta,
+                          color: HmpColors.muted,
                         ),
                       ),
-                  staggered(_GroupLabel(l10n.searchGroupCategories)),
-                  staggered(
-                    _CategoryWrap(
-                      categories: categories,
-                      onSelected: _selectCategory,
                     ),
+                  _GroupLabel(l10n.searchGroupCategories),
+                  _CategoryWrap(
+                    categories: categories,
+                    onSelected: _selectCategory,
                   ),
                 ],
               ),
@@ -197,10 +213,10 @@ class _ActiveField extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(HmpRadii.search),
-        border: Border.all(color: HmpColors.cocoa800, width: 2),
+        border: Border.all(color: HmpColors.plum800, width: 2),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x38261713),
+            color: Color(0x382A2021),
             blurRadius: 28,
             offset: Offset(0, 12),
             spreadRadius: -10,
@@ -209,7 +225,7 @@ class _ActiveField extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(Icons.search, size: 20, color: HmpColors.cocoa800),
+          const Icon(Icons.search, size: 20, color: HmpColors.plum800),
           const SizedBox(width: 10),
           Expanded(
             child: TextField(
@@ -219,12 +235,12 @@ class _ActiveField extends StatelessWidget {
               onChanged: onChanged,
               onSubmitted: onSubmitted,
               textInputAction: TextInputAction.search,
-              cursorColor: HmpColors.cocoa800,
+              cursorColor: HmpColors.plum800,
               cursorWidth: 2,
               style: const TextStyle(
                 fontFamily: HmpFonts.ui,
                 fontSize: 15,
-                color: HmpColors.cocoa900,
+                color: HmpColors.plum900,
               ),
               decoration: InputDecoration(
                 isCollapsed: true,
@@ -246,7 +262,7 @@ class _ActiveField extends StatelessWidget {
                 fontFamily: HmpFonts.ui,
                 fontWeight: FontWeight.w700,
                 fontSize: 13,
-                color: HmpColors.cocoa800,
+                color: HmpColors.plum800,
               ),
             ),
           ),
@@ -265,13 +281,13 @@ class _GroupLabel extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 14, 4, 6),
       child: Text(
-        text.toUpperCase(),
+        text,
         style: const TextStyle(
           fontFamily: HmpFonts.ui,
           fontWeight: FontWeight.w700,
           fontSize: 10,
           letterSpacing: 0.4,
-          color: HmpColors.umber600,
+          color: HmpColors.mauve600,
         ),
       ),
     );
@@ -291,7 +307,7 @@ class _RecentRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PressableScale(
+    return Tappable(
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
@@ -302,7 +318,7 @@ class _RecentRow extends StatelessWidget {
               height: 28,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: const Color(0x0F261713),
+                color: const Color(0x0F2A2021),
                 borderRadius: BorderRadius.circular(8),
               ),
               child:
@@ -317,7 +333,7 @@ class _RecentRow extends StatelessWidget {
                 style: const TextStyle(
                   fontFamily: HmpFonts.ui,
                   fontSize: 14,
-                  color: HmpColors.cocoa900,
+                  color: HmpColors.plum900,
                 ),
               ),
             ),
@@ -356,8 +372,8 @@ class _SuggestionRow extends StatelessWidget {
     return Column(
       children: [
         if (showDivider)
-          const Divider(height: 1, thickness: 1, color: Color(0x0D261713)),
-        PressableScale(
+          const Divider(height: 1, thickness: 1, color: Color(0x0D2A2021)),
+        Tappable(
           onTap: onTap,
           semanticLabel: place.name,
           child: Padding(
@@ -390,7 +406,7 @@ class _SuggestionRow extends StatelessWidget {
                           fontFamily: HmpFonts.ui,
                           fontWeight: FontWeight.w700,
                           fontSize: 14,
-                          color: HmpColors.cocoa900,
+                          color: HmpColors.plum900,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -399,7 +415,7 @@ class _SuggestionRow extends StatelessWidget {
                         style: const TextStyle(
                           fontFamily: HmpFonts.ui,
                           fontSize: 11,
-                          color: HmpColors.cocoa700,
+                          color: HmpColors.plum700,
                         ),
                       ),
                     ],
@@ -430,14 +446,15 @@ class _CategoryWrap extends StatelessWidget {
         runSpacing: 8,
         children: [
           for (final c in categories)
-            PressableScale(
+            Tappable(
+              borderRadius: BorderRadius.circular(12),
               onTap: () => onSelected(c),
               semanticLabel: c.label(l10n),
-              child: Container(
+              child: Ink(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
-                  color: const Color(0x0D261713),
+                  color: const Color(0x0D2A2021),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -449,9 +466,9 @@ class _CategoryWrap extends StatelessWidget {
                       c.label(l10n),
                       style: const TextStyle(
                         fontFamily: HmpFonts.ui,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w700,
                         fontSize: 12,
-                        color: HmpColors.cocoa900,
+                        color: HmpColors.plum900,
                       ),
                     ),
                   ],

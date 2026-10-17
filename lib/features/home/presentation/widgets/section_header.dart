@@ -24,10 +24,10 @@ class SectionHeader extends StatelessWidget {
             child: Text(
               title,
               style: const TextStyle(
-                fontFamily: HmpFonts.display,
-                fontWeight: FontWeight.w500,
+                fontFamily: HmpFonts.ui,
+                fontWeight: FontWeight.w700,
                 fontSize: HmpType.homeH2,
-                color: HmpColors.cocoa900,
+                color: HmpColors.plum900,
               ),
             ),
           ),
@@ -38,7 +38,7 @@ class SectionHeader extends StatelessWidget {
                 fontFamily: HmpFonts.ui,
                 fontWeight: FontWeight.w700,
                 fontSize: HmpType.tiny,
-                color: HmpColors.umber600,
+                color: HmpColors.mauve600,
               ),
             ),
         ],

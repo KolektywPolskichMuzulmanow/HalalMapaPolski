@@ -1,7 +1,7 @@
 {
   "@@locale": "pl",
 
-  "appTitle": "Halal Map Polskie",
+  "appTitle": "Halal Mapa Polski",
   "@appTitle": {
     "description": "Application title"
   },
@@ -10,15 +10,11 @@
   "@tabHome": {},
   "tabMap": "Mapa",
   "@tabMap": {},
-  "tabAdd": "Dodaj",
-  "@tabAdd": {},
   "tabSaved": "Zapisane",
   "@tabSaved": {},
   "tabProfile": "Profil",
   "@tabProfile": {},
 
-  "comingSoon": "Wkrótce",
-  "@comingSoon": {},
 
   "splashLoading": "Ładowanie",
   "@splashLoading": {
@@ -299,8 +295,30 @@
   },
   "footerMission": "Zrobione dla społeczności muzułmańskiej w Polsce",
   "@footerMission": { "description": "Centered footer mission line" },
-  "footerCopyright": "© 2026 Halal Map Polskie",
+  "footerCopyright": "© 2026 Halal Mapa Polski",
   "@footerCopyright": {},
   "linkOpenFailed": "Nie udało się otworzyć linku",
-  "@linkOpenFailed": { "description": "SnackBar shown when an external link cannot be opened" }
+  "@linkOpenFailed": { "description": "SnackBar shown when an external link cannot be opened" },
+  "tabShops": "E-sklepy",
+  "@tabShops": { "description": "Bottom-nav tab 3 label (online shops)" },
+  "shopsTitle": "E-sklepy",
+  "@shopsTitle": { "description": "E-sklepy screen title" },
+  "shopsSectionMeat": "Mięso halal",
+  "@shopsSectionMeat": { "description": "E-sklepy section: halal meat shops" },
+  "shopsSectionClothing": "Odzież",
+  "@shopsSectionClothing": { "description": "E-sklepy section: Muslim clothing shops" },
+  "shopsSuggest": "Zaproponuj sklep",
+  "@shopsSuggest": { "description": "Button opening the suggest form from E-sklepy" },
+  "shopsEmpty": "Brak sklepów w tej kategorii",
+  "@shopsEmpty": { "description": "Empty state for a shop section" },
+  "shopsLoadError": "Nie udało się wczytać sklepów",
+  "@shopsLoadError": { "description": "Error state when a shop list cannot load" },
+  "shopsRefreshFailed": "Nie udało się odświeżyć",
+  "@shopsRefreshFailed": { "description": "SnackBar when pull-to-refresh fails but lists stay" },
+  "searchGroupShops": "E-sklepy",
+  "@searchGroupShops": { "description": "Home search result group for online shops" },
+  "searchShopsUnavailable": "Nie udało się wczytać e-sklepów",
+  "@searchShopsUnavailable": { "description": "Home search notice when shops could not load" },
+  "opensOutsideApp": "Otwiera się poza aplikacją",
+  "@opensOutsideApp": { "description": "Screen-reader hint on shop rows" }
 }

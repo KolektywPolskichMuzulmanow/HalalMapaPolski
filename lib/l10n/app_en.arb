@@ -1,13 +1,11 @@
 {
   "@@locale": "en",
 
-  "appTitle": "Halal Map Polskie",
+  "appTitle": "Halal Map Poland",
   "tabHome": "Home",
   "tabMap": "Map",
-  "tabAdd": "Add",
   "tabSaved": "Saved",
   "tabProfile": "Profile",
-  "comingSoon": "Coming soon",
   "splashLoading": "Loading",
 
   "onboardingSkip": "Skip",
@@ -155,6 +153,17 @@
     "placeholders": { "version": { "type": "String" } }
   },
   "footerMission": "Made for the Muslim community in Poland",
-  "footerCopyright": "© 2026 Halal Map Polskie",
-  "linkOpenFailed": "Couldn't open the link"
+  "footerCopyright": "© 2026 Halal Map Poland",
+  "linkOpenFailed": "Couldn't open the link",
+  "tabShops": "E-shops",
+  "shopsTitle": "E-shops",
+  "shopsSectionMeat": "Halal meat",
+  "shopsSectionClothing": "Clothing",
+  "shopsSuggest": "Suggest a shop",
+  "shopsEmpty": "No shops in this section yet",
+  "shopsLoadError": "Couldn't load shops",
+  "shopsRefreshFailed": "Couldn't refresh",
+  "searchGroupShops": "E-shops",
+  "searchShopsUnavailable": "Couldn't load e-shops",
+  "opensOutsideApp": "Opens outside the app"
 }

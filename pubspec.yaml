@@ -3,7 +3,7 @@ description: Modern, community-built halal discovery map for Muslims in Poland.
 publish_to: 'none'
 # Build number must stay above the stores' last upload (iOS build 3, Play
 # versionCode 2 as of 2026-08) and bump by one for every store upload.
-version: 1.0.0+5
+version: 1.1.0+6
 
 environment:
   sdk: '>=3.5.0 <4.0.0'
@@ -30,6 +30,7 @@ dependencies:
 
 dev_dependencies:
   flutter_lints: ^6.0.0
+  flutter_native_splash: ^2.4.8
   flutter_test:
     sdk: flutter
   integration_test:
@@ -43,41 +44,21 @@ flutter:
   assets:
     - assets/app-icon.png
     - assets/map_styles/
+    - assets/splash/splash_background.png
+    - assets/splash/splash_composition.png
+    - assets/fonts/TeXGyreHeros/GUST-FONT-LICENSE.txt
+    - assets/fonts/NotoSansArabic/OFL.txt
 
   fonts:
-    - family: PlusJakartaSans
+    - family: TeXGyreHeros
       fonts:
-        - asset: assets/fonts/PlusJakartaSans/PlusJakartaSans-Regular.ttf
+        - asset: assets/fonts/TeXGyreHeros/texgyreheros-regular.otf
           weight: 400
-        - asset: assets/fonts/PlusJakartaSans/PlusJakartaSans-Medium.ttf
-          weight: 500
-        - asset: assets/fonts/PlusJakartaSans/PlusJakartaSans-SemiBold.ttf
-          weight: 600
-        - asset: assets/fonts/PlusJakartaSans/PlusJakartaSans-Bold.ttf
+        - asset: assets/fonts/TeXGyreHeros/texgyreheros-bold.otf
           weight: 700
-        - asset: assets/fonts/PlusJakartaSans/PlusJakartaSans-ExtraBold.ttf
-          weight: 800
-    - family: Lora
+    - family: NotoSansArabic
       fonts:
-        - asset: assets/fonts/Lora/Lora-Regular.ttf
+        - asset: assets/fonts/NotoSansArabic/NotoSansArabic-Regular.ttf
           weight: 400
-        - asset: assets/fonts/Lora/Lora-Medium.ttf
-          weight: 500
-        - asset: assets/fonts/Lora/Lora-Italic.ttf
-          weight: 400
-          style: italic
-        - asset: assets/fonts/Lora/Lora-MediumItalic.ttf
-          weight: 500
-          style: italic
-    - family: Amiri
-      fonts:
-        - asset: assets/fonts/Amiri/Amiri-Regular.ttf
-          weight: 400
-        - asset: assets/fonts/Amiri/Amiri-Bold.ttf
+        - asset: assets/fonts/NotoSansArabic/NotoSansArabic-Bold.ttf
           weight: 700
-    - family: JetBrainsMono
-      fonts:
-        - asset: assets/fonts/JetBrainsMono/JetBrainsMono-Regular.ttf
-          weight: 400
-        - asset: assets/fonts/JetBrainsMono/JetBrainsMono-Medium.ttf
-          weight: 500

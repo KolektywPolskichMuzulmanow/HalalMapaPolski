@@ -8,7 +8,7 @@ import 'package:halal_map_polskie/core/places/domain/place.dart';
 import 'package:halal_map_polskie/core/places/presentation/category_style.dart';
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
-import 'package:halal_map_polskie/shared/widgets/pressable_scale.dart';
+import 'package:halal_map_polskie/shared/widgets/tappable.dart';
 
 import '../state/map_providers.dart';
 
@@ -42,17 +42,18 @@ class MiniCard extends ConsumerWidget {
       if (distance != null) distance,
     ].join(' · ');
 
-    return PressableScale(
+    return Tappable(
+      borderRadius: BorderRadius.circular(15),
       onTap: onTap,
       semanticLabel: place.name,
-      child: Container(
+      child: Ink(
         width: 210,
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: selected ? Colors.white : HmpColors.cream50,
           borderRadius: BorderRadius.circular(15),
           border: selected
-              ? Border.all(color: HmpColors.cocoa800, width: 1.5)
+              ? Border.all(color: HmpColors.plum800, width: 1.5)
               : null,
           boxShadow: selected ? HmpShadows.pop : HmpShadows.card,
         ),
@@ -76,7 +77,7 @@ class MiniCard extends ConsumerWidget {
                           fontFamily: HmpFonts.ui,
                           fontWeight: FontWeight.w700,
                           fontSize: 13,
-                          color: HmpColors.cocoa900,
+                          color: HmpColors.plum900,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -87,7 +88,7 @@ class MiniCard extends ConsumerWidget {
                         style: const TextStyle(
                           fontFamily: HmpFonts.ui,
                           fontSize: 10.5,
-                          color: HmpColors.cocoa700,
+                          color: HmpColors.plum700,
                         ),
                       ),
                     ],
@@ -118,7 +119,7 @@ class MiniCard extends ConsumerWidget {
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.schedule, size: 13, color: HmpColors.umber600),
+          const Icon(Icons.schedule, size: 13, color: HmpColors.mauve600),
           const SizedBox(width: 4),
           Flexible(
             child: Text(
@@ -127,9 +128,9 @@ class MiniCard extends ConsumerWidget {
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
                 fontFamily: HmpFonts.ui,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w700,
                 fontSize: 11,
-                color: HmpColors.umber600,
+                color: HmpColors.mauve600,
               ),
             ),
           ),
@@ -165,11 +166,7 @@ class _IconTile extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [category.color, HmpColors.cocoa800],
-        ),
+        color: category.color,
       ),
       child: Text(category.glyph, style: const TextStyle(fontSize: 16)),
     );
@@ -193,7 +190,7 @@ class _NavigateButton extends ConsumerWidget {
           height: 24,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: HmpColors.cocoa800,
+            color: HmpColors.plum800,
             borderRadius: BorderRadius.circular(7),
           ),
           child: const Icon(Icons.send, size: 13, color: HmpColors.cream50),

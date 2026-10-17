@@ -35,7 +35,7 @@ class MapSearchBar extends ConsumerWidget {
       ),
       child: Row(
         children: [
-          const Icon(Icons.search, size: 20, color: HmpColors.cocoa800),
+          const Icon(Icons.search, size: 20, color: HmpColors.plum800),
           const SizedBox(width: 10),
           Expanded(
             child: isListView
@@ -46,7 +46,7 @@ class MapSearchBar extends ConsumerWidget {
                     style: const TextStyle(
                       fontFamily: HmpFonts.ui,
                       fontSize: 15,
-                      color: HmpColors.cocoa900,
+                      color: HmpColors.plum900,
                     ),
                     decoration: InputDecoration(
                       isCollapsed: true,
@@ -81,8 +81,7 @@ class MapSearchBar extends ConsumerWidget {
             label: l10n.mapFiltersTitle,
             child: GestureDetector(
               onTap: onOpenFilter,
-              child:
-                  const Icon(Icons.tune, size: 20, color: HmpColors.cocoa800),
+              child: const Icon(Icons.tune, size: 20, color: HmpColors.plum800),
             ),
           ),
         ],

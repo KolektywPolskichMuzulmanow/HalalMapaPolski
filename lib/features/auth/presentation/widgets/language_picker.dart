@@ -63,10 +63,10 @@ class _Pill extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     const activeBg = HmpColors.sand400;
-    const activeFg = HmpColors.cocoa900;
+    const activeFg = HmpColors.plum900;
     final inactiveBg =
         isDark ? HmpColors.sand400.withValues(alpha: 0.16) : HmpColors.cream100;
-    final inactiveFg = isDark ? HmpColors.sand400 : HmpColors.cocoa800;
+    final inactiveFg = isDark ? HmpColors.sand400 : HmpColors.plum800;
 
     return Semantics(
       label: 'Switch language to $label',

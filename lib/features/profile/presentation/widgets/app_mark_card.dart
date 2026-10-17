@@ -4,37 +4,11 @@ import 'package:halal_map_polskie/core/links/external_link_launcher.dart';
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
 
-/// About-screen identity card (004-profile-screen FR-013): a white card with a
-/// gradient map-pin tile (ambient glow), the app name, a version line, and the
-/// mission paragraph. Glow honors reduced motion (FR-018).
-class AppMarkCard extends StatefulWidget {
+/// About-screen identity card (004-profile-screen FR-013): a card with the
+/// map-pin tile, the app name, a version line, and the mission paragraph.
+/// Static — the ambient glow was removed in 006 (FR-017).
+class AppMarkCard extends StatelessWidget {
   const AppMarkCard({super.key});
-
-  @override
-  State<AppMarkCard> createState() => _AppMarkCardState();
-}
-
-class _AppMarkCardState extends State<AppMarkCard>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _glow = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 3400),
-  );
-  bool _started = false;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_started) return;
-    _started = true;
-    if (!MediaQuery.of(context).disableAnimations) _glow.repeat(reverse: true);
-  }
-
-  @override
-  void dispose() {
-    _glow.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,32 +23,17 @@ class _AppMarkCardState extends State<AppMarkCard>
         decoration: BoxDecoration(
           color: HmpColors.cream50,
           borderRadius: BorderRadius.circular(HmpRadii.card),
-          border: Border.all(color: const Color(0x0D261713)),
+          border: Border.all(color: const Color(0x0D2A2021)),
           boxShadow: HmpShadows.card,
         ),
         child: Column(
           children: [
-            AnimatedBuilder(
-              animation: _glow,
-              builder: (_, child) => Container(
-                width: 76,
-                height: 76,
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [HmpColors.catMosque, HmpColors.cocoa800],
-                  ),
-                  borderRadius: BorderRadius.circular(HmpRadii.card),
-                  boxShadow: [
-                    BoxShadow(
-                      color: HmpColors.catMosque
-                          .withValues(alpha: 0.5 * _glow.value),
-                      blurRadius: 24 * _glow.value,
-                    ),
-                  ],
-                ),
-                child: child,
+            Container(
+              width: 76,
+              height: 76,
+              decoration: BoxDecoration(
+                color: HmpColors.plum800,
+                borderRadius: BorderRadius.circular(HmpRadii.card),
               ),
               child: const Icon(Icons.place, size: 36, color: Colors.white),
             ),
@@ -82,10 +41,10 @@ class _AppMarkCardState extends State<AppMarkCard>
             Text(
               l10n.appTitle,
               style: const TextStyle(
-                fontFamily: HmpFonts.display,
+                fontFamily: HmpFonts.ui,
                 fontSize: 22,
-                fontWeight: FontWeight.w500,
-                color: HmpColors.cocoa900,
+                fontWeight: FontWeight.w700,
+                color: HmpColors.plum900,
               ),
             ),
             const SizedBox(height: 4),
@@ -94,7 +53,7 @@ class _AppMarkCardState extends State<AppMarkCard>
               style: const TextStyle(
                 fontFamily: HmpFonts.ui,
                 fontSize: 12,
-                color: HmpColors.umber600,
+                color: HmpColors.mauve600,
               ),
             ),
             const SizedBox(height: 12),
@@ -105,7 +64,7 @@ class _AppMarkCardState extends State<AppMarkCard>
                 fontFamily: HmpFonts.ui,
                 fontSize: 13.5,
                 height: 1.45,
-                color: HmpColors.cocoa700,
+                color: HmpColors.plum700,
               ),
             ),
           ],

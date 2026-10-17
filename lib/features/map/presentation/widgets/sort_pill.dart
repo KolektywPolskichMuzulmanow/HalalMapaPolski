@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:halal_map_polskie/core/location/location_service.dart';
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
-import 'package:halal_map_polskie/shared/widgets/pressable_scale.dart';
+import 'package:halal_map_polskie/shared/widgets/tappable.dart';
 
 import '../state/map_view_notifier.dart';
 import '../state/sort.dart';
@@ -27,10 +27,11 @@ class SortPill extends ConsumerWidget {
     final mode = ref.watch(sortModeProvider);
     final hasLocation = ref.watch(userLatLngProvider) != null;
 
-    return PressableScale(
+    return Tappable(
+      borderRadius: BorderRadius.circular(HmpRadii.pill),
       onTap: () => _openMenu(context, ref, hasLocation),
       semanticLabel: _label(mode, l10n),
-      child: Container(
+      child: Ink(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
           color: const Color(0xF2FBF8EF),
@@ -40,7 +41,7 @@ class SortPill extends ConsumerWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.sort, size: 15, color: HmpColors.cocoa800),
+            const Icon(Icons.sort, size: 15, color: HmpColors.plum800),
             const SizedBox(width: 6),
             Text(
               _label(mode, l10n),
@@ -48,10 +49,10 @@ class SortPill extends ConsumerWidget {
                 fontFamily: HmpFonts.ui,
                 fontWeight: FontWeight.w700,
                 fontSize: 11,
-                color: HmpColors.cocoa800,
+                color: HmpColors.plum800,
               ),
             ),
-            const Icon(Icons.expand_more, size: 16, color: HmpColors.cocoa800),
+            const Icon(Icons.expand_more, size: 16, color: HmpColors.plum800),
           ],
         ),
       ),
@@ -79,7 +80,7 @@ class SortPill extends ConsumerWidget {
               ListTile(
                 title: Text(_label(m, l10n)),
                 trailing: ref.read(sortModeProvider) == m
-                    ? const Icon(Icons.check, color: HmpColors.cocoa800)
+                    ? const Icon(Icons.check, color: HmpColors.plum800)
                     : null,
                 onTap: () {
                   ref.read(sortModeProvider.notifier).set(m);

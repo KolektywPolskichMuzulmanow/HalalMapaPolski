@@ -108,7 +108,7 @@ class MapScreen extends ConsumerWidget {
                   left: 0,
                   right: 0,
                   child: LinearProgressIndicator(
-                    color: HmpColors.cocoa800,
+                    color: HmpColors.plum800,
                     backgroundColor: Colors.transparent,
                   ),
                 ),

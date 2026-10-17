@@ -7,7 +7,7 @@ import 'package:halal_map_polskie/core/places/domain/place.dart';
 import 'package:halal_map_polskie/core/places/presentation/category_style.dart';
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
-import 'package:halal_map_polskie/shared/widgets/pressable_scale.dart';
+import 'package:halal_map_polskie/shared/widgets/tappable.dart';
 
 import '../state/map_providers.dart';
 
@@ -33,7 +33,7 @@ class ListRow extends ConsumerWidget {
       if (place.comment != null && place.comment!.isNotEmpty) place.comment!,
     ].join(' · ');
 
-    return PressableScale(
+    return Tappable(
       onTap: onTap,
       semanticLabel: place.name,
       child: Padding(
@@ -46,11 +46,7 @@ class ListRow extends ConsumerWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(14),
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [place.category.color, HmpColors.cocoa800],
-                ),
+                color: place.category.color,
               ),
               child: Text(
                 place.category.glyph,
@@ -70,7 +66,7 @@ class ListRow extends ConsumerWidget {
                       fontFamily: HmpFonts.ui,
                       fontWeight: FontWeight.w700,
                       fontSize: 14,
-                      color: HmpColors.cocoa900,
+                      color: HmpColors.plum900,
                     ),
                   ),
                   const SizedBox(height: 3),
@@ -81,7 +77,7 @@ class ListRow extends ConsumerWidget {
                     style: const TextStyle(
                       fontFamily: HmpFonts.ui,
                       fontSize: 11.5,
-                      color: HmpColors.cocoa700,
+                      color: HmpColors.plum700,
                     ),
                   ),
                 ],
@@ -92,10 +88,10 @@ class ListRow extends ConsumerWidget {
               Text(
                 distance,
                 style: const TextStyle(
-                  fontFamily: HmpFonts.display,
-                  fontWeight: FontWeight.w500,
+                  fontFamily: HmpFonts.ui,
+                  fontWeight: FontWeight.w700,
                   fontSize: 15,
-                  color: HmpColors.cocoa800,
+                  color: HmpColors.plum800,
                 ),
               ),
             const SizedBox(width: 10),
@@ -124,7 +120,7 @@ class _NavigateButton extends ConsumerWidget {
           height: 26,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: HmpColors.cocoa800,
+            color: HmpColors.plum800,
             borderRadius: BorderRadius.circular(7),
           ),
           child: const Icon(Icons.send, size: 13, color: HmpColors.cream50),

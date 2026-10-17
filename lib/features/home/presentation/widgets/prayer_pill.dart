@@ -9,7 +9,7 @@ import 'package:halal_map_polskie/core/prayer_times/mawaqit_service.dart';
 import 'package:halal_map_polskie/core/routing/app_router.dart';
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
-import 'package:halal_map_polskie/shared/widgets/pressable_scale.dart';
+import 'package:halal_map_polskie/shared/widgets/tappable.dart';
 
 /// The Home prayer pill (design "Prayer-time pill", §6.5): next prayer at the
 /// nearest Mawaqit-listed mosque, with a live countdown under an hour.
@@ -68,13 +68,14 @@ class _PrayerPillState extends ConsumerState<PrayerPill> {
         HmpSpacing.screenH,
         0,
       ),
-      child: PressableScale(
+      child: Tappable(
+        borderRadius: BorderRadius.circular(HmpRadii.pill),
         semanticLabel: '$label $hm · ${mosque.name}',
         onTap: () => context.push(placeDetailLocation(mosque.id)),
-        child: Container(
+        child: Ink(
           padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 12, 10),
           decoration: BoxDecoration(
-            color: HmpColors.cocoa800,
+            color: HmpColors.plum800,
             borderRadius: BorderRadius.circular(HmpRadii.pill),
             boxShadow: HmpShadows.card,
           ),
@@ -85,8 +86,8 @@ class _PrayerPillState extends ConsumerState<PrayerPill> {
               Text(
                 '$label · $hm',
                 style: const TextStyle(
-                  fontFamily: HmpFonts.display,
-                  fontWeight: FontWeight.w500,
+                  fontFamily: HmpFonts.ui,
+                  fontWeight: FontWeight.w700,
                   fontSize: 15,
                   color: HmpColors.cream50,
                 ),
@@ -108,7 +109,7 @@ class _PrayerPillState extends ConsumerState<PrayerPill> {
                       fontFamily: HmpFonts.ui,
                       fontWeight: FontWeight.w700,
                       fontSize: 11.5,
-                      color: HmpColors.cocoa900,
+                      color: HmpColors.plum900,
                     ),
                   ),
                 ),

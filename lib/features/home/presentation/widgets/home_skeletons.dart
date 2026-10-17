@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
+import 'package:halal_map_polskie/shared/widgets/skeleton_pulse.dart';
 import 'place_card.dart';
 
-/// Sand-tone shimmer placeholders for the Featured row while data loads
-/// (FR-023 — skeletons, not spinners).
+/// Pulsing placeholders for the Featured row while data loads (FR-023 —
+/// skeletons, not spinners; 006 FR-018 shared SkeletonPulse).
 class FeaturedSkeletonRow extends StatelessWidget {
   const FeaturedSkeletonRow({super.key, this.count = 3});
 
@@ -22,59 +23,16 @@ class FeaturedSkeletonRow extends StatelessWidget {
         ),
         itemCount: count,
         separatorBuilder: (_, __) => const SizedBox(width: 12),
-        itemBuilder: (_, __) => const _Shimmer(
-          child: SizedBox(width: PlaceCard.width, height: 150),
+        itemBuilder: (_, __) => SkeletonPulse(
+          child: Container(
+            width: PlaceCard.width,
+            height: 150,
+            decoration: BoxDecoration(
+              color: HmpColors.sand200,
+              borderRadius: BorderRadius.circular(HmpRadii.cardCompact),
+            ),
+          ),
         ),
-      ),
-    );
-  }
-}
-
-/// Pulsing sand-tone box; static under reduced motion.
-class _Shimmer extends StatefulWidget {
-  const _Shimmer({required this.child});
-  final Widget child;
-
-  @override
-  State<_Shimmer> createState() => _ShimmerState();
-}
-
-class _ShimmerState extends State<_Shimmer>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _c =
-      AnimationController(vsync: this, duration: const Duration(seconds: 1));
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (!MediaQuery.of(context).disableAnimations && !_c.isAnimating) {
-      _c.repeat(reverse: true);
-    }
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _c,
-      builder: (_, child) {
-        final t = 0.5 + (_c.value * 0.25);
-        return Opacity(
-          opacity: MediaQuery.of(context).disableAnimations ? 0.6 : t,
-          child: child,
-        );
-      },
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: HmpColors.sand300,
-          borderRadius: BorderRadius.circular(HmpRadii.cardCompact),
-        ),
-        child: widget.child,
       ),
     );
   }

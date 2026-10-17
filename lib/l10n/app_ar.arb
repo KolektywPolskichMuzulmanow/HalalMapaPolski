@@ -1,13 +1,11 @@
 {
   "@@locale": "ar",
 
-  "appTitle": "Halal Map Polskie",
+  "appTitle": "خريطة حلال بولندا",
   "tabHome": "الرئيسية",
   "tabMap": "الخريطة",
-  "tabAdd": "إضافة",
   "tabSaved": "المحفوظات",
   "tabProfile": "الملف الشخصي",
-  "comingSoon": "قريبًا",
   "splashLoading": "جار التحميل",
 
   "onboardingSkip": "تخطي",
@@ -152,6 +150,17 @@
   "appMission": "نساعد المسلمين في بولندا على اكتشاف أماكن حلال موثوقة — مطاعم ومساجد ومتاجر — على خريطة واحدة واضحة.",
   "versionLine": "الإصدار {version} (الإطلاق)",
   "footerMission": "صُنع من أجل المجتمع المسلم في بولندا",
-  "footerCopyright": "© 2026 Halal Map Polskie",
-  "linkOpenFailed": "تعذّر فتح الرابط"
+  "footerCopyright": "© 2026 خريطة حلال بولندا",
+  "linkOpenFailed": "تعذّر فتح الرابط",
+  "tabShops": "متاجر إلكترونية",
+  "shopsTitle": "متاجر إلكترونية",
+  "shopsSectionMeat": "لحوم حلال",
+  "shopsSectionClothing": "ملابس",
+  "shopsSuggest": "اقترح متجرًا",
+  "shopsEmpty": "لا توجد متاجر في هذا القسم بعد",
+  "shopsLoadError": "تعذّر تحميل المتاجر",
+  "shopsRefreshFailed": "تعذّر التحديث",
+  "searchGroupShops": "متاجر إلكترونية",
+  "searchShopsUnavailable": "تعذّر تحميل المتاجر الإلكترونية",
+  "opensOutsideApp": "يُفتح خارج التطبيق"
 }

@@ -20,14 +20,14 @@ class LocateMeFab extends StatelessWidget {
         color: const Color(0xF5FBF8EF),
         borderRadius: BorderRadius.circular(14),
         elevation: 2,
-        shadowColor: HmpColors.cocoa950,
+        shadowColor: HmpColors.plum950,
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
           onTap: onTap,
           child: const SizedBox(
             width: 44,
             height: 44,
-            child: Icon(Icons.my_location, size: 22, color: HmpColors.cocoa800),
+            child: Icon(Icons.my_location, size: 22, color: HmpColors.plum800),
           ),
         ),
       ),

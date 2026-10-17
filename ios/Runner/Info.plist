@@ -13,7 +13,7 @@
 			<string>ar</string>
 		</array>
 		<key>CFBundleDisplayName</key>
-		<string>Halal Map Polskie</string>
+		<string>Halal Mapa Polski</string>
 		<key>CFBundleExecutable</key>
 		<string>$(EXECUTABLE_NAME)</string>
 		<key>CFBundleIdentifier</key>

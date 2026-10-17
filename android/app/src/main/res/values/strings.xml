@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher label. Default (and fallback for unsupported languages) is Polish (006 FR-002). -->
+<resources>
+    <string name="app_name">Halal Mapa Polski</string>
+</resources>

@@ -8,7 +8,6 @@ import '../../../../core/theme/tokens.dart';
 import '../state/onboarding_notifier.dart';
 import '../widgets/language_picker.dart';
 import '../widgets/onboard_page_indicator.dart';
-import '../widgets/soft_bg.dart';
 import 'onboard_community_screen.dart';
 import 'onboard_find_screen.dart';
 import 'onboard_trust_screen.dart';
@@ -95,7 +94,6 @@ class _OnboardIntroScreenState extends ConsumerState<OnboardIntroScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          const SoftBg(),
           SafeArea(
             child: Column(
               children: [
@@ -112,7 +110,7 @@ class _OnboardIntroScreenState extends ConsumerState<OnboardIntroScreen> {
                         TextButton(
                           onPressed: _onSkip,
                           style: TextButton.styleFrom(
-                            foregroundColor: HmpColors.umber600,
+                            foregroundColor: HmpColors.mauve600,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 8,
                               vertical: 8,
@@ -161,7 +159,7 @@ class _OnboardIntroScreenState extends ConsumerState<OnboardIntroScreen> {
                           child: FilledButton(
                             onPressed: _onNext,
                             style: FilledButton.styleFrom(
-                              backgroundColor: HmpColors.cocoa800,
+                              backgroundColor: HmpColors.plum800,
                               foregroundColor: HmpColors.cream50,
                               padding: const EdgeInsets.symmetric(
                                 vertical: HmpSpacing.buttonV,
@@ -180,7 +178,7 @@ class _OnboardIntroScreenState extends ConsumerState<OnboardIntroScreen> {
                           child: FilledButton(
                             onPressed: _onContinue,
                             style: FilledButton.styleFrom(
-                              backgroundColor: HmpColors.cocoa800,
+                              backgroundColor: HmpColors.plum800,
                               foregroundColor: HmpColors.cream50,
                               padding: const EdgeInsets.symmetric(
                                 vertical: HmpSpacing.buttonV,

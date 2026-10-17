@@ -7,7 +7,6 @@ import 'package:halal_map_polskie/core/places/domain/place.dart';
 import 'package:halal_map_polskie/core/routing/app_router.dart';
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
-import 'package:halal_map_polskie/shared/widgets/fade_rise_in.dart';
 
 import '../state/map_providers.dart';
 import '../state/map_selection_notifier.dart';
@@ -28,8 +27,7 @@ class PlaceSheet extends ConsumerStatefulWidget {
   ConsumerState<PlaceSheet> createState() => _PlaceSheetState();
 }
 
-class _PlaceSheetState extends ConsumerState<PlaceSheet>
-    with TickerProviderStateMixin {
+class _PlaceSheetState extends ConsumerState<PlaceSheet> {
   static const double _cardWidth = 210;
   static const double _cardGap = 10;
 
@@ -38,21 +36,8 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet>
   static const double _selectedZoom = 16;
 
   final _controller = ScrollController();
-  late final AnimationController _entrance;
-  bool _entered = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _entrance = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 360),
-    );
-  }
-
   @override
   void dispose() {
-    _entrance.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -101,105 +86,86 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet>
 
     if (places.isEmpty) return const SizedBox.shrink();
 
-    // Slide + fade the sheet up the first time it appears (ANIMATIONS.md §3).
-    if (!_entered) {
-      _entered = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
-        if (MediaQuery.of(context).disableAnimations) {
-          _entrance.value = 1;
-        } else {
-          _entrance.forward();
-        }
-      });
-    }
-
-    return FadeRiseIn(
-      controller: _entrance,
-      start: 0,
-      end: 1,
-      riseFrom: 30,
-      child: Container(
-        decoration: BoxDecoration(
-          color: HmpColors.cream50,
-          borderRadius: BorderRadius.circular(22),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0x4D261713),
-              blurRadius: 36,
-              offset: Offset(0, -10),
-              spreadRadius: -10,
+    return Container(
+      decoration: BoxDecoration(
+        color: HmpColors.cream50,
+        borderRadius: BorderRadius.circular(22),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x4D2A2021),
+            blurRadius: 36,
+            offset: Offset(0, -10),
+            spreadRadius: -10,
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.only(top: 10, bottom: 12),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 40,
+            height: 4,
+            decoration: BoxDecoration(
+              color: const Color(0x292A2021),
+              borderRadius: BorderRadius.circular(2),
             ),
-          ],
-        ),
-        padding: const EdgeInsets.only(top: 10, bottom: 12),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: const Color(0x29261713),
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-            const SizedBox(height: 10),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                children: [
-                  Expanded(
+          ),
+          const SizedBox(height: 10),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.mapPlacesCount(places.length),
+                    style: const TextStyle(
+                      fontFamily: HmpFonts.ui,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 16,
+                      color: HmpColors.plum900,
+                    ),
+                  ),
+                ),
+                if (widget.onShowList != null)
+                  GestureDetector(
+                    onTap: widget.onShowList,
                     child: Text(
-                      l10n.mapPlacesCount(places.length),
+                      l10n.mapShowList,
                       style: const TextStyle(
-                        fontFamily: HmpFonts.display,
-                        fontWeight: FontWeight.w500,
-                        fontSize: 16,
-                        color: HmpColors.cocoa900,
+                        fontFamily: HmpFonts.ui,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 12,
+                        color: HmpColors.mauve600,
                       ),
                     ),
                   ),
-                  if (widget.onShowList != null)
-                    GestureDetector(
-                      onTap: widget.onShowList,
-                      child: Text(
-                        l10n.mapShowList,
-                        style: const TextStyle(
-                          fontFamily: HmpFonts.ui,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 12,
-                          color: HmpColors.umber600,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
+              ],
             ),
-            const SizedBox(height: 10),
-            SizedBox(
-              height: 104,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                controller: _controller,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                itemCount: places.length,
-                separatorBuilder: (_, __) => const SizedBox(width: _cardGap),
-                itemBuilder: (context, i) {
-                  final place = places[i];
-                  return Align(
-                    alignment: Alignment.center,
-                    child: MiniCard(
-                      place: place,
-                      selected: place.id == selectedId,
-                      onTap: () => _selectCard(place),
-                    ),
-                  );
-                },
-              ),
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 104,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              controller: _controller,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              itemCount: places.length,
+              separatorBuilder: (_, __) => const SizedBox(width: _cardGap),
+              itemBuilder: (context, i) {
+                final place = places[i];
+                return Align(
+                  alignment: Alignment.center,
+                  child: MiniCard(
+                    place: place,
+                    selected: place.id == selectedId,
+                    onTap: () => _selectCard(place),
+                  ),
+                );
+              },
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

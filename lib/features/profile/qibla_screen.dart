@@ -9,7 +9,6 @@ import 'package:halal_map_polskie/core/qibla/qibla.dart';
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
 import 'package:halal_map_polskie/shared/widgets/back_header.dart';
-import 'package:halal_map_polskie/shared/widgets/geometric_motif.dart';
 
 /// Qibla compass (Profile → Preferences): a live dial that keeps north under
 /// the device heading with the Kaaba needle at the qibla bearing. Falls back
@@ -37,22 +36,11 @@ class QiblaScreen extends ConsumerWidget {
       extendBody: true,
       body: DecoratedBox(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              HmpColors.homeBgGradientStart,
-              HmpColors.homeBgGradientEnd,
-            ],
-          ),
+          color: HmpColors.cream50,
         ),
         child: Stack(
           fit: StackFit.expand,
           children: [
-            GeometricMotif(
-              color: HmpColors.cocoa900.withValues(alpha: 0.035),
-              cell: 104,
-            ),
             SafeArea(
               bottom: false,
               child: Column(
@@ -73,9 +61,8 @@ class QiblaScreen extends ConsumerWidget {
                     Text(
                       l10n.qiblaAligned,
                       style: const TextStyle(
-                        fontFamily: HmpFonts.display,
-                        fontStyle: FontStyle.italic,
-                        fontWeight: FontWeight.w500,
+                        fontFamily: HmpFonts.ui,
+                        fontWeight: FontWeight.w700,
                         fontSize: 18,
                         color: HmpColors.verify,
                       ),
@@ -84,17 +71,17 @@ class QiblaScreen extends ConsumerWidget {
                     Text(
                       l10n.qiblaDegrees(bearing.round()),
                       style: const TextStyle(
-                        fontFamily: HmpFonts.display,
-                        fontWeight: FontWeight.w500,
+                        fontFamily: HmpFonts.ui,
+                        fontWeight: FontWeight.w700,
                         fontSize: 18,
-                        color: HmpColors.cocoa900,
+                        color: HmpColors.plum900,
                       ),
                     ),
                   const SizedBox(height: 6),
                   Text(
                     l10n.qiblaDistance(km),
                     style: const TextStyle(
-                      fontFamily: HmpFonts.mono,
+                      fontFamily: HmpFonts.ui,
                       fontSize: 12.5,
                       color: HmpColors.muted,
                     ),
@@ -164,7 +151,7 @@ class _CompassDial extends StatelessWidget {
               shape: BoxShape.circle,
               color: HmpColors.cream50,
               border: Border.all(
-                color: aligned ? HmpColors.verify : const Color(0x1F261713),
+                color: aligned ? HmpColors.verify : const Color(0x1F2A2021),
                 width: aligned ? 3 : 1.5,
               ),
               boxShadow: HmpShadows.card,
@@ -195,14 +182,7 @@ class _CompassDial extends StatelessWidget {
                     width: 3,
                     height: 62,
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          aligned ? HmpColors.verify : HmpColors.catMosque,
-                          HmpColors.cocoa900.withValues(alpha: 0.05),
-                        ],
-                      ),
+                      color: aligned ? HmpColors.verify : HmpColors.catMosque,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -216,7 +196,7 @@ class _CompassDial extends StatelessWidget {
             height: 12,
             decoration: const BoxDecoration(
               shape: BoxShape.circle,
-              color: HmpColors.cocoa800,
+              color: HmpColors.plum800,
             ),
           ),
         ],
@@ -234,10 +214,10 @@ class _DialPainter extends CustomPainter {
     final r = size.shortestSide / 2;
     final tick = Paint()
       ..strokeWidth = 1.5
-      ..color = const Color(0x33261713);
+      ..color = const Color(0x332A2021);
     final major = Paint()
       ..strokeWidth = 2
-      ..color = const Color(0x66261713);
+      ..color = const Color(0x662A2021);
 
     for (var deg = 0; deg < 360; deg += 15) {
       final isMajor = deg % 90 == 0;
@@ -255,7 +235,7 @@ class _DialPainter extends CustomPainter {
         style: TextStyle(
           fontFamily: HmpFonts.ui,
           fontSize: 14,
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w700,
           color: HmpColors.closed,
         ),
       ),

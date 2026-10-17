@@ -69,7 +69,7 @@ class _Segment extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
           decoration: BoxDecoration(
-            color: active ? HmpColors.cocoa800 : Colors.transparent,
+            color: active ? HmpColors.plum800 : Colors.transparent,
             borderRadius: BorderRadius.circular(9),
           ),
           child: Row(
@@ -78,7 +78,7 @@ class _Segment extends StatelessWidget {
               Icon(
                 icon,
                 size: 15,
-                color: active ? HmpColors.cream50 : HmpColors.cocoa700,
+                color: active ? HmpColors.cream50 : HmpColors.plum700,
               ),
               const SizedBox(width: 6),
               Text(
@@ -87,7 +87,7 @@ class _Segment extends StatelessWidget {
                   fontFamily: HmpFonts.ui,
                   fontWeight: FontWeight.w700,
                   fontSize: 12,
-                  color: active ? HmpColors.cream50 : HmpColors.cocoa700,
+                  color: active ? HmpColors.cream50 : HmpColors.plum700,
                 ),
               ),
             ],

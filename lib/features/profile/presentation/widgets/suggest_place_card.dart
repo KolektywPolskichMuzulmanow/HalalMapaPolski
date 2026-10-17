@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
-import 'package:halal_map_polskie/shared/widgets/pressable_scale.dart';
+import 'package:halal_map_polskie/shared/widgets/tappable.dart';
 
 /// About-screen "Suggest a place" call-to-action card (004-profile-screen
 /// FR-013): a tappable umber-tinted card with a pin-plus tile, title + sub, and
@@ -24,15 +24,16 @@ class SuggestPlaceCard extends StatelessWidget {
         button: true,
         label: l10n.rowSuggestPlace,
         hint: isRtl ? 'يفتح رابطًا خارجيًا' : 'Opens an external link',
-        child: PressableScale(
+        child: Tappable(
+          borderRadius: BorderRadius.circular(HmpRadii.cardCompact),
           onTap: onTap,
-          child: Container(
+          child: Ink(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: HmpColors.umber600.withValues(alpha: 0.10),
+              color: HmpColors.mauve600.withValues(alpha: 0.10),
               borderRadius: BorderRadius.circular(HmpRadii.cardCompact),
               border: Border.all(
-                color: HmpColors.umber600.withValues(alpha: 0.35),
+                color: HmpColors.mauve600.withValues(alpha: 0.35),
               ),
             ),
             child: Row(
@@ -42,13 +43,13 @@ class SuggestPlaceCard extends StatelessWidget {
                   height: 44,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: HmpColors.umber600.withValues(alpha: 0.16),
+                    color: HmpColors.mauve600.withValues(alpha: 0.16),
                     borderRadius: BorderRadius.circular(HmpRadii.iconSm),
                   ),
                   child: const Icon(
                     Icons.add_location_alt_outlined,
                     size: 22,
-                    color: HmpColors.umber600,
+                    color: HmpColors.mauve600,
                   ),
                 ),
                 const SizedBox(width: 14),
@@ -62,8 +63,8 @@ class SuggestPlaceCard extends StatelessWidget {
                         style: const TextStyle(
                           fontFamily: HmpFonts.ui,
                           fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: HmpColors.cocoa900,
+                          fontWeight: FontWeight.w700,
+                          color: HmpColors.plum900,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -72,7 +73,7 @@ class SuggestPlaceCard extends StatelessWidget {
                         style: const TextStyle(
                           fontFamily: HmpFonts.ui,
                           fontSize: 11.5,
-                          color: HmpColors.cocoa700,
+                          color: HmpColors.plum700,
                         ),
                       ),
                     ],
@@ -82,7 +83,7 @@ class SuggestPlaceCard extends StatelessWidget {
                 Icon(
                   isRtl ? Icons.north_west : Icons.north_east,
                   size: 18,
-                  color: HmpColors.umber600,
+                  color: HmpColors.mauve600,
                 ),
               ],
             ),

@@ -2,58 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:halal_map_polskie/core/env/env.dart';
+import 'package:halal_map_polskie/core/links/open_external_link.dart';
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
-import 'package:halal_map_polskie/shared/widgets/pressable_scale.dart';
-
-import '../link_actions.dart';
+import 'package:halal_map_polskie/shared/widgets/tappable.dart';
 
 /// The "accounts are coming soon" banner at the top of the Profile landing
-/// (004-profile-screen FR-002): a cocoa→umber gradient card with a glowing
-/// clock ring, a floating "● Wkrótce" badge, a Lora headline with an italic
-/// sand accent word, a subline, and a primary "Notify me" button that opens
-/// the external form. Ambient glow + badge-float honor reduced motion (FR-018).
-class ComingSoonBanner extends ConsumerStatefulWidget {
+/// (004-profile-screen FR-002): a flat plum card with a clock ring, a
+/// "● Wkrótce" badge, a headline with an accent word, a subline, and a primary
+/// "Notify me" button that opens the external form. Static since 006 (FR-017:
+/// no gradient, glow or floating badge).
+class ComingSoonBanner extends ConsumerWidget {
   const ComingSoonBanner({super.key});
 
   @override
-  ConsumerState<ComingSoonBanner> createState() => _ComingSoonBannerState();
-}
-
-class _ComingSoonBannerState extends ConsumerState<ComingSoonBanner>
-    with TickerProviderStateMixin {
-  late final AnimationController _glow = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 3400),
-  );
-  late final AnimationController _float = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 3200),
-  );
-
-  bool _started = false;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_started) return;
-    _started = true;
-    // Honor reduced motion: leave controllers at rest (no ambient loops).
-    if (!MediaQuery.of(context).disableAnimations) {
-      _glow.repeat(reverse: true);
-      _float.repeat(reverse: true);
-    }
-  }
-
-  @override
-  void dispose() {
-    _glow.dispose();
-    _float.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
 
     return Padding(
@@ -62,11 +25,7 @@ class _ComingSoonBannerState extends ConsumerState<ComingSoonBanner>
       ),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [HmpColors.cocoa800, HmpColors.umber600],
-          ),
+          color: HmpColors.plum800,
           borderRadius: BorderRadius.circular(24),
           boxShadow: HmpShadows.card,
         ),
@@ -75,9 +34,9 @@ class _ComingSoonBannerState extends ConsumerState<ComingSoonBanner>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _ClockRing(glow: _glow),
+              const _ClockRing(),
               const SizedBox(height: 16),
-              _Badge(float: _float, label: l10n.comingSoonBadge),
+              _Badge(label: l10n.comingSoonBadge),
               const SizedBox(height: 12),
               Text.rich(
                 TextSpan(
@@ -86,16 +45,15 @@ class _ComingSoonBannerState extends ConsumerState<ComingSoonBanner>
                     TextSpan(
                       text: l10n.comingSoonHeadlineAccent,
                       style: const TextStyle(
-                        fontStyle: FontStyle.italic,
                         color: HmpColors.sand400,
                       ),
                     ),
                   ],
                 ),
                 style: const TextStyle(
-                  fontFamily: HmpFonts.display,
+                  fontFamily: HmpFonts.ui,
                   fontSize: 21,
-                  fontWeight: FontWeight.w500,
+                  fontWeight: FontWeight.w700,
                   height: 1.15,
                   color: HmpColors.cream50,
                 ),
@@ -124,77 +82,54 @@ class _ComingSoonBannerState extends ConsumerState<ComingSoonBanner>
 }
 
 class _ClockRing extends StatelessWidget {
-  const _ClockRing({required this.glow});
-
-  final Animation<double> glow;
+  const _ClockRing();
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: glow,
-      builder: (_, child) {
-        final t = glow.value; // 0..1
-        return Container(
-          width: 72,
-          height: 72,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: HmpColors.sand400.withValues(alpha: 0.12),
-            border: Border.all(
-              color: HmpColors.sand400.withValues(alpha: 0.55),
-              width: 2,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: HmpColors.sand400.withValues(alpha: 0.5 * t),
-                blurRadius: 24 * t,
-              ),
-            ],
-          ),
-          child: child,
-        );
-      },
+    return Container(
+      width: 72,
+      height: 72,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: HmpColors.sand400.withValues(alpha: 0.12),
+        border: Border.all(
+          color: HmpColors.sand400.withValues(alpha: 0.55),
+          width: 2,
+        ),
+      ),
       child: const Icon(Icons.schedule, size: 26, color: HmpColors.sand400),
     );
   }
 }
 
 class _Badge extends StatelessWidget {
-  const _Badge({required this.float, required this.label});
+  const _Badge({required this.label});
 
-  final Animation<double> float;
   final String label;
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: float,
-      builder: (_, child) => Transform.translate(
-        offset: Offset(0, -1.5 * float.value),
-        child: child,
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: HmpColors.sand400.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(HmpRadii.pill),
       ),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
-          color: HmpColors.sand400.withValues(alpha: 0.16),
-          borderRadius: BorderRadius.circular(HmpRadii.pill),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.circle, size: 7, color: HmpColors.sand400),
-            const SizedBox(width: 7),
-            Text(
-              label,
-              style: const TextStyle(
-                fontFamily: HmpFonts.ui,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: HmpColors.sand400,
-              ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.circle, size: 7, color: HmpColors.sand400),
+          const SizedBox(width: 7),
+          Text(
+            label,
+            style: const TextStyle(
+              fontFamily: HmpFonts.ui,
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: HmpColors.sand400,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -208,10 +143,11 @@ class _NotifyButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PressableScale(
+    return Tappable(
+      borderRadius: BorderRadius.circular(HmpRadii.button),
       onTap: onTap,
       semanticLabel: label,
-      child: Container(
+      child: Ink(
         width: double.infinity,
         padding: const EdgeInsets.symmetric(vertical: HmpSpacing.buttonV),
         decoration: BoxDecoration(
@@ -228,13 +164,13 @@ class _NotifyButton extends StatelessWidget {
                 style: const TextStyle(
                   fontFamily: HmpFonts.ui,
                   fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: HmpColors.cocoa900,
+                  fontWeight: FontWeight.w700,
+                  color: HmpColors.plum900,
                 ),
               ),
             ),
             const SizedBox(width: 8),
-            const Icon(Icons.north_east, size: 16, color: HmpColors.cocoa900),
+            const Icon(Icons.north_east, size: 16, color: HmpColors.plum900),
           ],
         ),
       ),

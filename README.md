@@ -1,4 +1,4 @@
-# Halal Map Polskie
+# Halal Mapa Polski
 
 Modern, community-built halal discovery map for Muslims in Poland. Flutter mobile app (iOS + Android).
 
@@ -6,7 +6,7 @@ No ads, no tracking, no paywalls — analytics is off by default and location is
 
 ## What's shipped
 
-The app boots into onboarding, then a 5-tab shell (**Strona / Mapa / Dodaj / Zapisane / Profil**).
+The app boots through the client's static splash into onboarding, then a 5-tab shell (**Strona / Mapa / E-sklepy / Zapisane / Profil**).
 
 | Feature | Spec | Status |
 |---|---|---|
@@ -18,15 +18,16 @@ The app boots into onboarding, then a 5-tab shell (**Strona / Mapa / Dodaj / Zap
 | Saved (Zapisane) — bookmark list, category filter chips, nearest-first | — | ✅ |
 | Prayer times — Mawaqit per-mosque times (yearly calendar cached offline), Home next-prayer pill | — | ✅ |
 | Qibla compass — live heading via `flutter_compass`, static fallback | — | ✅ |
-| Add (Dodaj) | — | placeholder screen |
+| E-sklepy — curated online shops (halal meat, clothing) from two client Google Sheets; also in Home search | `specs/006-shops-and-rebrand/` | ✅ |
+| Client rebrand — name "Halal Mapa Polski", static client splash, Helvetica-style type, plum/cream palette, no decoration | `specs/006-shops-and-rebrand/` | ✅ |
 
-Place data at launch comes from a published Google Sheet (CSV), loaded by `PlaceRepository` — there is no backend yet (it lives in a separate future repo).
+Place data comes from a published Google Sheet (CSV), loaded by `PlaceRepository`; online shops come from two more client sheets, loaded by `ShopRepository` (`lib/core/shops/`). There is no backend yet (it lives in a separate future repo).
 
 The app is **locked to the light theme** (`app.dart` sets `themeMode: ThemeMode.light`) — the widget layer doesn't branch on brightness yet, so the device's dark-mode setting is intentionally ignored until the full dark-mode pass ships. See `.ai_project_memory/constitution-frontend.md` §2.10 / §6.6.
 
 ## Tech stack
 
-Flutter (stable, Dart ≥ 3.5) · Riverpod (`flutter_riverpod`) · `go_router` · `maplibre_gl` (custom warm cocoa/cream style) · `geolocator` + `permission_handler` · `dio` + `csv` (Google-Sheet place source) · `flutter_secure_storage` + `shared_preferences` · `intl` + ARB (pl / en / ar with RTL) · `url_launcher`. See `.ai_project_memory/constitution-frontend.md` §I for the authoritative stack and rationale.
+Flutter (stable, Dart ≥ 3.5) · Riverpod (`flutter_riverpod`) · `go_router` · `maplibre_gl` (custom warm cream style) · `geolocator` + `permission_handler` · `dio` + `csv` (Google-Sheet place source) · `flutter_secure_storage` + `shared_preferences` · `intl` + ARB (pl / en / ar with RTL) · `url_launcher`. See `.ai_project_memory/constitution-frontend.md` §I for the authoritative stack and rationale.
 
 ## Getting started
 
@@ -45,7 +46,7 @@ The app runs without a MapTiler key — the map falls back gracefully — but th
 
 ## Environment variables (`--dart-define`)
 
-All keys are read in `lib/core/env/env.dart` (plus `lib/core/places/data/places_config.dart`). Defaults make the app runnable with no flags; override per build.
+All keys are read in `lib/core/env/env.dart` (plus `lib/core/places/data/places_config.dart` and `lib/core/shops/data/shops_config.dart`). Defaults make the app runnable with no flags; override per build.
 
 | Key | Purpose | Default |
 |---|---|---|
@@ -53,9 +54,11 @@ All keys are read in `lib/core/env/env.dart` (plus `lib/core/places/data/places_
 | `MAP_STYLE_URL_LIGHT` | MapLibre style URL (light) | `asset://assets/map_styles/halalmap-light.json` |
 | `MAP_STYLE_URL_DARK` | MapLibre style URL (dark) | `asset://assets/map_styles/halalmap-dark.json` |
 | `PLACES_SHEET_ID` | Published Google-Sheet id for the launch place list (not secret) | `1z2UpkDUv7VoDsCbzsBm1fXq7UODZe3iHXj2988G_dms` |
+| `MEAT_SHOPS_SHEET_ID` | Published Google-Sheet id for the E-sklepy halal-meat list (not secret) | `1Jp0nfedALOUyeFMQnkiKbL4zltHv31ZoIsih_Af-dUM` |
+| `CLOTHING_SHOPS_SHEET_ID` | Published Google-Sheet id for the E-sklepy clothing list (not secret) | `1QLIQCSvU69s-cOG0IyROi0FSHA8MHvewYvHZe-fK9T8` |
 | `API_BASE_URL` | Backend base URL (future) | `http://localhost:8080` |
 | `SENTRY_DSN` | Crash reporter (opt-in; empty = disabled) | *(empty)* |
-| `SUGGEST_FORM_URL` | Profile "Suggest a place" / notify form | `https://forms.gle/REPLACE-suggest-place` |
+| `SUGGEST_FORM_URL` | "Suggest a place" / "Suggest a shop" / notify form | `https://forms.gle/REPLACE-suggest-place` |
 | `WEBSITE_URL` | Profile → website link | `https://example.pl` |
 | `PRIVACY_URL` | Profile → privacy policy link | `https://example.pl/privacy` |
 | `TERMS_URL` | Profile → terms link | `https://example.pl/terms` |
@@ -97,9 +100,15 @@ Android release builds are local for now: `flutter build apk --release` / `flutt
 
 ## Fonts
 
-The four brand families are **bundled and active** (committed under `assets/fonts/`, declared in `pubspec.yaml`): Plus Jakarta Sans (UI/body), Lora (display headings; italic 500 is the brand voice), Amiri (Arabic text only), JetBrains Mono (small chrome labels).
+Two families are bundled (`assets/fonts/`, declared in `pubspec.yaml`), regular (400) and bold (700) only: **TeX Gyre Heros** (a free Helvetica clone, GUST Font License) for all Latin text and **Noto Sans Arabic** (SIL OFL) for Arabic. Their licences ship in the same folders and appear on the in-app licences page. See `specs/006-shops-and-rebrand/research.md` R5/R6.
 
-To regenerate launcher icons / splash screens from a new source image, temporarily add `flutter_native_splash` and `flutter_launcher_icons` as dev_dependencies, run their generators, then remove the packages again.
+Native launch screens are generated by `flutter_native_splash` (a dev_dependency) from `assets/splash/*` and `flutter_native_splash.yaml`:
+
+```bash
+dart run flutter_native_splash:create
+```
+
+The in-app `SplashScreen` draws the same artwork; keep `kSplashCompositionWidth` equal to the composition image width ÷ 4 (a test enforces it). The current images are placeholders until the client's hi-res exports arrive (`assets/splash/README.md`).
 
 ## Project structure
 
