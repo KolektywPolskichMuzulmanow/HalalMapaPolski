@@ -72,7 +72,8 @@ class FilterSheet extends ConsumerWidget {
                 for (final c in categories)
                   FilterChip(
                     selected: active.contains(c),
-                    label: Text('${c.glyph}  ${c.label(l10n)}'),
+                    avatar: Icon(c.icon, size: 18, color: c.color),
+                    label: Text(c.label(l10n)),
                     onSelected: (_) => notifier.toggle(c),
                     showCheckmark: false,
                     backgroundColor: HmpColors.cream100,

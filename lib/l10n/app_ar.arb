@@ -67,14 +67,10 @@
   "refreshCaption": "جارٍ تحديث الخريطة…",
 
   "mapSearchHint": "ابحث على الخريطة…",
-  "listFilterHint": "تصفية القائمة…",
-  "mapToggleList": "قائمة",
-  "mapShowList": "عرض القائمة",
   "mapSortNearest": "الأقرب",
   "mapSortAlphabetical": "أبجديًا",
   "mapSortByCategory": "حسب الفئة",
   "mapFiltersTitle": "عوامل التصفية",
-  "mapAllPlacesTitle": "كل الأماكن",
   "mapPlacesCount": "{count, plural, one{{count} مكان} other{{count} مكان}}",
   "@mapPlacesCount": {
     "placeholders": { "count": { "type": "int" } }
@@ -82,6 +78,14 @@
   "mapLocateMe": "أظهر موقعي",
   "mapNavigate": "التنقل",
   "mapPrayerTimes": "أوقات الصلاة",
+  "mapPlacesInView": "{count, plural, =0{لا توجد أماكن في هذا العرض} one{مكان واحد في هذا العرض} two{مكانان في هذا العرض} few{{count} أماكن في هذا العرض} many{{count} مكانًا في هذا العرض} other{{count} مكان في هذا العرض}}",
+  "mapPlacesOutsideView": "خارج هذا العرض",
+  "mapDetails": "التفاصيل",
+  "mapSave": "حفظ",
+  "mapSaved": "محفوظ",
+  "mapCloseCard": "إغلاق بطاقة المكان",
+  "mapSheetHandle": "تغيير ارتفاع القائمة",
+  "mapFiltersActive": "عوامل التصفية، مفعّلة",
 
   "prayerFajr": "الفجر",
   "prayerDhuhr": "الظهر",

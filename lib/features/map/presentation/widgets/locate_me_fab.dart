@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
 
-/// Parchment-glass locate-me button (design "Locate-me FAB"): recenters the
-/// camera on the user dot.
+/// Locate-me button: recenters the camera on the user dot. Rides just above
+/// the sheet or card (007 FR-018).
 class LocateMeFab extends StatelessWidget {
   const LocateMeFab({required this.onTap, super.key});
 
@@ -17,7 +17,7 @@ class LocateMeFab extends StatelessWidget {
       button: true,
       label: l10n.mapLocateMe,
       child: Material(
-        color: const Color(0xF5FBF8EF),
+        color: HmpColors.cream50,
         borderRadius: BorderRadius.circular(14),
         elevation: 2,
         shadowColor: HmpColors.plum950,
@@ -25,8 +25,8 @@ class LocateMeFab extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
           onTap: onTap,
           child: const SizedBox(
-            width: 44,
-            height: 44,
+            width: 48,
+            height: 48,
             child: Icon(Icons.my_location, size: 22, color: HmpColors.plum800),
           ),
         ),

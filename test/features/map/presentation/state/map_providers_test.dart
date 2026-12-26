@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:halal_map_polskie/core/location/location_service.dart';
+import 'package:halal_map_polskie/core/map/projection.dart';
 import 'package:halal_map_polskie/core/places/domain/category.dart';
 import 'package:halal_map_polskie/core/places/domain/place.dart';
 import 'package:halal_map_polskie/features/map/presentation/state/map_providers.dart';
@@ -67,6 +68,38 @@ void main() {
         container.read(visiblePlacesProvider).map((e) => e.name),
         ['alpha', 'Zeta'],
       );
+    });
+  });
+
+  group('mapListProvider', () {
+    final near = _p('Near', 52.01, 21.0);
+    final far = _p('Far', 54.35, 18.64);
+
+    ProviderContainer container() {
+      final c = ProviderContainer(
+        overrides: [
+          categoryFilteredProvider.overrideWithValue([far, near]),
+          userLatLngProvider.overrideWithValue(null),
+        ],
+      );
+      addTearDown(c.dispose);
+      return c;
+    }
+
+    test('everything is in view until the map is laid out', () {
+      final list = container().read(mapListProvider);
+      expect(list.inView, [far, near]);
+      expect(list.others, isEmpty);
+    });
+
+    test('splits on the visible bounds and loses nothing', () {
+      final c = container();
+      c.read(mapBoundsProvider.notifier).set(
+            const GeoBounds(south: 51.9, west: 20.9, north: 52.1, east: 21.1),
+          );
+      final list = c.read(mapListProvider);
+      expect(list.inView, [near]);
+      expect(list.others, [far]);
     });
   });
 }

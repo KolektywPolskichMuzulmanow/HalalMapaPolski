@@ -1,137 +1,186 @@
 import 'dart:async';
 
+import 'package:flutter/gestures.dart' show kTouchSlop;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:halal_map_polskie/core/location/location_service.dart';
-import 'package:halal_map_polskie/core/map/cluster.dart';
 import 'package:halal_map_polskie/core/map/map_engine.dart';
 import 'package:halal_map_polskie/core/map/projection.dart';
 import 'package:halal_map_polskie/core/places/domain/place.dart';
 
+import '../pin_icons.dart';
 import '../state/map_providers.dart';
-import 'map_marker_layer.dart';
+import '../state/map_selection_notifier.dart';
 
-/// The interactive map surface: the [MapEngine] basemap with a [MapMarkerLayer]
-/// composited on top.
+/// The interactive map. It hands the [MapEngine] what to draw (pins, the
+/// selection, the user dot) and reports what the user does with it.
 ///
-/// This widget owns the camera + engine state. The native surface is built once
-/// (it does not depend on the camera) and cached; the live camera is held in a
-/// [ValueNotifier] that the marker layer listens to, so each camera frame only
-/// re-places the markers — it never rebuilds `MapView` or reconfigures the
-/// native view (003-map-screen R3). Re-clustering is deferred until movement
-/// settles so pins keep a stable identity mid-gesture.
+/// The native surface is built once and cached: rebuilding this widget never
+/// reconfigures it (003-map-screen R3).
 class MapView extends ConsumerStatefulWidget {
   const MapView({
-    required this.initialLat,
-    required this.initialLng,
-    required this.initialZoom,
+    required this.initialCamera,
     required this.styleJson,
-    this.onPinTap,
-    this.onMapTap,
+    required this.restingPadding,
+    required this.onPlaceTap,
+    required this.onMapTap,
+    required this.onMapDrag,
     super.key,
   });
 
-  final double initialLat;
-  final double initialLng;
-  final double initialZoom;
+  final CameraTarget initialCamera;
   final String styleJson;
-  final void Function(Place place)? onPinTap;
-  final VoidCallback? onMapTap;
+
+  /// What covers the map at rest: the top controls and the slim sheet.
+  final EdgeInsets restingPadding;
+
+  final void Function(String placeId) onPlaceTap;
+  final VoidCallback onMapTap;
+
+  /// Called once per gesture when the user starts dragging the map.
+  final VoidCallback onMapDrag;
 
   @override
   ConsumerState<MapView> createState() => _MapViewState();
 }
 
 class _MapViewState extends ConsumerState<MapView> {
-  late final ValueNotifier<CameraSnapshot> _camera;
-  bool _centeredOnUser = false;
-  Timer? _reclusterTimer;
-  Widget? _mapSurface;
+  static const Duration _settle = Duration(milliseconds: 150);
+
+  late CameraSnapshot _camera;
+  Size _size = Size.zero;
+  Timer? _settleTimer;
+  Widget? _surface;
+  Offset? _dragOrigin;
+
+  /// Once the user has moved the map or it has been centred on them, a late
+  /// location fix must not pull it away.
+  bool _positioned = false;
+
+  MapEngine get _engine => ref.read(mapEngineProvider);
+  bool get _animate => !MediaQuery.of(context).disableAnimations;
 
   @override
   void initState() {
     super.initState();
-    _camera = ValueNotifier(
-      CameraSnapshot(
-        centerLat: widget.initialLat,
-        centerLng: widget.initialLng,
-        zoom: widget.initialZoom,
-      ),
+    _camera = CameraSnapshot(
+      centerLat: widget.initialCamera.lat,
+      centerLng: widget.initialCamera.lng,
+      zoom: widget.initialCamera.zoom,
     );
+    ref
+      ..listenManual(
+        categoryFilteredProvider,
+        (_, places) => _engine.setMarkers([for (final p in places) _marker(p)]),
+        fireImmediately: true,
+      )
+      ..listenManual(
+        selectedPlaceProvider,
+        (_, place) =>
+            _engine.setSelectedMarker(place == null ? null : _marker(place)),
+        fireImmediately: true,
+      )
+      ..listenManual(
+        userLatLngProvider,
+        (_, user) => _onUserLocation(user),
+        fireImmediately: true,
+      );
   }
 
   @override
   void dispose() {
-    _reclusterTimer?.cancel();
-    _camera.dispose();
+    _settleTimer?.cancel();
     super.dispose();
   }
 
-  void _onCameraChanged(CameraSnapshot camera) {
-    // Repaint-only reposition (drives the marker layer's listenable).
-    _camera.value = camera;
-    // Defer re-clustering until movement settles so pins don't pop between
-    // clustered/unclustered mid-gesture.
-    _reclusterTimer?.cancel();
-    _reclusterTimer = Timer(const Duration(milliseconds: 150), () {
-      if (mounted) ref.read(mapZoomProvider.notifier).set(camera.zoom);
+  static MapMarker _marker(Place p) => MapMarker(
+        id: p.id,
+        lat: p.lat,
+        lng: p.lng,
+        icon: pinIconName(p.category),
+      );
+
+  void _onUserLocation(LatLng? user) {
+    _engine.setUserLocation(user);
+    if (user == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _positioned) return;
+      if (ref.read(selectedPlaceIdProvider) != null) return;
+      _positioned = true;
+      _engine.flyTo(
+        lat: user.lat,
+        lng: user.lng,
+        padding: widget.restingPadding,
+        animate: _animate,
+      );
     });
   }
 
-  void _onClusterTap(PlaceCluster cluster) {
-    final reduceMotion = MediaQuery.of(context).disableAnimations;
-    ref.read(mapEngineProvider).flyTo(
-          lat: cluster.lat,
-          lng: cluster.lng,
-          zoom: _camera.value.zoom + 2,
-          animate: !reduceMotion,
-        );
+  void _onCameraChanged(CameraSnapshot camera) {
+    _camera = camera;
+    _scheduleBounds();
+  }
+
+  /// Publishes the visible bounds once movement stops, so the list doesn't
+  /// churn during a gesture.
+  void _scheduleBounds([Duration delay = _settle]) {
+    _settleTimer?.cancel();
+    _settleTimer = Timer(delay, () {
+      if (!mounted || _size.isEmpty) return;
+      ref
+          .read(mapBoundsProvider.notifier)
+          .set(visibleBounds(_camera, _size, widget.restingPadding));
+    });
+  }
+
+  void _onPointerMove(PointerMoveEvent event) {
+    final origin = _dragOrigin;
+    if (origin == null || (event.position - origin).distance < kTouchSlop) {
+      return;
+    }
+    _dragOrigin = null;
+    _positioned = true;
+    widget.onMapDrag();
+  }
+
+  void _onClusterTap(double lat, double lng) {
+    _positioned = true;
+    _engine.flyTo(
+      lat: lat,
+      lng: lng,
+      zoom: _engine.zoom + 2,
+      padding: widget.restingPadding,
+      animate: _animate,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final engine = ref.watch(mapEngineProvider);
-    final items = ref.watch(clusterLayerProvider);
-    final user = ref.watch(userLatLngProvider);
-
-    if (user != null && !_centeredOnUser) {
-      _centeredOnUser = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        engine.recenterOn(
-          lat: user.lat,
-          lng: user.lng,
-          zoom: _camera.value.zoom,
-        );
-      });
-    }
-
-    _mapSurface ??= engine.buildMap(
-      initialCamera: CameraTarget(
-        lat: widget.initialLat,
-        lng: widget.initialLng,
-        zoom: widget.initialZoom,
-      ),
+    final pixelRatio = MediaQuery.devicePixelRatioOf(context);
+    _surface ??= _engine.buildMap(
+      initialCamera: widget.initialCamera,
       styleJson: widget.styleJson,
+      loadIcons: () => renderPinIcons(pixelRatio),
       onCameraChanged: _onCameraChanged,
-      onTapMap: (_, __) => widget.onMapTap?.call(),
+      onTapMarker: (id) => widget.onPlaceTap(id),
+      onTapCluster: _onClusterTap,
+      onTapMap: () => widget.onMapTap(),
+      attributionBottom: widget.restingPadding.bottom + 8,
     );
 
-    return Stack(
-      children: [
-        Positioned.fill(child: RepaintBoundary(child: _mapSurface!)),
-        Positioned.fill(
-          child: RepaintBoundary(
-            child: MapMarkerLayer(
-              camera: _camera,
-              items: items,
-              user: user,
-              onPinTap: widget.onPinTap,
-              onClusterTap: _onClusterTap,
-            ),
-          ),
-        ),
-      ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.biggest != _size) {
+          _size = constraints.biggest;
+          _scheduleBounds(Duration.zero);
+        }
+        return Listener(
+          onPointerDown: (e) => _dragOrigin = e.position,
+          onPointerMove: _onPointerMove,
+          child: _surface,
+        );
+      },
     );
   }
 }

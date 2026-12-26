@@ -5,6 +5,32 @@ All notable changes to Halal Mapa Polski are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — Map redesign
+
+Spec `specs/007-map-redesign/`.
+
+### Changed
+
+- **Clearer map**: main roads, side streets and motorways differ in width and
+  colour, and streets, districts, towns and stations are labelled.
+- **More map**: a slim bar at the bottom instead of the fixed row of cards,
+  and only category chips in the row under the search bar.
+- **One bottom sheet** you can drag to slim, half or full height. It lists the
+  places on screen first, then all the others, and replaces the Mapa/Lista
+  switch and the separate list.
+- **One place card** when you tap a pin, a list row or a search result, with
+  Navigate, Save and Details. The map moves so the place stays visible.
+- Pins, clusters and the location dot are part of the map itself. Pins show
+  white icons instead of emoji.
+- Map search shows up to 50 results instead of 8.
+
+### Fixed
+
+- The map can be dragged when the drag starts on a pin or a cluster.
+- Status bar icons are readable on the map.
+- Without a location the list's sort says "Alfabetycznie", which is what it
+  does, instead of "Najbliższe".
+
 ## [Unreleased] — 1.0.0+6
 
 Client feedback release (spec `specs/006-shops-and-rebrand/`, ADR-001).
