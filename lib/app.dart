@@ -16,7 +16,7 @@ class App extends ConsumerWidget {
     final locale = ref.watch(localeNotifierProvider).locale;
 
     return MaterialApp.router(
-      title: 'Halal Map Polskie',
+      title: 'Halal Mapa Polski',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
