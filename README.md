@@ -1,119 +1,162 @@
-# Halal Map Polskie
+# Halal Mapa Polski
 
-Modern, community-built halal discovery map for Muslims in Poland. Flutter mobile app (iOS + Android).
+## Description / Opis
 
-No ads, no tracking, no paywalls — analytics is off by default and location is only-while-using at approximate accuracy. See `.ai_project_memory/constitution.md` §1.7 for the privacy commitments and [`.ai_project_memory/`](./.ai_project_memory/) for full project context, architecture, and constitutions.
+**EN**
 
-## What's shipped
+Halal Mapa Polski is a free and open-source mobile app that lets users find places related to Islam in Poland.
+It is not always easy to find these places around you, and many places in Poland do not advertise catering to Muslims (or being halal) online or on Google Maps.
+This app intends to list these places by gathering information from users, who can propose a new place to be added, and from contributors from Kolektyw Polskich Muzułmanów (collective of Polish Muslims), who created this project.
 
-The app boots into onboarding, then a 5-tab shell (**Strona / Mapa / Dodaj / Zapisane / Profil**).
+**PL**
 
-| Feature | Spec | Status |
-|---|---|---|
-| Onboarding & location-permission flow (single CTA — no login/guest split) | `specs/001-onboarding-flow/` | ✅ |
-| Home — greeting, search, category chips, prayer pill, mini-map, nearby places | `specs/002-home-screen/` | ✅ |
-| Map — MapLibre custom basemap, pins/clusters, filters, list/map toggle, locate-me | `specs/003-map-screen/` | ✅ |
-| Profile (guest) — coming-soon banner, Language (pl/en/ar live switch), Qibla, About | `specs/004-profile-screen/` | ✅ |
-| Place detail — editorial page with community note, coordinates, Navigate/Save | — | ✅ |
-| Saved (Zapisane) — bookmark list, category filter chips, nearest-first | — | ✅ |
-| Prayer times — Mawaqit per-mosque times (yearly calendar cached offline), Home next-prayer pill | — | ✅ |
-| Qibla compass — live heading via `flutter_compass`, static fallback | — | ✅ |
-| Add (Dodaj) | — | placeholder screen |
+Halal Mapa Polski to aplikacja mobilna, będąca wolnym i otwartym oprogramowaniem, umożliwiająca użytkownikom znalezienie miejsc związanych z islamem w Polsce.
+Nie zawsze jest łatwo znaleźć takie miejsca wokół siebie. Wiele miejsc nie reklamuje się jako miejsca dla muzułmanów (bądź będące halal) w internecie lub na mapach Google.
+Aplikacja ma na celu zbudowanie listy takich miejsc poprzez zbieranie informacji od użytkowników, którzy mogą zaproponować nowe miejsce oraz od członków Kolektywu Polskich Muzułmanów, którzy założyli ten projekt.
 
-Place data at launch comes from a published Google Sheet (CSV), loaded by `PlaceRepository` — there is no backend yet (it lives in a separate future repo).
+## Installation / Instalacja
 
-The app is **locked to the light theme** (`app.dart` sets `themeMode: ThemeMode.light`) — the widget layer doesn't branch on brightness yet, so the device's dark-mode setting is intentionally ignored until the full dark-mode pass ships. See `.ai_project_memory/constitution-frontend.md` §2.10 / §6.6.
+iOS:
 
-## Tech stack
+[![Download on the App Store](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg)](https://apps.apple.com/app/id6756282374)
 
-Flutter (stable, Dart ≥ 3.5) · Riverpod (`flutter_riverpod`) · `go_router` · `maplibre_gl` (custom warm cocoa/cream style) · `geolocator` + `permission_handler` · `dio` + `csv` (Google-Sheet place source) · `flutter_secure_storage` + `shared_preferences` · `intl` + ARB (pl / en / ar with RTL) · `url_launcher`. See `.ai_project_memory/constitution-frontend.md` §I for the authoritative stack and rationale.
+Android:
 
-## Getting started
+[![Get it on Google Play](https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg)](https://play.google.com/store/apps/details?id=pl.kolektywmuzulmanow.halalmapapolski)
 
-Platform folders (`android/`, `ios/`), launcher icons, splash screens, fonts, and all platform permission config are **already committed** — a normal clone needs only:
+## What's new in version 1.0.0 / Co nowego w wersji 1.0.0
 
-```bash
-flutter pub get          # resolve dependencies
-flutter gen-l10n         # generate lib/l10n/generated/app_localizations.dart from the ARB files
-flutter analyze          # must be clean
-flutter run              # debug on a connected device / emulator
-```
+**EN**
 
-The app runs without a MapTiler key — the map falls back gracefully — but the custom basemap renders fully only when a key is supplied (see below).
+We rebuilt Halal Mapa Polski in Flutter for Android and iOS. The new version is available in Polish, English and Arabic.
 
-> Rebuilding platform folders from scratch is only needed if `android/`/`ios/` are ever deleted. In that case run `flutter create . --project-name halal_map_polskie --org pl.halalmap --platforms=android,ios --no-pub`, then re-apply the permission/app-id/SDK edits (location, camera, photos, notifications; `applicationId pl.kolektywmuzulmanow.halalmapapolski` (the store identity — iOS bundle id is the same value); `minSdk`/`targetSdk` follow Flutter's defaults, but `compileSdk` is pinned to `maxOf(flutter.compileSdkVersion, 37)` — required by `flutter_secure_storage` 11 and `permission_handler` 13; iOS `Info.plist` usage strings + `CFBundleLocalizations` pl/en/ar; `platform :ios, '13.0'`).
+You can switch between the map and a list of places, filter by category and save your favourite places. Each place has its own page with details and directions. You can also check prayer times for selected mosques and use the Qibla compass.
 
-## Environment variables (`--dart-define`)
+**PL**
 
-All keys are read in `lib/core/env/env.dart` (plus `lib/core/places/data/places_config.dart`). Defaults make the app runnable with no flags; override per build.
+Nową wersję Halal Mapy Polski na Androida i iOS stworzyliśmy od podstaw we Flutterze. Aplikacja jest dostępna po polsku, angielsku i arabsku.
 
-| Key | Purpose | Default |
-|---|---|---|
-| `MAP_TILES_KEY` | MapTiler tiles key, substituted into the custom style's `{key}` placeholder. **Never committed.** | *(empty — basemap degrades)* |
-| `MAP_STYLE_URL_LIGHT` | MapLibre style URL (light) | `asset://assets/map_styles/halalmap-light.json` |
-| `MAP_STYLE_URL_DARK` | MapLibre style URL (dark) | `asset://assets/map_styles/halalmap-dark.json` |
-| `PLACES_SHEET_ID` | Published Google-Sheet id for the launch place list (not secret) | `1z2UpkDUv7VoDsCbzsBm1fXq7UODZe3iHXj2988G_dms` |
-| `API_BASE_URL` | Backend base URL (future) | `http://localhost:8080` |
-| `SENTRY_DSN` | Crash reporter (opt-in; empty = disabled) | *(empty)* |
-| `SUGGEST_FORM_URL` | Profile "Suggest a place" / notify form | `https://forms.gle/REPLACE-suggest-place` |
-| `WEBSITE_URL` | Profile → website link | `https://example.pl` |
-| `PRIVACY_URL` | Profile → privacy policy link | `https://example.pl/privacy` |
-| `TERMS_URL` | Profile → terms link | `https://example.pl/terms` |
+Możesz przełączać się między mapą a listą miejsc, filtrować je według kategorii i zapisywać ulubione miejsca. Na stronie każdego miejsca znajdziesz szczegółowe informacje i odnośnik do nawigacji. Możesz też sprawdzić godziny modlitw w wybranych meczetach i wyznaczyć kierunek modlitwy za pomocą kompasu.
 
-```bash
-flutter run \
-  --dart-define=MAP_TILES_KEY=your_maptiler_key \
-  --dart-define=API_BASE_URL=https://api.halalmap.pl
-```
+## Contributing / współtworzenie
 
-For local development, put your keys in `dart_define.local.json` (gitignored — never commit it) and run:
+**EN**
 
-```bash
-flutter run --dart-define-from-file=dart_define.local.json
-```
+We welcome contributions in various forms, including:
+1. Reporting issues in the issues tab
+2. Adding new places using this Google Forms [link](https://docs.google.com/forms/d/e/1FAIpQLSfo_VYwGFPhDV0q1kwJXcy9lhJFMgnCq4c7p-9bv50IPse9qg/viewform)
+3. Contributing to the code
 
-```json
-{ "MAP_TILES_KEY": "your_maptiler_key" }
-```
+We are very thankful for all contributions!
 
-## Testing
+**PL**
 
-```bash
-flutter test                    # unit + widget (test/)
-flutter test integration_test/  # end-to-end flows on a device/emulator
-flutter analyze && dart format . # quality gate before commit
-```
+Chętnie przyjmiemy wsparcie w różnej postaci:
+1. Raportowanie problemów w sekcji "issues"
+2. Dodawanie nowych miejsc przez formularz Google pod tym [linkiem](https://docs.google.com/forms/d/e/1FAIpQLSfo_VYwGFPhDV0q1kwJXcy9lhJFMgnCq4c7p-9bv50IPse9qg/viewform)
+3. Współtworzenie kodu
 
-Integration suites cover the app smoke boot plus the home, map, and profile flows (`integration_test/`).
+Za każdą pomoc dziękujemy!
 
-## CI & iOS builds (`codemagic.yaml`)
+## Development
 
-Codemagic runs two workflows (setup notes are in the header comment of `codemagic.yaml`):
+The app uses Flutter and Dart for Android and iOS. Maps are rendered with MapLibre using MapTiler tiles. Place listings are loaded from a published Google Sheet.
 
-- **Analyze & Test** — on every PR: `flutter pub get` → `gen-l10n` → `analyze` → `test`.
-- **iOS (unsigned, for Sideloadly)** — on pushes to `develop`: builds an **unsigned** `Runner-unsigned.ipa` (no paid Apple Developer account needed). `MAP_TILES_KEY` comes from the Codemagic secret group `halalmap_secrets`. Download the artifact and sideload it onto an iPhone from Windows with [Sideloadly](https://sideloadly.io) using a free Apple ID (7-day validity, re-sideload to refresh; trust the profile under Settings → General → VPN & Device Management on first launch).
+Prerequisites:
+1. Flutter 3.44 or later with Dart 3.12 or later
+2. Android SDK and an Android device or emulator, or Xcode on macOS and an iOS device or simulator
+3. Your own MapTiler API key to display the map
 
-Android release builds are local for now: `flutter build apk --release` / `flutter build appbundle --release`.
+Setup after cloning the repository:
 
-## Fonts
-
-The four brand families are **bundled and active** (committed under `assets/fonts/`, declared in `pubspec.yaml`): Plus Jakarta Sans (UI/body), Lora (display headings; italic 500 is the brand voice), Amiri (Arabic text only), JetBrains Mono (small chrome labels).
-
-To regenerate launcher icons / splash screens from a new source image, temporarily add `flutter_native_splash` and `flutter_launcher_icons` as dev_dependencies, run their generators, then remove the packages again.
-
-## Project structure
+1. Install the dependencies and generate the translations from the repository root
 
 ```
-lib/
-├── main.dart, app.dart          # entry point + root widget / ProviderScope
-├── core/                        # cross-cutting: theme, map, location, places,
-│                                #   prayer_times, routing, env, links, storage, …
-├── features/                    # auth (onboarding), home, map, profile,
-│                                #   contribute, saved, places
-├── shared/widgets/              # reused widgets (PressableScale, FadeRiseIn, …)
-└── l10n/                        # app_pl.arb (source of truth), app_en.arb, app_ar.arb
-test/                            # mirrors lib/ — unit + widget tests
-integration_test/                # end-to-end flows
+flutter pub get
+flutter gen-l10n
 ```
 
-Feature-first layout with `data/` `domain/` `presentation/` sub-layers per feature when complexity warrants. The authoritative design system, component library, and screen catalogue live in [`.ai_project_memory/constitution-frontend.md`](./.ai_project_memory/constitution-frontend.md).
+2. Run the app on a connected device or emulator, replacing `YOUR_MAPTILER_KEY` with your own key. Do not commit your key to the repository.
+
+```
+flutter run --dart-define=MAP_TILES_KEY=YOUR_MAPTILER_KEY
+```
+
+3. Run static analysis and tests
+
+```
+flutter analyze
+flutter test
+```
+
+How to build:
+
+```
+flutter build appbundle --release --dart-define=MAP_TILES_KEY=YOUR_MAPTILER_KEY
+flutter build ipa --release --dart-define=MAP_TILES_KEY=YOUR_MAPTILER_KEY
+```
+
+Release builds require signing credentials. The iOS build requires macOS and Xcode. See [codemagic.yaml](codemagic.yaml) for the project's build and signing configuration.
+
+## Acknowledgements / Podziękowania
+
+**EN**
+
+We would like to thank all the contributors to the project. Kolektyw Polskich Muzułmanów (Polish Muslims Collective) for fundraising for costs of publishing the project. Individual members for contributions and support.
+Member who took publishing under their name on the app stores. As well as contributors to the code.
+
+Special thanks to all the people providing information about places we list in the app.
+
+Moreover, we would like to thank all the free and open-source developers for creating software and infrastructure allowing us to create this app.
+For third-party acknowledgments, see the appropriate section of the app or [here](public/acknowledgements.md)
+
+**PL**
+
+Chcielibyśmy podziękować wszystkim współtwórcom projektu. Kolektywowi Polskich Muzułmanów za zebranie środków na publikacje projektu. Indywidualnym członkom za wsparcie i pomoc.
+Członkowi, który użyczył swojego imienia w celu dystrybucji projektu. Oraz wszystkim współtwórcom kodu.
+
+Specjalne podziękowania wszystkim osobom, które przekazały informacje o miejscach wylistowanych w aplikacji.
+
+Dodatkowo chcielibyśmy podziękować całej społeczności wolnego i otwartego oprogramowania za tworzenie oprogramowania i infrastruktury umożliwiającej nam zrobienie tej aplikacji.
+Informacje o komponentach tworzonych przez inne osoby można znaleźć w odpowiedniej sekcji aplikacji, bądź [tutaj](public/acknowledgements.md)
+
+## Copyright
+
+**EN**
+
+Halal Mapa Polski — v1.0.0
+Copyright © 2025-2026 Kolektyw Polskich Muzułmanów
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see https://www.gnu.org/licenses/.
+
+See [Copyright](public/copyright.md) for details on the project’s visual identity and [Acknowledgements](public/acknowledgements.md) for third-party artwork, fonts, map data and software licences.
+
+**PL**
+
+Halal Mapa Polski — v1.0.0
+Copyright © 2025-2026 Kolektyw Polskich Muzułmanów
+
+Ten program jest wolnym oprogramowaniem: możesz go rozprowadzać dalej i/lub modyfikować
+na warunkach Powszechnej Licencji Publicznej GNU, wydanej przez Free Software Foundation,
+w wersji 3 tej Licencji lub (według twojego wyboru) dowolnej późniejszej wersji.
+
+Ten program jest rozpowszechniany z nadzieją, że będzie użyteczny,
+ale BEZ JAKIEJKOLWIEK GWARANCJI; nawet bez domniemanej gwarancji
+PRZYDATNOŚCI HANDLOWEJ albo PRZYDATNOŚCI DO OKREŚLONEGO CELU.
+Więcej szczegółów znajdziesz w Powszechnej Licencji Publicznej GNU.
+
+Kopia Powszechnej Licencji Publicznej GNU powinna być dołączona do tego programu.
+Jeśli nie, zobacz: https://www.gnu.org/licenses/
+
+Informacje o identyfikacji wizualnej projektu znajdziesz w sekcji [Prawa autorskie](public/copyright.md), a informacje o grafikach, krojach pisma, danych mapowych i licencjach oprogramowania innych autorów w sekcji [Podziękowania](public/acknowledgements.md).
