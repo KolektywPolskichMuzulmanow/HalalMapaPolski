@@ -34,7 +34,7 @@ abstract final class Env {
   );
   static const websiteUrl = String.fromEnvironment(
     'WEBSITE_URL',
-    defaultValue: 'https://example.pl',
+    defaultValue: 'https://kolektywpolskichmuzulmanow.com/',
   );
   static const privacyUrl = String.fromEnvironment(
     'PRIVACY_URL',
