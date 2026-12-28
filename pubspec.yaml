@@ -42,6 +42,7 @@ flutter:
 
   assets:
     - assets/app-icon.png
+    - assets/fonts/OFL.txt
     - assets/map_styles/
 
   fonts:

@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -11,6 +13,13 @@ import 'features/auth/presentation/state/onboarding_notifier.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    final text = await rootBundle.loadString('assets/fonts/OFL.txt');
+    yield LicenseEntryWithLineBreaks(
+      const ['Amiri', 'JetBrains Mono', 'Lora', 'Plus Jakarta Sans'],
+      text,
+    );
+  });
 
   // Read persisted preferences synchronously before the first frame so the
   // router and locale start in the correct state without a flicker.
