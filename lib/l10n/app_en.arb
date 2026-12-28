@@ -158,6 +158,6 @@
     "placeholders": { "version": { "type": "String" } }
   },
   "footerMission": "Made for the Muslim community in Poland",
-  "footerCopyright": "© 2026 Halal Map Polskie",
+  "footerCopyright": "© 2025–2026 Kolektyw Polskich Muzułmanów",
   "linkOpenFailed": "Couldn't open the link"
 }
