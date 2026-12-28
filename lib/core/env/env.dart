@@ -30,7 +30,7 @@ abstract final class Env {
   // The notify button and both "Suggest a place" controls share [suggestFormUrl].
   static const suggestFormUrl = String.fromEnvironment(
     'SUGGEST_FORM_URL',
-    defaultValue: 'https://forms.gle/REPLACE-suggest-place',
+    defaultValue: 'https://docs.google.com/forms/d/e/1FAIpQLSfo_VYwGFPhDV0q1kwJXcy9lhJFMgnCq4c7p-9bv50IPse9qg/viewform',
   );
   static const websiteUrl = String.fromEnvironment(
     'WEBSITE_URL',
