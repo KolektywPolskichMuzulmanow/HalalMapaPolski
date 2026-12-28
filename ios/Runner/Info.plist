@@ -80,12 +80,6 @@
 		     requests while-in-use access (constitution.md §1.7). -->
 		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 		<string>Halal Map używa Twojej lokalizacji tylko podczas korzystania z aplikacji, aby pokazywać pobliskie miejsca halal i czasy modlitw. Halal Map uses your location only while you use the app, to show nearby halal places and prayer times.</string>
-		<key>NSCameraUsageDescription</key>
-		<string>Zrób zdjęcie miejsca lub certyfikatu halal. Take a photo of a place or halal certificate.</string>
-		<key>NSPhotoLibraryUsageDescription</key>
-		<string>Wybierz zdjęcia, aby dodać je do miejsca lub recenzji. Choose photos to attach to a place or review.</string>
-		<key>NSPhotoLibraryAddUsageDescription</key>
-		<string>Zapisz zdjęcia w galerii. Save photos to your gallery.</string>
 		<!-- Enforce HTTPS — no ATS exceptions in scaffold -->
 		<key>NSAppTransportSecurity</key>
 		<dict>
