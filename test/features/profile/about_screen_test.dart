@@ -12,7 +12,7 @@ void main() {
     await pumpProfile(tester, initialLocation: '/profile/about');
     expect(find.byType(AppMarkCard), findsOneWidget);
     expect(find.byType(SuggestPlaceCard), findsOneWidget);
-    expect(find.text('Halal Map Polskie'), findsWidgets);
+    expect(find.text('Halal Mapa Polski'), findsWidgets);
     expect(find.textContaining('Wersja 1.0.0'), findsOneWidget);
     expect(find.text('Strona internetowa'), findsOneWidget);
     expect(find.text('Regulamin'), findsOneWidget);
