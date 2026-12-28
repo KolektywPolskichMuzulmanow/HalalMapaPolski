@@ -38,7 +38,7 @@ abstract final class Env {
   );
   static const privacyUrl = String.fromEnvironment(
     'PRIVACY_URL',
-    defaultValue: 'https://example.pl/privacy',
+    defaultValue: 'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/public/privacy-policy.md',
   );
   static const termsUrl = String.fromEnvironment(
     'TERMS_URL',
