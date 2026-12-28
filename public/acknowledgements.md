@@ -108,4 +108,4 @@ Niektóre materiały wizualne wykorzystywane w aplikacji zawierają elementy poc
 
 ---
 
-[Copyright / Prawa autorskie](copyright.md)
+[Copyright / Prawa autorskie](https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/public/copyright.md)
