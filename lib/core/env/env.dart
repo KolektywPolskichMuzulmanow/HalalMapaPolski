@@ -42,7 +42,7 @@ abstract final class Env {
   );
   static const termsUrl = String.fromEnvironment(
     'TERMS_URL',
-    defaultValue: 'https://example.pl/terms',
+    defaultValue: 'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/public/terms.md',
   );
   static const copyrightUrl = String.fromEnvironment(
     'COPYRIGHT_URL',
