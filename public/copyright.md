@@ -11,9 +11,9 @@ Ten program jest wolnym oprogramowaniem: możesz go rozprowadzać dalej i/lub mo
 
 Ten program jest rozpowszechniany z nadzieją, że będzie użyteczny, ale BEZ JAKIEJKOLWIEK GWARANCJI; nawet bez domniemanej gwarancji PRZYDATNOŚCI HANDLOWEJ albo PRZYDATNOŚCI DO OKREŚLONEGO CELU. Więcej szczegółów znajdziesz w Powszechnej Licencji Publicznej GNU.
 
-Kopia Powszechnej Licencji Publicznej GNU powinna być dołączona do tego programu. Pełny tekst licencji znajduje się w pliku [LICENSE](../LICENSE) oraz na stronie [GNU](https://www.gnu.org/licenses/gpl-3.0.html).
+Kopia Powszechnej Licencji Publicznej GNU powinna być dołączona do tego programu. Pełny tekst licencji znajduje się w pliku [LICENSE](https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/LICENSE) oraz na stronie [GNU](https://www.gnu.org/licenses/gpl-3.0.html).
 
-Kod źródłowy aplikacji i instrukcje jego kompilacji są udostępniane w [repozytorium projektu](../).
+Kod źródłowy aplikacji i instrukcje jego kompilacji są udostępniane w [repozytorium projektu](https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski).
 
 ### Identyfikacja wizualna
 
@@ -25,7 +25,7 @@ Postanowienie to nie ogranicza praw do korzystania, modyfikowania ani rozpowszec
 
 Biblioteki, kroje pisma, dane mapowe, usługi i inne materiały pochodzące od osób trzecich podlegają właściwym dla nich licencjom oraz warunkom korzystania. Prawa do tych komponentów pozostają przy odpowiednich uprawnionych podmiotach.
 
-Informacje o najważniejszych komponentach znajdują się w dokumencie [Podziękowania i komponenty zewnętrzne](acknowledgements.md). Informacje o licencjach bibliotek są również dostępne w aplikacji w sekcji **O aplikacji → Licencje open-source**.
+Informacje o najważniejszych komponentach znajdują się w dokumencie [Podziękowania i komponenty zewnętrzne](https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/public/acknowledgements.md). Informacje o licencjach bibliotek są również dostępne w aplikacji w sekcji **O aplikacji → Licencje open-source**.
 
 ---
 
@@ -40,9 +40,9 @@ This program is free software: you can redistribute it and/or modify it under th
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-You should have received a copy of the GNU General Public License along with this program. The full licence is available in the [LICENSE](../LICENSE) file and on the [GNU website](https://www.gnu.org/licenses/gpl-3.0.html).
+You should have received a copy of the GNU General Public License along with this program. The full licence is available in the [LICENSE](https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/LICENSE) file and on the [GNU website](https://www.gnu.org/licenses/gpl-3.0.html).
 
-The application's source code and build instructions are available in the [project repository](../).
+The application's source code and build instructions are available in the [project repository](https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski).
 
 ### Visual identity
 
@@ -54,4 +54,4 @@ This provision does not restrict the rights to use, modify or redistribute the s
 
 Third-party libraries, fonts, map data, services and other materials are subject to their respective licences and terms of use. Rights in those components remain with their respective rights holders.
 
-Information about the main components is provided in [Acknowledgements and third-party components](acknowledgements.md). Software library licence notices are also available in the app under **About → Open-source licenses**.
+Information about the main components is provided in [Acknowledgements and third-party components](https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/public/acknowledgements.md). Software library licence notices are also available in the app under **About → Open-source licenses**.
