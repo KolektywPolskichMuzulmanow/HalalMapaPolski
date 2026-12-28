@@ -44,6 +44,19 @@ abstract final class Env {
     'TERMS_URL',
     defaultValue: 'https://example.pl/terms',
   );
+  static const copyrightUrl = String.fromEnvironment(
+    'COPYRIGHT_URL',
+    defaultValue: 'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/public/copyright.md',
+  );
 
+  static const sourceCodeUrl = String.fromEnvironment(
+    'SOURCE_CODE_URL',
+    defaultValue: 'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski',
+  );
+
+  static const acknowledgementsUrl = String.fromEnvironment(
+    'ACKNOWLEDGEMENTS_URL',
+    defaultValue: 'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/public/acknowledgements.md',
+  );
   const Env._();
 }
