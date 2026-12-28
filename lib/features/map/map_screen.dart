@@ -14,6 +14,7 @@ import 'presentation/state/map_view_notifier.dart';
 import 'presentation/widgets/filter_sheet.dart';
 import 'presentation/widgets/list_view_body.dart';
 import 'presentation/widgets/locate_me_fab.dart';
+import 'presentation/widgets/map_attribution.dart';
 import 'presentation/widgets/map_category_chips.dart';
 import 'presentation/widgets/map_empty_error.dart';
 import 'presentation/widgets/map_search_bar.dart';
@@ -43,6 +44,9 @@ class MapScreen extends ConsumerWidget {
     final crossFade = reduceMotion ? Duration.zero : _crossFade;
 
     return Scaffold(
+      bottomNavigationBar: !isList && styleAsync.hasValue
+          ? const MapAttribution()
+          : null,
       body: styleAsync.when(
         loading: () => const ColoredBox(color: HmpColors.parchment),
         error: (_, __) => const ColoredBox(color: HmpColors.parchment),

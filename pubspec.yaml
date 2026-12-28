@@ -41,6 +41,7 @@ flutter:
   generate: true
 
   assets:
+    - assets/maptiler.png
     - assets/app-icon.png
     - assets/fonts/OFL.txt
     - assets/map_styles/
