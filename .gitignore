@@ -18,6 +18,7 @@ flutter_export_environment.sh
 
 # Claude
 specs/design/
+.claude/
 
 # iOS
 ios/Flutter/.last_build_id
