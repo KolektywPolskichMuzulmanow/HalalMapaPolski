@@ -109,6 +109,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen>
                         applicationName: l10n.appTitle,
                         applicationVersion: AppInfo.version,
                       ),
+                    ),
                     SettingRow(
                       icon: Icons.copyright,
                       label: l10n.rowCopyright,
@@ -127,9 +128,11 @@ class _AboutScreenState extends ConsumerState<AboutScreen>
                       icon: Icons.favorite_border,
                       label: l10n.rowAcknowledgements,
                       trailing: SettingRowTrailing.external,
-                      onTap: () =>
-                          openExternalLink(context, ref, Env.acknowledgementsUrl),
-                    ),
+                      onTap: () => openExternalLink(
+                        context,
+                        ref,
+                        Env.acknowledgementsUrl,
+                      ),
                     ),
                   ],
                 ),
