@@ -63,7 +63,7 @@ Za każdą pomoc dziękujemy!
 The app uses Flutter and Dart for Android and iOS. Maps are rendered with MapLibre using MapTiler tiles. Place listings are loaded from a published Google Sheet.
 
 Prerequisites:
-1. Flutter 3.44 or later with Dart 3.12 or later
+1. Flutter 3.44 or later with Dart 3.13 or later
 2. Android SDK and an Android device or emulator, or Xcode on macOS and an iOS device or simulator
 3. Your own MapTiler API key to display the map
 

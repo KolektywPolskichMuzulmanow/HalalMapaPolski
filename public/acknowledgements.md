@@ -91,7 +91,7 @@ Poniższa lista obejmuje bezpośrednie zależności aplikacji w wersji 1.0.0. In
 | [flutter_secure_storage](https://pub.dev/packages/flutter_secure_storage/versions/11.0.0/license) | 11.0.0 |
 | [geolocator](https://pub.dev/packages/geolocator/versions/14.0.3/license) | 14.0.3 |
 | [go_router](https://pub.dev/packages/go_router/versions/17.5.0/license) | 17.5.0 |
-| [intl](https://pub.dev/packages/intl/versions/0.20.2/license) | 0.20.2 |
+| [intl](https://pub.dev/packages/intl/versions/0.20.3/license) | 0.20.3 |
 | [maplibre_gl](https://pub.dev/packages/maplibre_gl/versions/0.26.2/license) | 0.26.2 |
 | [permission_handler](https://pub.dev/packages/permission_handler/versions/13.0.1/license) | 13.0.1 |
 | [shared_preferences](https://pub.dev/packages/shared_preferences/versions/2.5.5/license) | 2.5.5 |

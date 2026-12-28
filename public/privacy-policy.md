@@ -49,7 +49,7 @@ Aplikacja łączy się z następującymi usługami zewnętrznymi:
 
 Aplikacja nie wymaga deklarowania wyznania ani przekazywania informacji o przekonaniach religijnych. Korzystanie z funkcji związanych z meczetami i czasami modlitw może jednak pośrednio wskazywać zainteresowania użytkownika. Informacje o tych zainteresowaniach nie są wykorzystywane przez twórców aplikacji do profilowania użytkowników.
 
-Dostawcy usług zewnętrznych mogą przetwarzać i przechowywać dane techniczne w celu świadczenia i zabezpieczenia swoich usług. Niektóre usługi mogą wykorzystywać infrastrukturę poza Europejskim Obszarem Gospodarczym. Informacje o stosowanych przez dostawców zasadach ochrony danych znajdują się w ich politykach prywatności. 
+Dostawcy usług zewnętrznych mogą przetwarzać i przechowywać dane techniczne w celu świadczenia i zabezpieczenia swoich usług. Niektóre usługi mogą wykorzystywać infrastrukturę poza Europejskim Obszarem Gospodarczym. Informacje o stosowanych przez dostawców zasadach ochrony danych znajdują się w ich politykach prywatności.
 ### 5. Zgłaszanie miejsc i kontakt z projektem
 
 Jeżeli opcja zgłaszania miejsc jest dostępna, aplikacja kieruje użytkownika do zewnętrznego formularza Google Forms. Wysłanie zgłoszenia jest dobrowolne. Dane wprowadzone przez użytkownika w formularzu są wykorzystywane w celu weryfikacji zgłoszenia i aktualizacji listy miejsc.
@@ -121,7 +121,7 @@ The app connects to the following external services:
 
 The app does not require users to declare their religion or provide information about religious beliefs. Use of features related to mosques and prayer times may nevertheless indirectly indicate a user's interests. The developers do not use information about these interests to profile users.
 
-External service providers may process and retain technical data to deliver and secure their services. Some services may use infrastructure outside the European Economic Area. Information about their data protection practices can be found in the providers' privacy policies. 
+External service providers may process and retain technical data to deliver and secure their services. Some services may use infrastructure outside the European Economic Area. Information about their data protection practices can be found in the providers' privacy policies.
 ### 5. Suggesting places and contacting the project
 
 Where the place submission feature is available, the app redirects users to an external Google Forms questionnaire. Submitting a suggestion is voluntary. Information entered in the form is used to review the submission and update the list of places.
