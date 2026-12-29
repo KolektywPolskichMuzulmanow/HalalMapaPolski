@@ -151,6 +151,18 @@ void main() {
     expect((call.lat, call.lng, call.zoom), (50.06, 19.94, 15));
   });
 
+  testWidgets('abroad the map stays on Warsaw until locate-me is tapped',
+      (tester) async {
+    final h = await MapHarness.pump(tester, location: (lat: 52.52, lng: 13.4));
+    expect(h.engine.flyToCalls, isEmpty);
+    expect(find.text('2 miejsca w tym widoku'), findsOneWidget);
+
+    await tester.tap(find.byType(LocateMeFab));
+    await tester.pumpAndSettle();
+    final call = h.engine.flyToCalls.single;
+    expect((call.lat, call.lng, call.zoom), (52.52, 13.4, 15));
+  });
+
   testWidgets('a location found late leaves a place the user opened alone',
       (tester) async {
     final h = await MapHarness.pump(tester);

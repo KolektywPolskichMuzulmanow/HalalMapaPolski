@@ -29,7 +29,7 @@ Spec `specs/007-map-redesign/`.
 - The map can be dragged when the drag starts on a pin or a cluster.
 - Status bar icons are readable on the map.
 - The map opens on your area when your location is already known, not on
-  Warsaw.
+  Warsaw. Outside Poland it opens on Warsaw.
 - Without a location the list's sort says "Alfabetycznie", which is what it
   does, instead of "Najbliższe".
 

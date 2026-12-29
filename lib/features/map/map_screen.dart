@@ -256,9 +256,10 @@ class _MapBodyState extends ConsumerState<_MapBody> {
     }
   }
 
-  /// Opens the map on the user's area, keeping the zoom.
+  /// Opens the map on the user's area, keeping the zoom. Abroad there are no
+  /// places to show, so it stays on Warsaw.
   void _centreOnFirstFix(LatLng? user) {
-    if (user == null) return;
+    if (user == null || !isInPoland(user.lat, user.lng)) return;
     // The padding is only known once the screen has been laid out.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || _positioned || _locating) return;
