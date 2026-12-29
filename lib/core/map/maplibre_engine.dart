@@ -14,6 +14,11 @@ import 'projection.dart';
 /// render in widget tests, so tests use `FakeMapEngine` instead.
 class MapLibreEngine implements MapEngine {
   static const _places = 'hmp-places';
+
+  /// The same places again, for the numbers on the clusters. MapLibre draws a
+  /// source's tile only once the font for all its text has loaded, so numbers
+  /// in [_places] would hide its pins while the font is missing (007 FR-009).
+  static const _numbers = 'hmp-cluster-numbers';
   static const _selection = 'hmp-selection';
   static const _user = 'hmp-user';
 
@@ -34,6 +39,9 @@ class MapLibreEngine implements MapEngine {
   bool _layersReady = false;
   double _lastZoom = kDefaultZoom;
 
+  /// The last camera move asked for before there was a map to move.
+  ml.CameraUpdate? _pendingMove;
+
   List<MapMarker> _markers = const [];
   MapMarker? _selected;
   LatLng? _userLocation;
@@ -51,6 +59,7 @@ class MapLibreEngine implements MapEngine {
   }) {
     _controller = null;
     _layersReady = false;
+    _pendingMove = null;
     _lastZoom = initialCamera.zoom;
 
     void emit(ml.CameraPosition pos) {
@@ -81,6 +90,9 @@ class MapLibreEngine implements MapEngine {
       attributionButtonMargins: math.Point(8, attributionBottom),
       onMapCreated: (controller) {
         _controller = controller;
+        final move = _pendingMove;
+        _pendingMove = null;
+        if (move != null) controller.moveCamera(move);
         controller.onFeatureTapped.add((point, at, id, layerId, _) {
           switch (layerId) {
             case _clusterLayer:
@@ -151,15 +163,17 @@ class MapLibreEngine implements MapEngine {
     }
 
     await c.addGeoJsonSource(_user, _userGeoJson());
-    await c.addSource(
-      _places,
-      ml.GeojsonSourceProperties(
-        data: _markersGeoJson(_markers),
-        cluster: true,
-        clusterRadius: 44,
-        clusterMaxZoom: _clusterMaxZoom,
-      ),
-    );
+    for (final source in const [_places, _numbers]) {
+      await c.addSource(
+        source,
+        ml.GeojsonSourceProperties(
+          data: _markersGeoJson(_markers),
+          cluster: true,
+          clusterRadius: 44,
+          clusterMaxZoom: _clusterMaxZoom,
+        ),
+      );
+    }
     await c.addGeoJsonSource(_selection, _selectionGeoJson());
 
     await c.addCircleLayer(
@@ -211,7 +225,7 @@ class MapLibreEngine implements MapEngine {
       filter: isCluster,
     );
     await c.addSymbolLayer(
-      _places,
+      _numbers,
       'hmp-cluster-count',
       ml.SymbolLayerProperties(
         textField: const ['get', 'point_count_abbreviated'],
@@ -232,7 +246,7 @@ class MapLibreEngine implements MapEngine {
 
     _layersReady = true;
     // Anything set while the layers were being added.
-    await _push(_places, _markersGeoJson(_markers));
+    await _pushMarkers();
     await _push(_selection, _selectionGeoJson());
     await _push(_user, _userGeoJson());
   }
@@ -287,10 +301,16 @@ class MapLibreEngine implements MapEngine {
     await c.setGeoJsonSource(source, geoJson);
   }
 
+  Future<void> _pushMarkers() async {
+    final geoJson = _markersGeoJson(_markers);
+    await _push(_places, geoJson);
+    await _push(_numbers, geoJson);
+  }
+
   @override
   Future<void> setMarkers(List<MapMarker> markers) {
     _markers = markers;
-    return _push(_places, _markersGeoJson(markers));
+    return _pushMarkers();
   }
 
   @override
@@ -313,14 +333,19 @@ class MapLibreEngine implements MapEngine {
     EdgeInsets padding = EdgeInsets.zero,
     bool animate = true,
   }) async {
-    final c = _controller;
-    if (c == null || c.isDisposed) return;
     final targetZoom = zoom ?? this.zoom;
     final center = cameraCenterFor(lat, lng, targetZoom, padding);
     final update = ml.CameraUpdate.newLatLngZoom(
       ml.LatLng(center.lat, center.lng),
       targetZoom,
     );
+    final c = _controller;
+    if (c == null) {
+      _pendingMove = update;
+      _lastZoom = targetZoom;
+      return;
+    }
+    if (c.isDisposed) return;
     if (animate) {
       await c.animateCamera(update, duration: _cameraDuration);
     } else {

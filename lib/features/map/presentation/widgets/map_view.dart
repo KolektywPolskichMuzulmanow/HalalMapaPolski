@@ -14,7 +14,8 @@ import '../state/map_providers.dart';
 import '../state/map_selection_notifier.dart';
 
 /// The interactive map. It hands the [MapEngine] what to draw (pins, the
-/// selection, the user dot) and reports what the user does with it.
+/// selection, the user dot) and reports what the user does with it; the screen
+/// around it moves the camera.
 ///
 /// The native surface is built once and cached: rebuilding this widget never
 /// reconfigures it (003-map-screen R3).
@@ -24,6 +25,7 @@ class MapView extends ConsumerStatefulWidget {
     required this.styleJson,
     required this.restingPadding,
     required this.onPlaceTap,
+    required this.onClusterTap,
     required this.onMapTap,
     required this.onMapDrag,
     super.key,
@@ -36,6 +38,7 @@ class MapView extends ConsumerStatefulWidget {
   final EdgeInsets restingPadding;
 
   final void Function(String placeId) onPlaceTap;
+  final void Function(double lat, double lng) onClusterTap;
   final VoidCallback onMapTap;
 
   /// Called once per gesture when the user starts dragging the map.
@@ -54,12 +57,7 @@ class _MapViewState extends ConsumerState<MapView> {
   Widget? _surface;
   Offset? _dragOrigin;
 
-  /// Once the user has moved the map or it has been centred on them, a late
-  /// location fix must not pull it away.
-  bool _positioned = false;
-
   MapEngine get _engine => ref.read(mapEngineProvider);
-  bool get _animate => !MediaQuery.of(context).disableAnimations;
 
   @override
   void initState() {
@@ -83,7 +81,7 @@ class _MapViewState extends ConsumerState<MapView> {
       )
       ..listenManual(
         userLatLngProvider,
-        (_, user) => _onUserLocation(user),
+        (_, user) => _engine.setUserLocation(user),
         fireImmediately: true,
       );
   }
@@ -100,22 +98,6 @@ class _MapViewState extends ConsumerState<MapView> {
         lng: p.lng,
         icon: pinIconName(p.category),
       );
-
-  void _onUserLocation(LatLng? user) {
-    _engine.setUserLocation(user);
-    if (user == null) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || _positioned) return;
-      if (ref.read(selectedPlaceIdProvider) != null) return;
-      _positioned = true;
-      _engine.flyTo(
-        lat: user.lat,
-        lng: user.lng,
-        padding: widget.restingPadding,
-        animate: _animate,
-      );
-    });
-  }
 
   void _onCameraChanged(CameraSnapshot camera) {
     _camera = camera;
@@ -140,19 +122,7 @@ class _MapViewState extends ConsumerState<MapView> {
       return;
     }
     _dragOrigin = null;
-    _positioned = true;
     widget.onMapDrag();
-  }
-
-  void _onClusterTap(double lat, double lng) {
-    _positioned = true;
-    _engine.flyTo(
-      lat: lat,
-      lng: lng,
-      zoom: _engine.zoom + 2,
-      padding: widget.restingPadding,
-      animate: _animate,
-    );
   }
 
   @override
@@ -164,7 +134,7 @@ class _MapViewState extends ConsumerState<MapView> {
       loadIcons: () => renderPinIcons(pixelRatio),
       onCameraChanged: _onCameraChanged,
       onTapMarker: (id) => widget.onPlaceTap(id),
-      onTapCluster: _onClusterTap,
+      onTapCluster: (lat, lng) => widget.onClusterTap(lat, lng),
       onTapMap: () => widget.onMapTap(),
       attributionBottom: widget.restingPadding.bottom + 8,
     );

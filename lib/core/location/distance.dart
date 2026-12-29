@@ -8,6 +8,11 @@ const double kWarsawLat = 52.2297;
 const double kWarsawLng = 21.0122;
 const double kDefaultZoom = 12.0;
 
+/// Whether the point is in Poland, judged by a box around the country, so
+/// areas just across the border count too.
+bool isInPoland(double lat, double lng) =>
+    lat >= 49.0 && lat <= 54.9 && lng >= 14.1 && lng <= 24.2;
+
 const double _earthRadiusM = 6371000.0;
 
 /// Great-circle distance in metres between two lat/lng points (haversine).

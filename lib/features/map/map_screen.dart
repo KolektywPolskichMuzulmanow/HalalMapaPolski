@@ -79,6 +79,13 @@ class _MapBodyState extends ConsumerState<_MapBody> {
   /// The resting heights the sheet was last laid out with.
   SheetHeights? _laidOut;
 
+  /// Once the user has moved the map or it has been centred on them, a late
+  /// location fix must not pull it away.
+  bool _positioned = false;
+
+  /// The user tapped locate-me and the location is not known yet.
+  bool _locating = false;
+
   bool get _animate => !MediaQuery.of(context).disableAnimations;
   double get _slim => PlacesSheet.slimHeight(context);
 
@@ -87,6 +94,14 @@ class _MapBodyState extends ConsumerState<_MapBody> {
       MediaQuery.paddingOf(context).top + _gap + MapSearchBar.height + _gap;
 
   double get _chromeBottom => _searchBottom + MapCategoryChips.height(context);
+
+  /// What covers the map at rest: the top controls and the slim sheet.
+  EdgeInsets get _restingPadding =>
+      EdgeInsets.only(top: _chromeBottom, bottom: _slim);
+
+  /// What covers the map right now.
+  EdgeInsets get _coveredPadding =>
+      EdgeInsets.only(top: _chromeBottom, bottom: _covered.value);
 
   SheetHeights get _heights => SheetHeights.of(
         available: widget.height,
@@ -98,6 +113,11 @@ class _MapBodyState extends ConsumerState<_MapBody> {
   void initState() {
     super.initState();
     _sheet.addListener(_onSheetMoved);
+    ref.listenManual(
+      userLatLngProvider,
+      (_, user) => _centreOnFirstFix(user),
+      fireImmediately: true,
+    );
   }
 
   @override
@@ -172,6 +192,18 @@ class _MapBodyState extends ConsumerState<_MapBody> {
     }
   }
 
+  /// Moves the camera so the point lands in the area left free by [padding].
+  void _moveTo(double lat, double lng, EdgeInsets padding, {double? zoom}) {
+    _positioned = true;
+    ref.read(mapEngineProvider).flyTo(
+          lat: lat,
+          lng: lng,
+          zoom: zoom,
+          padding: padding,
+          animate: _animate,
+        );
+  }
+
   /// Opens [place]'s card and eases it into the free part of the map. A pin
   /// tap keeps the zoom the user chose; a list or search pick zooms in.
   void _show(Place place, {required bool zoomIn}) {
@@ -180,13 +212,12 @@ class _MapBodyState extends ConsumerState<_MapBody> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _syncCovered();
-      final engine = ref.read(mapEngineProvider);
-      engine.flyTo(
-        lat: place.lat,
-        lng: place.lng,
-        zoom: zoomIn && engine.zoom < _placeZoom ? _placeZoom : null,
-        padding: EdgeInsets.only(top: _chromeBottom, bottom: _covered.value),
-        animate: _animate,
+      final tooFar = ref.read(mapEngineProvider).zoom < _placeZoom;
+      _moveTo(
+        place.lat,
+        place.lng,
+        _coveredPadding,
+        zoom: zoomIn && tooFar ? _placeZoom : null,
       );
     });
   }
@@ -196,6 +227,13 @@ class _MapBodyState extends ConsumerState<_MapBody> {
       if (p.id == id) return _show(p, zoomIn: false);
     }
   }
+
+  void _zoomIntoCluster(double lat, double lng) => _moveTo(
+        lat,
+        lng,
+        _restingPadding,
+        zoom: ref.read(mapEngineProvider).zoom + 2,
+      );
 
   void _closeCard() {
     if (ref.read(selectedPlaceIdProvider) == null) return;
@@ -218,19 +256,35 @@ class _MapBodyState extends ConsumerState<_MapBody> {
     }
   }
 
-  void _locateMe() {
-    final user = ref.read(userLatLngProvider);
+  /// Opens the map on the user's area, keeping the zoom. Abroad there are no
+  /// places to show, so it stays on Warsaw.
+  void _centreOnFirstFix(LatLng? user) {
+    if (user == null || !isInPoland(user.lat, user.lng)) return;
+    // The padding is only known once the screen has been laid out.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _positioned || _locating) return;
+      _moveTo(user.lat, user.lng, _restingPadding);
+    });
+  }
+
+  /// Goes to the user, asking for the location first when it is not known.
+  /// They asked, so it does so even if they have moved the map (007 FR-019).
+  Future<void> _locateMe() async {
+    var user = ref.read(userLatLngProvider);
     if (user == null) {
-      ref.invalidate(locationProvider);
-      return;
+      // A request that is still running is waited for, not repeated.
+      if (!ref.read(locationProvider).isLoading) {
+        ref.invalidate(locationProvider);
+      }
+      _locating = true;
+      try {
+        user = await ref.read(locationProvider.future);
+      } finally {
+        _locating = false;
+      }
+      if (!mounted || user == null) return;
     }
-    ref.read(mapEngineProvider).flyTo(
-          lat: user.lat,
-          lng: user.lng,
-          zoom: _placeZoom,
-          padding: EdgeInsets.only(top: _chromeBottom, bottom: _covered.value),
-          animate: _animate,
-        );
+    _moveTo(user.lat, user.lng, _coveredPadding, zoom: _placeZoom);
   }
 
   @override
@@ -269,11 +323,14 @@ class _MapBodyState extends ConsumerState<_MapBody> {
                 zoom: kDefaultZoom,
               ),
               styleJson: widget.styleJson,
-              restingPadding:
-                  EdgeInsets.only(top: _chromeBottom, bottom: _slim),
+              restingPadding: _restingPadding,
               onPlaceTap: _showById,
+              onClusterTap: _zoomIntoCluster,
               onMapTap: _closeCard,
-              onMapDrag: _collapse,
+              onMapDrag: () {
+                _positioned = true;
+                _collapse();
+              },
             ),
           ),
 
