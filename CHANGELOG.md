@@ -5,9 +5,9 @@ All notable changes to Halal Mapa Polski are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] — Map redesign
+## [Unreleased] — 1.0.0+7
 
-Spec `specs/007-map-redesign/`.
+Map redesign (spec `specs/007-map-redesign/`).
 
 ### Changed
 
