@@ -35,6 +35,11 @@ Map redesign (spec `specs/007-map-redesign/`).
 - On iPhone the app no longer crashes at random while a map is on screen
   (`maplibre_gl` 0.26.2 bug).
 
+### Removed
+
+- The Android app no longer lists camera, photo and notification permissions.
+  Nothing in it used them, and Google Play restricts the photo one.
+
 ### Requirements
 
 - iPhones need iOS 15.5 or newer (was iOS 13), because of `maplibre_gl` 0.28.
