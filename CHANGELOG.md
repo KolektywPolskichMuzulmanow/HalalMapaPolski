@@ -32,6 +32,12 @@ Map redesign (spec `specs/007-map-redesign/`).
   Warsaw. Outside Poland it opens on Warsaw.
 - Without a location the list's sort says "Alfabetycznie", which is what it
   does, instead of "Najbliższe".
+- On iPhone the app no longer crashes at random while a map is on screen
+  (`maplibre_gl` 0.26.2 bug).
+
+### Requirements
+
+- iPhones need iOS 15.5 or newer (was iOS 13), because of `maplibre_gl` 0.28.
 
 ## [Unreleased] — 1.0.0+6
 
