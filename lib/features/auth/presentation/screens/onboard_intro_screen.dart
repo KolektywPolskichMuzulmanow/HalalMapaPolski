@@ -70,11 +70,11 @@ class _OnboardIntroScreenState extends ConsumerState<OnboardIntroScreen> {
     if (!mounted) return;
     // FR-010 — skip pre-prompt if user has previously decided.
     //
-    // iOS caveat: on first launch iOS returns `denied`, not `notDetermined`
-    // like Android. The check below treats `permanentlyDenied` as decided,
-    // which is correct on Android but may need refinement on iOS once an
-    // iOS builder exists. Verify on a physical iPhone before App Store
-    // submission.
+    // iOS returns `denied` on first launch and `permanentlyDenied` once the
+    // user has refused. Android never reports `permanentlyDenied` here
+    // (permission_handler 13.1), so someone who refused sees the pre-prompt
+    // once more and its button continues to Home. Verify on a physical iPhone
+    // before App Store submission.
     if (status.isGranted || status.isLimited || status.isPermanentlyDenied) {
       await ref.read(onboardingNotifierProvider.notifier).complete();
       if (!mounted) return;
