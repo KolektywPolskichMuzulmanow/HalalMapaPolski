@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:halal_map_polskie/core/location/location_service.dart';
 import 'package:halal_map_polskie/core/places/domain/category.dart';
 import 'package:halal_map_polskie/core/search/recent_searches.dart';
 import 'package:halal_map_polskie/features/map/map_screen.dart';
@@ -10,6 +11,7 @@ import 'package:halal_map_polskie/features/map/presentation/widgets/map_search_o
 import 'package:halal_map_polskie/features/map/presentation/widgets/place_card.dart';
 import 'package:halal_map_polskie/features/map/presentation/widgets/sort_pill.dart';
 
+import '../../../support/fake_map_engine.dart';
 import '../../../support/map_harness.dart';
 
 void main() {
@@ -123,6 +125,43 @@ void main() {
     final h = await MapHarness.pump(tester);
     await tester.tap(find.byType(LocateMeFab));
     await tester.pumpAndSettle();
+    expect(h.engine.flyToCalls, isEmpty);
+  });
+
+  testWidgets('locate-me goes to a location that only its tap made known',
+      (tester) async {
+    final h = await MapHarness.pump(tester);
+    h.location.result = (lat: 50.06, lng: 19.94);
+    await tester.tap(find.byType(LocateMeFab));
+    await tester.pumpAndSettle();
+    final call = h.engine.flyToCalls.single;
+    expect((call.lat, call.lng, call.zoom), (50.06, 19.94, 15));
+  });
+
+  testWidgets('it does so after the map has been moved too', (tester) async {
+    final h = await MapHarness.pump(tester);
+    await tester.drag(
+      find.byKey(FakeMapEngine.surfaceKey),
+      const Offset(0, 100),
+    );
+    h.location.result = (lat: 50.06, lng: 19.94);
+    await tester.tap(find.byType(LocateMeFab));
+    await tester.pumpAndSettle();
+    final call = h.engine.flyToCalls.single;
+    expect((call.lat, call.lng, call.zoom), (50.06, 19.94, 15));
+  });
+
+  testWidgets('a location found late leaves a place the user opened alone',
+      (tester) async {
+    final h = await MapHarness.pump(tester);
+    h.engine.tapMarker(karim.id);
+    await tester.pumpAndSettle();
+    h.engine.flyToCalls.clear();
+
+    h.location.result = (lat: 50.06, lng: 19.94);
+    h.container.invalidate(locationProvider);
+    await tester.pumpAndSettle();
+    expect(h.engine.userLocation, (lat: 50.06, lng: 19.94));
     expect(h.engine.flyToCalls, isEmpty);
   });
 

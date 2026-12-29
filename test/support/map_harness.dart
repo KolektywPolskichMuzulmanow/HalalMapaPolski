@@ -44,9 +44,10 @@ final orient = Place.fromParts(
 
 /// The Map screen on a 412×800 dp phone, with everything external faked.
 class MapHarness {
-  MapHarness._(this.container);
+  MapHarness._(this.container, this.location);
 
   final ProviderContainer container;
+  final FakeLocationService location;
   final launcher = FakeMapsLauncher();
   final engine = FakeMapEngine();
 
@@ -64,6 +65,7 @@ class MapHarness {
     addTearDown(tester.view.reset);
 
     late final MapHarness harness;
+    final locationService = FakeLocationService(location);
     final container = ProviderContainer(
       overrides: [
         mapEngineProvider.overrideWith((ref) => harness.engine),
@@ -71,15 +73,14 @@ class MapHarness {
         mapStyleProvider(false).overrideWith((ref) async => '{}'),
         placesProvider
             .overrideWith((ref) async => places ?? [karim, meczet, orient]),
-        locationServiceProvider
-            .overrideWithValue(FakeLocationService(location)),
+        locationServiceProvider.overrideWithValue(locationService),
         bookmarkRepositoryProvider.overrideWithValue(FakeBookmarkRepository()),
         recentSearchesRepositoryProvider
             .overrideWithValue(FakeRecentSearchesRepository()),
       ],
     );
     addTearDown(container.dispose);
-    harness = MapHarness._(container);
+    harness = MapHarness._(container, locationService);
 
     final router = GoRouter(
       routes: [

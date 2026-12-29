@@ -52,8 +52,8 @@ class MapMarker {
 ///
 /// Pins, clusters and the user dot are drawn by the engine, inside the map, so
 /// a drag that starts on one still pans the map (007 FR-003). Markers, the
-/// selection and the user location may be set at any time; the engine applies
-/// them once the map is ready.
+/// selection, the user location and the camera may be set at any time; the
+/// engine applies them once the map is ready.
 abstract class MapEngine {
   /// Builds the map surface with the custom style.
   ///
@@ -74,7 +74,8 @@ abstract class MapEngine {
 
   /// Moves the camera so the point lands in the middle of the area left free
   /// by [padding]. Keeps the zoom when [zoom] is null; jumps when [animate] is
-  /// false (reduced motion).
+  /// false (reduced motion). Before the map is ready the last call wins, and
+  /// the map opens there.
   Future<void> flyTo({
     required double lat,
     required double lng,
