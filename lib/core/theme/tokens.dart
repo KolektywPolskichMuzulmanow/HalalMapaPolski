@@ -1,29 +1,33 @@
 import 'package:flutter/material.dart';
 
 /// Design tokens — see constitution-frontend.md §II.
-/// Palette derived from the app icon's cocoa/umber/sand/parchment scheme.
+/// Palette sampled from the client's loading-screen artwork (plum-brown +
+/// cream), 006-shops-and-rebrand research R7. Values are candidates pending
+/// client confirmation; every text/background pair is checked for WCAG AA in
+/// test/core/theme/tokens_test.dart.
 abstract final class HmpColors {
   // Brand palette
-  static const cocoa950 = Color(0xFF1A100E);
-  static const cocoa900 = Color(0xFF261713);
-  static const cocoa800 = Color(0xFF3B2622);
-  static const cocoa700 = Color(0xFF4D3530);
-  static const cocoa600 = Color(0xFF5D4039);
-  static const umber600 = Color(0xFF7A5A3F);
-  static const umber500 = Color(0xFF8D6C4D);
-  static const sand400 = Color(0xFFD9C5A3);
-  static const sand300 = Color(0xFFE6D6B6);
-  static const sand200 = Color(0xFFECDFC4);
-  static const cream100 = Color(0xFFF4EDE0);
-  static const cream50 = Color(0xFFFAF5E9);
-  static const parchment = Color(0xFFFBF8EF);
-  static const ink = Color(0xFF1A100E);
-  static const muted = Color(0xFF6A5147);
+  static const plum950 = Color(0xFF2A2021);
+  static const plum900 = Color(0xFF3A2A2C);
+  static const plum800 = Color(0xFF4A3335);
+  static const plum700 = Color(0xFF5D4143);
+  static const plum600 = Color(0xFF725658);
+  static const mauve600 = Color(0xFF7E6264);
+  static const mauve500 = Color(0xFF9A7F80);
+  static const sand400 = Color(0xFFE9CDA5);
+  static const sand300 = Color(0xFFF4DCBC); // the client's cream
+  static const sand200 = Color(0xFFF8E6CC);
+  static const cream100 = Color(0xFFFBF0E1);
+  static const cream50 = Color(0xFFFDF8F1); // app surface
+  static const parchment = Color(0xFFFEFBF7);
+  static const ink = Color(0xFF2A2021);
+  static const muted = Color(0xFF6B5456);
 
-  // Functional accents
-  static const verify = Color(0xFF5A7A55);
+  // Functional accents (verify/pending darkened so pill text passes AA on
+  // its 14% tint).
+  static const verify = Color(0xFF4F6E4A);
   static const warn = Color(0xFFB67437);
-  static const pending = Color(0xFFB69247);
+  static const pending = Color(0xFF7A6026);
   static const closed = Color(0xFF9A4A3F);
 
   // Map category tints (share lightness — tonal family)
@@ -37,30 +41,27 @@ abstract final class HmpColors {
   static const userDot = Color(0xFF2A6FDB);
   static const userDotHalo = Color(0x292A6FDB); // ~16% alpha ring
 
-  // Home screen background gradient (parchment → warm sand). See 002-home-screen R8.
-  static const homeBgGradientStart = parchment; // #FBF8EF
-  static const homeBgGradientEnd = Color(0xFFE9DDC3);
-
   const HmpColors._();
 }
 
 /// Synthetic mini-map basemap palette (002-home-screen R8; aligns with
 /// constitution-frontend §2.4 light basemap intent).
 abstract final class HmpMap {
-  static const base = Color(0xFFECE1CB);
-  static const block = Color(0xFFD4C08E);
+  // Retuned to the client cream (006 FA-6); parks and water unchanged.
+  static const base = Color(0xFFF3E7D3);
+  static const block = Color(0xFFE2CBA8);
   static const park = Color(0xFFB4C89A);
   static const river = Color(0xFFA8C2C5);
-  static const road = Color(0xFFF6ECD5);
+  static const road = Color(0xFFFDF8F1);
 
   const HmpMap._();
 }
 
+/// One Helvetica-style family for all Latin text plus one matching Arabic sans
+/// (006 research R5/R6). Only weights 400 and 700 are bundled.
 abstract final class HmpFonts {
-  static const ui = 'PlusJakartaSans';
-  static const display = 'Lora';
-  static const arabic = 'Amiri';
-  static const mono = 'JetBrainsMono';
+  static const ui = 'TeXGyreHeros';
+  static const arabic = 'NotoSansArabic';
 
   const HmpFonts._();
 }
@@ -100,9 +101,9 @@ abstract final class HmpSpacing {
 
 abstract final class HmpShadows {
   static const card = <BoxShadow>[
-    BoxShadow(color: Color(0x0A261713), offset: Offset(0, 1)),
+    BoxShadow(color: Color(0x0A2A2021), offset: Offset(0, 1)),
     BoxShadow(
-      color: Color(0x2E261713),
+      color: Color(0x2E2A2021),
       offset: Offset(0, 12),
       blurRadius: 30,
       spreadRadius: -16,
@@ -110,13 +111,13 @@ abstract final class HmpShadows {
   ];
   static const pop = <BoxShadow>[
     BoxShadow(
-      color: Color(0x47261713),
+      color: Color(0x472A2021),
       offset: Offset(0, 6),
       blurRadius: 22,
       spreadRadius: -8,
     ),
     BoxShadow(
-      color: Color(0x59261713),
+      color: Color(0x592A2021),
       offset: Offset(0, 30),
       blurRadius: 60,
       spreadRadius: -30,
@@ -144,7 +145,6 @@ abstract final class HmpType {
 
   static const h1Tight = -0.01;
   static const h1Tightest = -0.015;
-  static const kickerSpread = 0.18;
 
   const HmpType._();
 }

@@ -4,88 +4,86 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
 
-import '../state/map_search_notifier.dart';
+import '../state/map_filter_notifier.dart';
 
-/// Translucent top search bar (design "Top search bar"). In the map view it is
-/// a tappable bar that opens the search overlay; in the Lista view it is an
-/// inline filter field. Trailing filter glyph opens the filter sheet. (FR-016)
+/// The search pill over the map: tapping it opens the search overlay, and the
+/// button inside opens the category filters. The button fills in while a
+/// filter is on (007 FR-020/FR-021).
 class MapSearchBar extends ConsumerWidget {
   const MapSearchBar({
-    required this.isListView,
     required this.onOpenSearch,
     required this.onOpenFilter,
     super.key,
   });
 
-  final bool isListView;
+  static const double height = 52;
+
   final VoidCallback onOpenSearch;
   final VoidCallback onOpenFilter;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final hint = isListView ? l10n.listFilterHint : l10n.mapSearchHint;
+    final filtered = ref.watch(activeCategoriesProvider).isNotEmpty;
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+    return DecoratedBox(
       decoration: BoxDecoration(
-        color: const Color(0xF5FBF8EF),
         borderRadius: BorderRadius.circular(HmpRadii.search),
         boxShadow: HmpShadows.card,
       ),
-      child: Row(
-        children: [
-          const Icon(Icons.search, size: 20, color: HmpColors.cocoa800),
-          const SizedBox(width: 10),
-          Expanded(
-            child: isListView
-                ? TextField(
-                    onChanged: (v) =>
-                        ref.read(mapSearchQueryProvider.notifier).set(v),
-                    textInputAction: TextInputAction.search,
-                    style: const TextStyle(
-                      fontFamily: HmpFonts.ui,
-                      fontSize: 15,
-                      color: HmpColors.cocoa900,
-                    ),
-                    decoration: InputDecoration(
-                      isCollapsed: true,
-                      border: InputBorder.none,
-                      hintText: hint,
-                      hintStyle: const TextStyle(
-                        fontFamily: HmpFonts.ui,
-                        fontSize: 15,
-                        color: HmpColors.muted,
-                      ),
-                    ),
-                  )
-                : GestureDetector(
-                    behavior: HitTestBehavior.opaque,
+      child: Material(
+        color: HmpColors.cream50,
+        borderRadius: BorderRadius.circular(HmpRadii.search),
+        clipBehavior: Clip.antiAlias,
+        child: SizedBox(
+          height: height,
+          child: Row(
+            children: [
+              Expanded(
+                child: Semantics(
+                  button: true,
+                  child: InkWell(
                     onTap: onOpenSearch,
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 13),
-                      child: Text(
-                        hint,
-                        style: const TextStyle(
-                          fontFamily: HmpFonts.ui,
-                          fontSize: 15,
-                          color: HmpColors.muted,
-                        ),
+                      padding: const EdgeInsetsDirectional.only(start: 16),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.search, color: HmpColors.plum800),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              l10n.mapSearchHint,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontFamily: HmpFonts.ui,
+                                fontSize: 16,
+                                color: HmpColors.muted,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
+                ),
+              ),
+              IconButton(
+                onPressed: onOpenFilter,
+                tooltip:
+                    filtered ? l10n.mapFiltersActive : l10n.mapFiltersTitle,
+                isSelected: filtered,
+                style: IconButton.styleFrom(
+                  foregroundColor:
+                      filtered ? HmpColors.cream50 : HmpColors.plum800,
+                  backgroundColor: filtered ? HmpColors.plum800 : null,
+                ),
+                icon: const Icon(Icons.tune),
+              ),
+              const SizedBox(width: 4),
+            ],
           ),
-          const SizedBox(width: 8),
-          Semantics(
-            button: true,
-            label: l10n.mapFiltersTitle,
-            child: GestureDetector(
-              onTap: onOpenFilter,
-              child:
-                  const Icon(Icons.tune, size: 20, color: HmpColors.cocoa800),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

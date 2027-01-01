@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,7 +12,6 @@ import 'package:halal_map_polskie/core/places/presentation/category_style.dart';
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/features/home/presentation/state/bookmarks_notifier.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
-import 'package:halal_map_polskie/shared/widgets/geometric_motif.dart';
 
 import 'prayer_times_card.dart';
 
@@ -35,7 +34,7 @@ class PlaceDetailScreen extends ConsumerWidget {
       backgroundColor: HmpColors.cream50,
       body: placesAsync.when(
         loading: () => const Center(
-          child: CircularProgressIndicator(color: HmpColors.cocoa800),
+          child: CircularProgressIndicator(color: HmpColors.plum800),
         ),
         error: (_, __) => const _MissingState(),
         data: (places) {
@@ -91,12 +90,12 @@ class _DetailBody extends ConsumerWidget {
                       Text(
                         place.name,
                         style: const TextStyle(
-                          fontFamily: HmpFonts.display,
-                          fontWeight: FontWeight.w500,
+                          fontFamily: HmpFonts.ui,
+                          fontWeight: FontWeight.w700,
                           fontSize: 30,
                           height: 1.12,
                           letterSpacing: -0.4,
-                          color: HmpColors.cocoa900,
+                          color: HmpColors.plum900,
                         ),
                       ),
                       if (distance != null) ...[
@@ -104,7 +103,12 @@ class _DetailBody extends ConsumerWidget {
                         _DistancePill(distance: distance),
                       ],
                       const SizedBox(height: 20),
-                      const MotifDivider(),
+                      // Plain hairline instead of the ornamental motif divider (006 FR-017).
+                      const Divider(
+                        height: 1,
+                        thickness: 1,
+                        color: HmpColors.sand400,
+                      ),
                       if (place.comment != null &&
                           place.comment!.isNotEmpty) ...[
                         const SizedBox(height: 20),
@@ -149,25 +153,7 @@ class _Hero extends StatelessWidget {
         children: [
           DecoratedBox(
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [place.category.color, HmpColors.cocoa900],
-              ),
-            ),
-          ),
-          GeometricMotif(
-            color: HmpColors.cream50.withValues(alpha: 0.09),
-            cell: 96,
-          ),
-          // Soft vignette so the medallion + chrome read against any tint.
-          const DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0x33150C0A), Color(0x00000000)],
-              ),
+              color: place.category.color,
             ),
           ),
           Align(
@@ -234,7 +220,7 @@ class _GlassBackTile extends StatelessWidget {
           height: 38,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: HmpColors.cocoa950.withValues(alpha: 0.25),
+            color: HmpColors.plum950.withValues(alpha: 0.25),
             borderRadius: BorderRadius.circular(HmpRadii.iconSm),
             border: Border.all(
               color: HmpColors.cream50.withValues(alpha: 0.3),
@@ -286,7 +272,7 @@ class _HeroBookmarkButton extends ConsumerWidget {
           child: Icon(
             bookmarked ? Icons.bookmark : Icons.bookmark_border,
             size: 20,
-            color: bookmarked ? HmpColors.cocoa800 : HmpColors.cream50,
+            color: bookmarked ? HmpColors.plum800 : HmpColors.cream50,
           ),
         ),
       ),
@@ -310,13 +296,12 @@ class _KickerRow extends StatelessWidget {
       children: [
         Expanded(
           child: Text(
-            place.category.label(l10n).toUpperCase(),
+            place.category.label(l10n),
             style: const TextStyle(
               fontFamily: HmpFonts.ui,
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              letterSpacing: HmpType.kickerSpread * 12,
-              color: HmpColors.umber600,
+              color: HmpColors.mauve600,
             ),
           ),
         ),
@@ -371,15 +356,15 @@ class _DistancePill extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.near_me, size: 15, color: HmpColors.umber600),
+        const Icon(Icons.near_me, size: 15, color: HmpColors.mauve600),
         const SizedBox(width: 5),
         Text(
           distance,
           style: const TextStyle(
-            fontFamily: HmpFonts.display,
-            fontWeight: FontWeight.w500,
+            fontFamily: HmpFonts.ui,
+            fontWeight: FontWeight.w700,
             fontSize: 16,
-            color: HmpColors.cocoa800,
+            color: HmpColors.plum800,
           ),
         ),
       ],
@@ -409,25 +394,23 @@ class _CommentQuote extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            l10n.detailCommunityNote.toUpperCase(),
+            l10n.detailCommunityNote,
             style: const TextStyle(
               fontFamily: HmpFonts.ui,
               fontSize: 11,
               fontWeight: FontWeight.w700,
-              letterSpacing: HmpType.kickerSpread * 11,
-              color: HmpColors.umber600,
+              color: HmpColors.mauve600,
             ),
           ),
           const SizedBox(height: 6),
           Text(
             place.comment!,
             style: const TextStyle(
-              fontFamily: HmpFonts.display,
-              fontStyle: FontStyle.italic,
-              fontWeight: FontWeight.w500,
+              fontFamily: HmpFonts.ui,
+              fontWeight: FontWeight.w400,
               fontSize: 18,
               height: 1.4,
-              color: HmpColors.cocoa700,
+              color: HmpColors.plum700,
             ),
           ),
         ],
@@ -471,16 +454,16 @@ class _CoordinatesRow extends StatelessWidget {
               const Icon(
                 Icons.place_outlined,
                 size: 18,
-                color: HmpColors.umber600,
+                color: HmpColors.mauve600,
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   _text,
                   style: const TextStyle(
-                    fontFamily: HmpFonts.mono,
+                    fontFamily: HmpFonts.ui,
                     fontSize: 12.5,
-                    color: HmpColors.cocoa700,
+                    color: HmpColors.plum700,
                   ),
                 ),
               ),
@@ -511,7 +494,7 @@ class _ActionBar extends ConsumerWidget {
     return Container(
       decoration: const BoxDecoration(
         color: HmpColors.cream50,
-        border: Border(top: BorderSide(color: Color(0x0F261713))),
+        border: Border(top: BorderSide(color: Color(0x0F2A2021))),
       ),
       padding: const EdgeInsetsDirectional.fromSTEB(
         HmpSpacing.screenH,
@@ -530,7 +513,7 @@ class _ActionBar extends ConsumerWidget {
                   onPressed: () =>
                       ref.read(mapsLauncherProvider).openPlace(place),
                   style: FilledButton.styleFrom(
-                    backgroundColor: HmpColors.cocoa800,
+                    backgroundColor: HmpColors.plum800,
                     foregroundColor: HmpColors.cream50,
                     padding: const EdgeInsets.symmetric(
                       vertical: HmpSpacing.buttonV,
@@ -567,20 +550,19 @@ class _ActionBar extends ConsumerWidget {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color:
-                          bookmarked ? HmpColors.cocoa800 : Colors.transparent,
+                          bookmarked ? HmpColors.plum800 : Colors.transparent,
                       borderRadius: BorderRadius.circular(HmpRadii.button),
                       border: Border.all(
                         color: bookmarked
-                            ? HmpColors.cocoa800
-                            : const Color(0x2E261713),
+                            ? HmpColors.plum800
+                            : const Color(0x2E2A2021),
                         width: 1.5,
                       ),
                     ),
                     child: Icon(
                       bookmarked ? Icons.bookmark : Icons.bookmark_border,
                       size: 20,
-                      color:
-                          bookmarked ? HmpColors.cream50 : HmpColors.cocoa800,
+                      color: bookmarked ? HmpColors.cream50 : HmpColors.plum800,
                     ),
                   ),
                 ),
@@ -606,12 +588,6 @@ class _MissingState extends StatelessWidget {
     return SafeArea(
       child: Stack(
         children: [
-          Positioned.fill(
-            child: GeometricMotif(
-              color: HmpColors.cocoa900.withValues(alpha: 0.04),
-              cell: 96,
-            ),
-          ),
           Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(
               HmpSpacing.screenH,
@@ -634,10 +610,10 @@ class _MissingState extends StatelessWidget {
                       Text(
                         l10n.detailNotFoundTitle,
                         style: const TextStyle(
-                          fontFamily: HmpFonts.display,
-                          fontWeight: FontWeight.w500,
+                          fontFamily: HmpFonts.ui,
+                          fontWeight: FontWeight.w700,
                           fontSize: 22,
-                          color: HmpColors.cocoa900,
+                          color: HmpColors.plum900,
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -684,12 +660,12 @@ class _GlassBackTileOnLight extends StatelessWidget {
           decoration: BoxDecoration(
             color: HmpColors.parchment.withValues(alpha: 0.85),
             borderRadius: BorderRadius.circular(HmpRadii.iconSm),
-            border: Border.all(color: const Color(0x0D261713)),
+            border: Border.all(color: const Color(0x0D2A2021)),
           ),
           child: Icon(
             isRtl ? Icons.chevron_right : Icons.chevron_left,
             size: 22,
-            color: HmpColors.cocoa800,
+            color: HmpColors.plum800,
           ),
         ),
       ),

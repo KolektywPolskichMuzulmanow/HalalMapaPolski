@@ -33,7 +33,7 @@ class HomeSearchBar extends StatelessWidget {
               borderRadius: BorderRadius.circular(HmpRadii.search),
               boxShadow: const [
                 BoxShadow(
-                  color: Color(0x29261713),
+                  color: Color(0x292A2021),
                   offset: Offset(0, 8),
                   blurRadius: 20,
                   spreadRadius: -8,
@@ -42,7 +42,7 @@ class HomeSearchBar extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(Icons.search, size: 20, color: HmpColors.cocoa800),
+                const Icon(Icons.search, size: 20, color: HmpColors.plum800),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(

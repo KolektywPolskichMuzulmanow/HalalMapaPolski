@@ -8,7 +8,6 @@ import '../../../../core/theme/tokens.dart';
 import '../state/onboarding_notifier.dart';
 import '../widgets/language_picker.dart';
 import '../widgets/onboard_page_indicator.dart';
-import '../widgets/soft_bg.dart';
 import 'onboard_community_screen.dart';
 import 'onboard_find_screen.dart';
 import 'onboard_trust_screen.dart';
@@ -71,11 +70,11 @@ class _OnboardIntroScreenState extends ConsumerState<OnboardIntroScreen> {
     if (!mounted) return;
     // FR-010 — skip pre-prompt if user has previously decided.
     //
-    // iOS caveat: on first launch iOS returns `denied`, not `notDetermined`
-    // like Android. The check below treats `permanentlyDenied` as decided,
-    // which is correct on Android but may need refinement on iOS once an
-    // iOS builder exists. Verify on a physical iPhone before App Store
-    // submission.
+    // iOS returns `denied` on first launch and `permanentlyDenied` once the
+    // user has refused. Android never reports `permanentlyDenied` here
+    // (permission_handler 13.1), so someone who refused sees the pre-prompt
+    // once more and its button continues to Home. Verify on a physical iPhone
+    // before App Store submission.
     if (status.isGranted || status.isLimited || status.isPermanentlyDenied) {
       await ref.read(onboardingNotifierProvider.notifier).complete();
       if (!mounted) return;
@@ -95,7 +94,6 @@ class _OnboardIntroScreenState extends ConsumerState<OnboardIntroScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          const SoftBg(),
           SafeArea(
             child: Column(
               children: [
@@ -112,7 +110,7 @@ class _OnboardIntroScreenState extends ConsumerState<OnboardIntroScreen> {
                         TextButton(
                           onPressed: _onSkip,
                           style: TextButton.styleFrom(
-                            foregroundColor: HmpColors.umber600,
+                            foregroundColor: HmpColors.mauve600,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 8,
                               vertical: 8,
@@ -161,7 +159,7 @@ class _OnboardIntroScreenState extends ConsumerState<OnboardIntroScreen> {
                           child: FilledButton(
                             onPressed: _onNext,
                             style: FilledButton.styleFrom(
-                              backgroundColor: HmpColors.cocoa800,
+                              backgroundColor: HmpColors.plum800,
                               foregroundColor: HmpColors.cream50,
                               padding: const EdgeInsets.symmetric(
                                 vertical: HmpSpacing.buttonV,
@@ -180,7 +178,7 @@ class _OnboardIntroScreenState extends ConsumerState<OnboardIntroScreen> {
                           child: FilledButton(
                             onPressed: _onContinue,
                             style: FilledButton.styleFrom(
-                              backgroundColor: HmpColors.cocoa800,
+                              backgroundColor: HmpColors.plum800,
                               foregroundColor: HmpColors.cream50,
                               padding: const EdgeInsets.symmetric(
                                 vertical: HmpSpacing.buttonV,

@@ -31,14 +31,14 @@ class MapEmptyError extends StatelessWidget {
               style: const TextStyle(
                 fontFamily: HmpFonts.ui,
                 fontSize: 15,
-                color: HmpColors.cocoa800,
+                color: HmpColors.plum800,
               ),
             ),
             const SizedBox(height: 16),
             FilledButton(
               onPressed: onRetry,
               style: FilledButton.styleFrom(
-                backgroundColor: HmpColors.cocoa800,
+                backgroundColor: HmpColors.plum800,
                 foregroundColor: HmpColors.cream50,
               ),
               child: Text(l10n.homeRetry),

@@ -92,7 +92,7 @@ class _TimesGrid extends ConsumerWidget {
                     fontFamily: HmpFonts.ui,
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
-                    color: HmpColors.cocoa900,
+                    color: HmpColors.plum900,
                   ),
                 ),
               ),
@@ -130,9 +130,9 @@ class _TimesGrid extends ConsumerWidget {
                   "${l10n.prayerJumua} · ${conf.jumua}",
                   style: const TextStyle(
                     fontFamily: HmpFonts.ui,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
                     fontSize: 12.5,
-                    color: HmpColors.cocoa700,
+                    color: HmpColors.plum700,
                   ),
                 ),
               ],
@@ -169,7 +169,7 @@ class _TimeCell extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            label.toUpperCase(),
+            label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -179,17 +179,17 @@ class _TimeCell extends StatelessWidget {
               letterSpacing: 0.6,
               color: highlighted
                   ? HmpColors.cream50.withValues(alpha: 0.8)
-                  : HmpColors.umber600,
+                  : HmpColors.mauve600,
             ),
           ),
           const SizedBox(height: 3),
           Text(
             time,
             style: TextStyle(
-              fontFamily: HmpFonts.display,
-              fontWeight: FontWeight.w500,
+              fontFamily: HmpFonts.ui,
+              fontWeight: FontWeight.w700,
               fontSize: 14,
-              color: highlighted ? HmpColors.cream50 : HmpColors.cocoa900,
+              color: highlighted ? HmpColors.cream50 : HmpColors.plum900,
             ),
           ),
         ],
@@ -260,9 +260,9 @@ class _MawaqitLink extends ConsumerWidget {
           child: Text(
             'Mawaqit ↗',
             style: TextStyle(
-              fontFamily: HmpFonts.mono,
+              fontFamily: HmpFonts.ui,
               fontSize: 11,
-              color: HmpColors.umber600,
+              color: HmpColors.mauve600,
             ),
           ),
         ),

@@ -3,15 +3,15 @@ description: Modern, community-built halal discovery map for Muslims in Poland.
 publish_to: 'none'
 # Build number must stay above the stores' last upload (iOS build 3, Play
 # versionCode 2 as of 2026-08) and bump by one for every store upload.
-version: 1.0.0+5
+version: 1.0.0+7
 
 environment:
   sdk: '>=3.5.0 <4.0.0'
   flutter: '>=3.24.0'
 
 dependencies:
-  csv: ^8.0.0
-  cupertino_icons: ^1.0.8
+  csv: ^9.0.0
+  cupertino_icons: ^2.0.0
   dio: ^5.6.0
   flutter:
     sdk: flutter
@@ -21,15 +21,18 @@ dependencies:
   flutter_riverpod: ^3.3.1
   flutter_secure_storage: ^11.0.0
   geolocator: ^14.0.1
+  # 18 looks for material_ui's MaterialApp. With flutter/material.dart it finds
+  # none and drops every page transition, so it waits for that migration.
   go_router: ^17.2.3
   intl: ^0.20.2
-  maplibre_gl: ^0.26.1
+  maplibre_gl: ^0.28.2
   permission_handler: ^13.0.1
   shared_preferences: ^2.3.2
   url_launcher: ^6.3.1
 
 dev_dependencies:
   flutter_lints: ^6.0.0
+  flutter_native_splash: ^2.4.8
   flutter_test:
     sdk: flutter
   integration_test:
@@ -43,43 +46,22 @@ flutter:
   assets:
     - assets/maptiler.png
     - assets/app-icon.png
-    - assets/fonts/OFL.txt
     - assets/map_styles/
+    - assets/splash/splash_background.png
+    - assets/splash/splash_composition.png
+    - assets/fonts/TeXGyreHeros/GUST-FONT-LICENSE.txt
+    - assets/fonts/NotoSansArabic/OFL.txt
 
   fonts:
-    - family: PlusJakartaSans
+    - family: TeXGyreHeros
       fonts:
-        - asset: assets/fonts/PlusJakartaSans/PlusJakartaSans-Regular.ttf
+        - asset: assets/fonts/TeXGyreHeros/texgyreheros-regular.otf
           weight: 400
-        - asset: assets/fonts/PlusJakartaSans/PlusJakartaSans-Medium.ttf
-          weight: 500
-        - asset: assets/fonts/PlusJakartaSans/PlusJakartaSans-SemiBold.ttf
-          weight: 600
-        - asset: assets/fonts/PlusJakartaSans/PlusJakartaSans-Bold.ttf
+        - asset: assets/fonts/TeXGyreHeros/texgyreheros-bold.otf
           weight: 700
-        - asset: assets/fonts/PlusJakartaSans/PlusJakartaSans-ExtraBold.ttf
-          weight: 800
-    - family: Lora
+    - family: NotoSansArabic
       fonts:
-        - asset: assets/fonts/Lora/Lora-Regular.ttf
+        - asset: assets/fonts/NotoSansArabic/NotoSansArabic-Regular.ttf
           weight: 400
-        - asset: assets/fonts/Lora/Lora-Medium.ttf
-          weight: 500
-        - asset: assets/fonts/Lora/Lora-Italic.ttf
-          weight: 400
-          style: italic
-        - asset: assets/fonts/Lora/Lora-MediumItalic.ttf
-          weight: 500
-          style: italic
-    - family: Amiri
-      fonts:
-        - asset: assets/fonts/Amiri/Amiri-Regular.ttf
-          weight: 400
-        - asset: assets/fonts/Amiri/Amiri-Bold.ttf
+        - asset: assets/fonts/NotoSansArabic/NotoSansArabic-Bold.ttf
           weight: 700
-    - family: JetBrainsMono
-      fonts:
-        - asset: assets/fonts/JetBrainsMono/JetBrainsMono-Regular.ttf
-          weight: 400
-        - asset: assets/fonts/JetBrainsMono/JetBrainsMono-Medium.ttf
-          weight: 500

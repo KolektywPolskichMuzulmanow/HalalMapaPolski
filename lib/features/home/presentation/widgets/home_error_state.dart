@@ -28,7 +28,7 @@ class HomeErrorState extends StatelessWidget {
             style: const TextStyle(
               fontFamily: HmpFonts.ui,
               fontSize: HmpType.meta,
-              color: HmpColors.cocoa700,
+              color: HmpColors.plum700,
             ),
           ),
           const SizedBox(height: 8),
@@ -40,7 +40,7 @@ class HomeErrorState extends StatelessWidget {
                 fontFamily: HmpFonts.ui,
                 fontWeight: FontWeight.w700,
                 fontSize: HmpType.tiny,
-                color: HmpColors.umber600,
+                color: HmpColors.mauve600,
               ),
             ),
           ),

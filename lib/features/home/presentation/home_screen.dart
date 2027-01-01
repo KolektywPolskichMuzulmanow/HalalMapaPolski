@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:halal_map_polskie/core/places/data/place_repository.dart';
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
-import 'package:halal_map_polskie/shared/widgets/fade_rise_in.dart';
 
 import 'state/home_notifier.dart';
 import 'state/search_notifier.dart';
@@ -30,8 +29,7 @@ class HomeScreen extends ConsumerStatefulWidget {
   ConsumerState<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends ConsumerState<HomeScreen>
-    with TickerProviderStateMixin, EntranceController<HomeScreen> {
+class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final count = ref.watch(totalPlaceCountProvider);
@@ -41,20 +39,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       extendBody: true,
       body: DecoratedBox(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              HmpColors.homeBgGradientStart,
-              HmpColors.homeBgGradientEnd,
-            ],
-          ),
+          color: HmpColors.cream50,
         ),
         child: searchActive
             ? const SearchView()
             : RefreshIndicator(
                 onRefresh: () => ref.refresh(placesProvider.future),
-                color: HmpColors.cocoa800,
+                color: HmpColors.plum800,
                 backgroundColor: HmpColors.parchment,
                 child: SafeArea(
                   bottom: false,
@@ -62,63 +53,32 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     physics: const AlwaysScrollableScrollPhysics(),
                     padding: const EdgeInsets.only(top: 16, bottom: 104),
                     children: [
-                      FadeRiseIn(
-                        controller: entrance,
-                        start: 0.0,
-                        end: 0.40,
-                        child: const HomeHeader(),
-                      ),
+                      const HomeHeader(),
                       const SizedBox(height: 18),
-                      FadeRiseIn(
-                        controller: entrance,
-                        start: 0.08,
-                        end: 0.50,
-                        child: HomeSearchBar(
-                          onTap: () =>
-                              ref.read(searchActiveProvider.notifier).open(),
-                        ),
+                      HomeSearchBar(
+                        onTap: () =>
+                            ref.read(searchActiveProvider.notifier).open(),
                       ),
                       // The pill spaces itself (top padding) so nothing
                       // doubles up when it hides.
-                      FadeRiseIn(
-                        controller: entrance,
-                        start: 0.10,
-                        end: 0.52,
-                        child: const PrayerPill(),
-                      ),
+                      const PrayerPill(),
                       const SizedBox(height: 18),
-                      FadeRiseIn(
-                        controller: entrance,
-                        start: 0.12,
-                        end: 0.55,
-                        child: const CategoryChips(),
-                      ),
+                      const CategoryChips(),
                       const SizedBox(height: 20),
-                      FadeRiseIn(
-                        controller: entrance,
-                        start: 0.18,
-                        end: 0.62,
-                        child: MiniMap(
-                          placeCount: count,
-                          onOpenMap: () => context.go('/map'),
-                        ),
+                      MiniMap(
+                        placeCount: count,
+                        onOpenMap: () => context.go('/map'),
                       ),
                       const SizedBox(height: 22),
-                      FadeRiseIn(
-                        controller: entrance,
-                        start: 0.24,
-                        end: 0.70,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SectionHeader(
-                              title:
-                                  AppLocalizations.of(context).sectionFeatured,
-                            ),
-                            const SizedBox(height: 12),
-                            const _FeaturedSection(),
-                          ],
-                        ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SectionHeader(
+                            title: AppLocalizations.of(context).sectionFeatured,
+                          ),
+                          const SizedBox(height: 12),
+                          const _FeaturedSection(),
+                        ],
                       ),
                     ],
                   ),

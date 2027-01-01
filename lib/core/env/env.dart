@@ -30,7 +30,8 @@ abstract final class Env {
   // The notify button and both "Suggest a place" controls share [suggestFormUrl].
   static const suggestFormUrl = String.fromEnvironment(
     'SUGGEST_FORM_URL',
-    defaultValue: 'https://docs.google.com/forms/d/e/1FAIpQLSfo_VYwGFPhDV0q1kwJXcy9lhJFMgnCq4c7p-9bv50IPse9qg/viewform',
+    defaultValue:
+        'https://docs.google.com/forms/d/e/1FAIpQLSfo_VYwGFPhDV0q1kwJXcy9lhJFMgnCq4c7p-9bv50IPse9qg/viewform',
   );
   static const websiteUrl = String.fromEnvironment(
     'WEBSITE_URL',
@@ -38,25 +39,30 @@ abstract final class Env {
   );
   static const privacyUrl = String.fromEnvironment(
     'PRIVACY_URL',
-    defaultValue: 'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/public/privacy-policy.md',
+    defaultValue:
+        'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/public/privacy-policy.md',
   );
   static const termsUrl = String.fromEnvironment(
     'TERMS_URL',
-    defaultValue: 'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/public/terms.md',
+    defaultValue:
+        'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/public/terms.md',
   );
   static const copyrightUrl = String.fromEnvironment(
     'COPYRIGHT_URL',
-    defaultValue: 'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/public/copyright.md',
+    defaultValue:
+        'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/public/copyright.md',
   );
 
   static const sourceCodeUrl = String.fromEnvironment(
     'SOURCE_CODE_URL',
-    defaultValue: 'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski',
+    defaultValue:
+        'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski',
   );
 
   static const acknowledgementsUrl = String.fromEnvironment(
     'ACKNOWLEDGEMENTS_URL',
-    defaultValue: 'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/public/acknowledgements.md',
+    defaultValue:
+        'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/public/acknowledgements.md',
   );
   const Env._();
 }

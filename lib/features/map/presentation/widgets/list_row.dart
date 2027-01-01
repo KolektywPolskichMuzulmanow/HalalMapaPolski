@@ -7,13 +7,14 @@ import 'package:halal_map_polskie/core/places/domain/place.dart';
 import 'package:halal_map_polskie/core/places/presentation/category_style.dart';
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
-import 'package:halal_map_polskie/shared/widgets/pressable_scale.dart';
+import 'package:halal_map_polskie/shared/widgets/tappable.dart';
 
 import '../state/map_providers.dart';
+import 'category_tile.dart';
 
-/// A Lista row (design "List view · rows"), adapted to the lean data: gradient
-/// icon tile, name, "category · comment", a trailing distance (when located) +
-/// Navigate button. No open/closed status, address, or walk time. (FR-015)
+/// One place in the map's list: category icon, name, "category · comment",
+/// the distance when located, and a Navigate button. No open/closed status or
+/// address, because the data has none (003-map-screen FR-013).
 class ListRow extends ConsumerWidget {
   const ListRow({required this.place, required this.onTap, super.key});
 
@@ -24,40 +25,21 @@ class ListRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final meters = ref.watch(distanceMetersForProvider(place));
-    final distance = meters == null
-        ? null
-        : formatDistance(meters, Localizations.localeOf(context).toString());
-
+    final comment = place.comment;
     final meta = [
       place.category.label(l10n),
-      if (place.comment != null && place.comment!.isNotEmpty) place.comment!,
+      if (comment != null && comment.isNotEmpty) comment,
     ].join(' · ');
 
-    return PressableScale(
+    return Tappable(
       onTap: onTap,
       semanticLabel: place.name,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+        padding: const EdgeInsetsDirectional.fromSTEB(20, 10, 8, 10),
         child: Row(
           children: [
-            Container(
-              width: 54,
-              height: 54,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [place.category.color, HmpColors.cocoa800],
-                ),
-              ),
-              child: Text(
-                place.category.glyph,
-                style: const TextStyle(fontSize: 22),
-              ),
-            ),
-            const SizedBox(width: 14),
+            CategoryTile(category: place.category),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,8 +51,8 @@ class ListRow extends ConsumerWidget {
                     style: const TextStyle(
                       fontFamily: HmpFonts.ui,
                       fontWeight: FontWeight.w700,
-                      fontSize: 14,
-                      color: HmpColors.cocoa900,
+                      fontSize: 15,
+                      color: HmpColors.plum900,
                     ),
                   ),
                   const SizedBox(height: 3),
@@ -80,54 +62,34 @@ class ListRow extends ConsumerWidget {
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       fontFamily: HmpFonts.ui,
-                      fontSize: 11.5,
-                      color: HmpColors.cocoa700,
+                      fontSize: 13,
+                      color: HmpColors.muted,
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(width: 10),
-            if (distance != null)
+            if (meters != null) ...[
+              const SizedBox(width: 10),
               Text(
-                distance,
+                formatDistance(
+                  meters,
+                  Localizations.localeOf(context).toString(),
+                ),
                 style: const TextStyle(
-                  fontFamily: HmpFonts.display,
-                  fontWeight: FontWeight.w500,
-                  fontSize: 15,
-                  color: HmpColors.cocoa800,
+                  fontFamily: HmpFonts.ui,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 13,
+                  color: HmpColors.plum800,
                 ),
               ),
-            const SizedBox(width: 10),
-            _NavigateButton(place: place),
+            ],
+            IconButton(
+              onPressed: () => ref.read(mapsLauncherProvider).openPlace(place),
+              tooltip: l10n.mapNavigate,
+              icon: const Icon(Icons.directions, color: HmpColors.plum800),
+            ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _NavigateButton extends ConsumerWidget {
-  const _NavigateButton({required this.place});
-  final Place place;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    return Semantics(
-      button: true,
-      label: l10n.mapNavigate,
-      child: GestureDetector(
-        onTap: () => ref.read(mapsLauncherProvider).openPlace(place),
-        child: Container(
-          width: 26,
-          height: 26,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: HmpColors.cocoa800,
-            borderRadius: BorderRadius.circular(7),
-          ),
-          child: const Icon(Icons.send, size: 13, color: HmpColors.cream50),
         ),
       ),
     );

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
 
 import 'tokens.dart';
@@ -10,23 +11,27 @@ abstract final class AppTheme {
     final isDark = brightness == Brightness.dark;
     final scheme = ColorScheme(
       brightness: brightness,
-      primary: isDark ? HmpColors.sand400 : HmpColors.cocoa800,
-      onPrimary: isDark ? HmpColors.cocoa900 : HmpColors.cream50,
-      secondary: HmpColors.umber600,
+      primary: isDark ? HmpColors.sand400 : HmpColors.plum800,
+      onPrimary: isDark ? HmpColors.plum900 : HmpColors.cream50,
+      secondary: HmpColors.mauve600,
       onSecondary: HmpColors.cream50,
-      surface: isDark ? HmpColors.cocoa950 : HmpColors.cream50,
-      onSurface: isDark ? HmpColors.cream50 : HmpColors.cocoa900,
+      surface: isDark ? HmpColors.plum950 : HmpColors.cream50,
+      onSurface: isDark ? HmpColors.cream50 : HmpColors.plum900,
       error: HmpColors.closed,
       onError: HmpColors.cream50,
     );
 
-    final ink = isDark ? HmpColors.cream50 : HmpColors.cocoa900;
-    final body = isDark ? HmpColors.sand300 : HmpColors.cocoa700;
+    final ink = isDark ? HmpColors.cream50 : HmpColors.plum900;
+    final body = isDark ? HmpColors.sand300 : HmpColors.plum700;
     final meta = isDark ? HmpColors.sand400 : HmpColors.muted;
 
-    // Amiri fallback ensures Arabic glyphs render with a proper script font
-    // even when the primary family (Lora / Plus Jakarta Sans) lacks coverage.
+    // TeX Gyre Heros has no Arabic glyphs, so Noto Sans Arabic is the fallback
+    // for every style (006 research R6).
     const arabicFallback = <String>[HmpFonts.arabic];
+
+    // Platform-native press feedback instead of the old shrink-on-press
+    // animation (006 FR-018): ripple on Android, a plain highlight on iOS.
+    final isIOS = defaultTargetPlatform == TargetPlatform.iOS;
 
     return ThemeData(
       useMaterial3: true,
@@ -35,13 +40,69 @@ abstract final class AppTheme {
       scaffoldBackgroundColor: scheme.surface,
       fontFamily: HmpFonts.ui,
       fontFamilyFallback: arabicFallback,
-      shadowColor: HmpColors.cocoa950,
+      shadowColor: HmpColors.plum950,
+      splashFactory: isIOS ? NoSplash.splashFactory : InkRipple.splashFactory,
+      highlightColor: HmpColors.plum800.withValues(alpha: 0.08),
+      splashColor: HmpColors.plum800.withValues(alpha: 0.12),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: HmpColors.cream100,
+        surfaceTintColor: Colors.transparent,
+        indicatorColor: HmpColors.sand300,
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            color: states.contains(WidgetState.selected)
+                ? HmpColors.plum900
+                : HmpColors.muted,
+          ),
+        ),
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          // 11 sp so every label fits one line in a 72 dp column on a
+          // 360 dp phone in pl/en/ar (006 NFR-004; Arabic "الملف الشخصي"
+          // needs 77 dp at 12 sp).
+          (states) => TextStyle(
+            fontFamily: HmpFonts.ui,
+            fontFamilyFallback: arabicFallback,
+            fontSize: 11,
+            fontWeight: states.contains(WidgetState.selected)
+                ? FontWeight.w700
+                : FontWeight.w400,
+            color: states.contains(WidgetState.selected)
+                ? HmpColors.plum900
+                : HmpColors.muted,
+          ),
+        ),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? HmpColors.plum800
+                : Colors.transparent,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? HmpColors.cream50
+                : HmpColors.plum800,
+          ),
+          side: const WidgetStatePropertyAll(
+            BorderSide(color: HmpColors.sand400),
+          ),
+          textStyle: const WidgetStatePropertyAll(
+            TextStyle(
+              fontFamily: HmpFonts.ui,
+              fontFamilyFallback: arabicFallback,
+              fontSize: HmpType.meta,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      ),
       textTheme: TextTheme(
         displayMedium: TextStyle(
-          fontFamily: HmpFonts.display,
+          fontFamily: HmpFonts.ui,
           fontFamilyFallback: arabicFallback,
           fontSize: HmpType.h1,
-          fontWeight: FontWeight.w500,
+          fontWeight: FontWeight.w700,
           letterSpacing: HmpType.h1Tightest,
           color: ink,
           height: 1.15,
@@ -71,8 +132,7 @@ abstract final class AppTheme {
           fontFamily: HmpFonts.ui,
           fontFamilyFallback: arabicFallback,
           fontSize: HmpType.tiny,
-          fontWeight: FontWeight.w600,
-          letterSpacing: HmpType.kickerSpread,
+          fontWeight: FontWeight.w700,
           color: meta,
         ),
       ),

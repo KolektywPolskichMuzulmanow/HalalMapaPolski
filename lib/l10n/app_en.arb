@@ -1,13 +1,11 @@
 {
   "@@locale": "en",
 
-  "appTitle": "Halal Mapa Polski",
+  "appTitle": "Halal Map Poland",
   "tabHome": "Home",
   "tabMap": "Map",
-  "tabAdd": "Add",
   "tabSaved": "Saved",
   "tabProfile": "Profile",
-  "comingSoon": "Coming soon",
   "splashLoading": "Loading",
 
   "onboardingSkip": "Skip",
@@ -69,14 +67,10 @@
   "refreshCaption": "Updating the map…",
 
   "mapSearchHint": "Search on the map…",
-  "listFilterHint": "Filter the list…",
-  "mapToggleList": "List",
-  "mapShowList": "Show list",
   "mapSortNearest": "Nearest",
   "mapSortAlphabetical": "Alphabetical",
   "mapSortByCategory": "By category",
   "mapFiltersTitle": "Filters",
-  "mapAllPlacesTitle": "All places",
   "mapPlacesCount": "{count, plural, one{{count} place} other{{count} places}}",
   "@mapPlacesCount": {
     "placeholders": { "count": { "type": "int" } }
@@ -84,6 +78,14 @@
   "mapLocateMe": "Show my location",
   "mapNavigate": "Navigate",
   "mapPrayerTimes": "Prayer times",
+  "mapPlacesInView": "{count, plural, =0{No places in this view} one{{count} place in this view} other{{count} places in this view}}",
+  "mapPlacesOutsideView": "Outside this view",
+  "mapDetails": "Details",
+  "mapSave": "Save",
+  "mapSaved": "Saved",
+  "mapCloseCard": "Close place card",
+  "mapSheetHandle": "Change list height",
+  "mapFiltersActive": "Filters, active",
 
   "prayerFajr": "Fajr",
   "prayerDhuhr": "Dhuhr",
@@ -159,5 +161,16 @@
   },
   "footerMission": "Made for the Muslim community in Poland",
   "footerCopyright": "© 2025–2026 Kolektyw Polskich Muzułmanów",
-  "linkOpenFailed": "Couldn't open the link"
+  "linkOpenFailed": "Couldn't open the link",
+  "tabShops": "E-shops",
+  "shopsTitle": "E-shops",
+  "shopsSectionMeat": "Halal meat",
+  "shopsSectionClothing": "Clothing",
+  "shopsSuggest": "Suggest a shop",
+  "shopsEmpty": "No shops in this section yet",
+  "shopsLoadError": "Couldn't load shops",
+  "shopsRefreshFailed": "Couldn't refresh",
+  "searchGroupShops": "E-shops",
+  "searchShopsUnavailable": "Couldn't load e-shops",
+  "opensOutsideApp": "Opens outside the app"
 }

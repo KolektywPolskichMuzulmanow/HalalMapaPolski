@@ -19,6 +19,24 @@ void main() {
     });
   });
 
+  group('isInPoland', () {
+    test('towns near every border are in', () {
+      expect(isInPoland(52.23, 21.01), isTrue); // Warsaw
+      expect(isInPoland(53.91, 14.25), isTrue); // Świnoujście
+      expect(isInPoland(54.79, 18.40), isTrue); // Władysławowo
+      expect(isInPoland(49.43, 22.59), isTrue); // Ustrzyki Dolne
+      expect(isInPoland(50.81, 23.89), isTrue); // Hrubieszów
+    });
+
+    test('cities abroad are out', () {
+      expect(isInPoland(52.52, 13.40), isFalse); // Berlin
+      expect(isInPoland(48.21, 16.37), isFalse); // Vienna
+      expect(isInPoland(54.69, 25.28), isFalse); // Vilnius
+      expect(isInPoland(55.68, 12.57), isFalse); // Copenhagen
+      expect(isInPoland(-33.87, 151.21), isFalse); // Sydney
+    });
+  });
+
   group('formatDistance', () {
     test('whole tens of metres under 1 km', () {
       expect(formatDistance(347, 'pl'), '350 m');

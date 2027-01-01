@@ -28,8 +28,8 @@ class OnboardPageIndicator extends StatelessWidget {
             height: 6,
             decoration: BoxDecoration(
               color: active
-                  ? HmpColors.cocoa800
-                  : HmpColors.cocoa800.withValues(alpha: 0.18),
+                  ? HmpColors.plum800
+                  : HmpColors.plum800.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(HmpRadii.pill),
             ),
           ),

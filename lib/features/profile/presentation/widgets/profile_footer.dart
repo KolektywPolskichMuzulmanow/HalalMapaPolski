@@ -20,7 +20,7 @@ class ProfileFooter extends StatelessWidget {
       fontFamily: HmpFonts.ui,
       fontSize: 11,
       height: 1.5,
-      color: HmpColors.cocoa700,
+      color: HmpColors.plum700,
     );
     return Padding(
       padding: const EdgeInsetsDirectional.symmetric(

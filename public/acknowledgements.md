@@ -48,7 +48,7 @@ Software library licence notices are available in the app under **About → Open
 
 | Component / Komponent | Licence or terms / Licencja lub warunki |
 | --- | --- |
-| MapLibre GL (Flutter) | [BSD-3-Clause](https://pub.dev/packages/maplibre_gl/versions/0.26.2/license) |
+| MapLibre GL (Flutter) | [BSD-3-Clause](https://pub.dev/packages/maplibre_gl/versions/0.28.2/license) |
 | MapLibre Native | [BSD-2-Clause and third-party notices](https://github.com/maplibre/maplibre-native) |
 | MapTiler Cloud | [Cloud Terms and Conditions](https://www.maptiler.com/terms/cloud/) · [Map data licences](https://www.maptiler.com/copyright/) |
 | OpenStreetMap data | [Open Database License (ODbL)](https://www.openstreetmap.org/copyright) |
@@ -58,16 +58,14 @@ Software library licence notices are available in the app under **About → Open
 
 ## Fonts / Kroje pisma
 
-The following font families are bundled with the application under the [SIL Open Font License, Version 1.1](https://openfontlicense.org/open-font-license-official-text/).
+The following font families are bundled with the application.
 
-Poniższe kroje pisma są dołączone do aplikacji na warunkach [SIL Open Font License, wersja 1.1](https://openfontlicense.org/open-font-license-official-text/).
+Poniższe kroje pisma są dołączone do aplikacji.
 
-| Font / Krój pisma | Copyright / Prawa autorskie |
-| --- | --- |
-| [Amiri](https://github.com/aliftype/amiri) | Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri). |
-| [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) | Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) |
-| [Lora](https://github.com/cyrealtype/Lora-Cyrillic) | Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora". |
-| [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans) | Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans) |
+| Font / Krój pisma | Copyright / Prawa autorskie | Licence / Licencja |
+| --- | --- | --- |
+| TeX Gyre Heros | Copyright 2006, 2009 for TeX Gyre extensions by B. Jackowski and J.M. Nowacki (on behalf of TeX users groups) | [GUST Font License](https://www.gust.org.pl/fonts/licenses/GUST-FONT-LICENSE.txt) |
+| [Noto Sans Arabic](https://github.com/notofonts/arabic) | Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic) | [SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/) |
 
 Map labels also use Noto Sans glyphs supplied by the map service.
 
@@ -81,21 +79,21 @@ Poniższa lista obejmuje bezpośrednie zależności aplikacji w wersji 1.0.0. In
 
 | Package / Pakiet | Version / Wersja |
 | --- | --- |
-| [csv](https://pub.dev/packages/csv/versions/8.0.0/license) | 8.0.0 |
-| [cupertino_icons](https://pub.dev/packages/cupertino_icons/versions/1.0.9/license) | 1.0.9 |
-| [dio](https://pub.dev/packages/dio/versions/5.11.0/license) | 5.11.0 |
+| [csv](https://pub.dev/packages/csv/versions/9.0.0/license) | 9.0.0 |
+| [cupertino_icons](https://pub.dev/packages/cupertino_icons/versions/2.0.0/license) | 2.0.0 |
+| [dio](https://pub.dev/packages/dio/versions/5.12.0/license) | 5.12.0 |
 | [flutter](https://flutter.dev/) | Flutter SDK |
 | [flutter_compass](https://pub.dev/packages/flutter_compass/versions/0.8.1/license) | 0.8.1 |
 | [flutter_localizations](https://flutter.dev/) | Flutter SDK |
-| [flutter_riverpod](https://pub.dev/packages/flutter_riverpod/versions/3.4.2/license) | 3.4.2 |
-| [flutter_secure_storage](https://pub.dev/packages/flutter_secure_storage/versions/11.0.0/license) | 11.0.0 |
-| [geolocator](https://pub.dev/packages/geolocator/versions/14.0.3/license) | 14.0.3 |
+| [flutter_riverpod](https://pub.dev/packages/flutter_riverpod/versions/3.5.0/license) | 3.5.0 |
+| [flutter_secure_storage](https://pub.dev/packages/flutter_secure_storage/versions/11.2.0/license) | 11.2.0 |
+| [geolocator](https://pub.dev/packages/geolocator/versions/14.2.0/license) | 14.2.0 |
 | [go_router](https://pub.dev/packages/go_router/versions/17.5.0/license) | 17.5.0 |
 | [intl](https://pub.dev/packages/intl/versions/0.20.3/license) | 0.20.3 |
-| [maplibre_gl](https://pub.dev/packages/maplibre_gl/versions/0.26.2/license) | 0.26.2 |
-| [permission_handler](https://pub.dev/packages/permission_handler/versions/13.0.1/license) | 13.0.1 |
-| [shared_preferences](https://pub.dev/packages/shared_preferences/versions/2.5.5/license) | 2.5.5 |
-| [url_launcher](https://pub.dev/packages/url_launcher/versions/6.3.2/license) | 6.3.2 |
+| [maplibre_gl](https://pub.dev/packages/maplibre_gl/versions/0.28.2/license) | 0.28.2 |
+| [permission_handler](https://pub.dev/packages/permission_handler/versions/13.1.1/license) | 13.1.1 |
+| [shared_preferences](https://pub.dev/packages/shared_preferences/versions/2.5.6/license) | 2.5.6 |
+| [url_launcher](https://pub.dev/packages/url_launcher/versions/6.3.3/license) | 6.3.3 |
 
 ## Visual materials / Materiały wizualne
 

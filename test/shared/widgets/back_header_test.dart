@@ -10,7 +10,8 @@ void main() {
       ),
     );
     expect(find.text('Język'), findsOneWidget);
-    expect(find.text('USTAWIENIA'), findsOneWidget); // kicker is uppercased
+    // 006 FR-017: the kicker is no longer uppercased.
+    expect(find.text('Ustawienia'), findsOneWidget);
   });
 
   testWidgets('shows the back tile only when showBack is true', (tester) async {

@@ -12,7 +12,9 @@ void main() {
     await pumpProfile(tester, initialLocation: '/profile/about');
     expect(find.byType(AppMarkCard), findsOneWidget);
     expect(find.byType(SuggestPlaceCard), findsOneWidget);
+    // Corrected, localised app name (006 FR-001).
     expect(find.text('Halal Mapa Polski'), findsWidgets);
+    expect(find.textContaining('Polskie'), findsNothing);
     expect(find.textContaining('Wersja 1.0.0'), findsOneWidget);
     expect(find.text('Strona internetowa'), findsOneWidget);
     expect(find.text('Regulamin'), findsOneWidget);
@@ -35,6 +37,28 @@ void main() {
     expect(fake.opened, [
       Uri.parse(Env.websiteUrl),
       Uri.parse(Env.termsUrl),
+    ]);
+  });
+
+  testWidgets('Copyright / Source code / Acknowledgements rows open their URLs',
+      (tester) async {
+    final fake = await pumpProfile(tester, initialLocation: '/profile/about');
+
+    for (final label in const [
+      'Prawa autorskie',
+      'Kod źródłowy',
+      'Podziękowania',
+    ]) {
+      final row = find.text(label);
+      await tester.ensureVisible(row);
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+    }
+
+    expect(fake.opened, [
+      Uri.parse(Env.copyrightUrl),
+      Uri.parse(Env.sourceCodeUrl),
+      Uri.parse(Env.acknowledgementsUrl),
     ]);
   });
 

@@ -1,13 +1,11 @@
 {
   "@@locale": "ar",
 
-  "appTitle": "Halal Mapa Polski",
+  "appTitle": "خريطة حلال بولندا",
   "tabHome": "الرئيسية",
   "tabMap": "الخريطة",
-  "tabAdd": "إضافة",
   "tabSaved": "المحفوظات",
   "tabProfile": "الملف الشخصي",
-  "comingSoon": "قريبًا",
   "splashLoading": "جار التحميل",
 
   "onboardingSkip": "تخطي",
@@ -69,14 +67,10 @@
   "refreshCaption": "جارٍ تحديث الخريطة…",
 
   "mapSearchHint": "ابحث على الخريطة…",
-  "listFilterHint": "تصفية القائمة…",
-  "mapToggleList": "قائمة",
-  "mapShowList": "عرض القائمة",
   "mapSortNearest": "الأقرب",
   "mapSortAlphabetical": "أبجديًا",
   "mapSortByCategory": "حسب الفئة",
   "mapFiltersTitle": "عوامل التصفية",
-  "mapAllPlacesTitle": "كل الأماكن",
   "mapPlacesCount": "{count, plural, one{{count} مكان} other{{count} مكان}}",
   "@mapPlacesCount": {
     "placeholders": { "count": { "type": "int" } }
@@ -84,6 +78,14 @@
   "mapLocateMe": "أظهر موقعي",
   "mapNavigate": "التنقل",
   "mapPrayerTimes": "أوقات الصلاة",
+  "mapPlacesInView": "{count, plural, =0{لا توجد أماكن في هذا العرض} one{مكان واحد في هذا العرض} two{مكانان في هذا العرض} few{{count} أماكن في هذا العرض} many{{count} مكانًا في هذا العرض} other{{count} مكان في هذا العرض}}",
+  "mapPlacesOutsideView": "خارج هذا العرض",
+  "mapDetails": "التفاصيل",
+  "mapSave": "حفظ",
+  "mapSaved": "محفوظ",
+  "mapCloseCard": "إغلاق بطاقة المكان",
+  "mapSheetHandle": "تغيير ارتفاع القائمة",
+  "mapFiltersActive": "عوامل التصفية، مفعّلة",
 
   "prayerFajr": "الفجر",
   "prayerDhuhr": "الظهر",
@@ -156,5 +158,16 @@
   "versionLine": "الإصدار {version} (الإطلاق)",
   "footerMission": "صُنع من أجل المجتمع المسلم في بولندا",
   "footerCopyright": "© 2025–2026 Kolektyw Polskich Muzułmanów",
-  "linkOpenFailed": "تعذّر فتح الرابط"
+  "linkOpenFailed": "تعذّر فتح الرابط",
+  "tabShops": "متاجر إلكترونية",
+  "shopsTitle": "متاجر إلكترونية",
+  "shopsSectionMeat": "لحوم حلال",
+  "shopsSectionClothing": "ملابس",
+  "shopsSuggest": "اقترح متجرًا",
+  "shopsEmpty": "لا توجد متاجر في هذا القسم بعد",
+  "shopsLoadError": "تعذّر تحميل المتاجر",
+  "shopsRefreshFailed": "تعذّر التحديث",
+  "searchGroupShops": "متاجر إلكترونية",
+  "searchShopsUnavailable": "تعذّر تحميل المتاجر الإلكترونية",
+  "opensOutsideApp": "يُفتح خارج التطبيق"
 }

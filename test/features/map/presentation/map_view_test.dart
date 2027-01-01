@@ -1,94 +1,102 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:halal_map_polskie/core/map/map_engine.dart';
 import 'package:halal_map_polskie/core/places/domain/category.dart';
-import 'package:halal_map_polskie/core/places/domain/place.dart';
+import 'package:halal_map_polskie/features/map/presentation/pin_icons.dart';
+import 'package:halal_map_polskie/features/map/presentation/state/map_filter_notifier.dart';
 import 'package:halal_map_polskie/features/map/presentation/state/map_providers.dart';
-import 'package:halal_map_polskie/features/map/presentation/widgets/cluster_bubble.dart';
-import 'package:halal_map_polskie/features/map/presentation/widgets/map_pin.dart';
-import 'package:halal_map_polskie/features/map/presentation/widgets/map_view.dart';
-import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
+import 'package:halal_map_polskie/features/map/presentation/widgets/locate_me_fab.dart';
+import 'package:halal_map_polskie/features/map/presentation/widgets/map_attribution.dart';
+import 'package:halal_map_polskie/features/map/presentation/widgets/place_card.dart';
+import 'package:halal_map_polskie/features/map/presentation/widgets/sheet_surface.dart';
 
-import '../../../support/fake_map_engine.dart';
-
-Place _place(String n, Category c, double lat, double lng) =>
-    Place.fromParts(name: n, category: c, lat: lat, lng: lng);
-
-Future<void> _pump(
-  WidgetTester tester, {
-  required List<Place> places,
-  required FakeMapEngine engine,
-  void Function(Place)? onPinTap,
-}) async {
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: [
-        mapEngineProvider.overrideWithValue(engine),
-        categoryFilteredProvider.overrideWithValue(places),
-      ],
-      child: MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(
-          body: MapView(
-            initialLat: 52.2297,
-            initialLng: 21.0122,
-            initialZoom: 12,
-            styleJson: '{}',
-            onPinTap: onPinTap,
-          ),
-        ),
-      ),
-    ),
-  );
-  await tester.pumpAndSettle();
-}
+import '../../../support/map_harness.dart';
 
 void main() {
-  testWidgets('renders one teardrop pin per separated place', (tester) async {
-    await _pump(
-      tester,
-      engine: FakeMapEngine(),
-      places: [
-        // Near the Warsaw initial centre but in different zoom-12 cluster
-        // cells, so both project on-screen as separate pins.
-        _place('A', Category.restaurant, 52.2450, 21.0000),
-        _place('B', Category.masjid, 52.2150, 21.0300),
-      ],
-    );
-    expect(find.byType(MapPin), findsNWidgets(2));
-    expect(find.byType(ClusterBubble), findsNothing);
-  });
-
-  testWidgets('clusters co-located places and zooms in on cluster tap',
+  testWidgets('hands every place to the map as a pin of its category',
       (tester) async {
-    final engine = FakeMapEngine();
-    await _pump(
-      tester,
-      engine: engine,
-      places: [
-        _place('A', Category.shop, 52.2300, 21.0120),
-        _place('B', Category.shop, 52.2301, 21.0121),
-      ],
+    final h = await MapHarness.pump(tester);
+    expect(
+      {for (final m in h.engine.markers) m.id: m.icon},
+      {
+        karim.id: pinIconName(Category.restaurant),
+        meczet.id: pinIconName(Category.masjid),
+        orient.id: pinIconName(Category.shop),
+      },
     );
-    expect(find.byType(ClusterBubble), findsOneWidget);
-    expect(find.byType(MapPin), findsNothing);
-
-    await tester.tap(find.byType(ClusterBubble));
-    await tester.pump();
-    expect(engine.flyToCalls, isNotEmpty);
   });
 
-  testWidgets('tapping a pin invokes onPinTap with its place', (tester) async {
-    Place? tapped;
-    await _pump(
-      tester,
-      engine: FakeMapEngine(),
-      places: [_place('Bistro', Category.restaurant, 52.2297, 21.0122)],
-      onPinTap: (p) => tapped = p,
-    );
-    await tester.tap(find.byType(MapPin));
-    expect(tapped?.name, 'Bistro');
+  testWidgets('the category filter changes the pins', (tester) async {
+    final h = await MapHarness.pump(tester);
+    h.container
+        .read(activeCategoriesProvider.notifier)
+        .selectOnly(Category.masjid);
+    await tester.pumpAndSettle();
+    expect(h.engine.markers.map((m) => m.id), [meczet.id]);
+  });
+
+  testWidgets('tapping a cluster zooms in on it (TC-2)', (tester) async {
+    final h = await MapHarness.pump(tester);
+    h.engine.tapCluster(52.23, 21.01);
+    final call = h.engine.flyToCalls.single;
+    expect((call.lat, call.lng, call.zoom), (52.23, 21.01, 14));
+  });
+
+  testWidgets('the visible area follows the camera once it settles',
+      (tester) async {
+    final h = await MapHarness.pump(tester);
+    expect(h.container.read(mapListProvider).inView, [karim, meczet]);
+
+    h.engine.moveCamera(orient.lat, orient.lng);
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(h.container.read(mapListProvider).inView, [karim, meczet]);
+
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(h.container.read(mapListProvider).inView, [orient]);
+  });
+
+  testWidgets('a known location is shown and centred, keeping the zoom',
+      (tester) async {
+    final h = await MapHarness.pump(tester, location: (lat: 50.06, lng: 19.94));
+    expect(h.engine.userLocation, (lat: 50.06, lng: 19.94));
+    final call = h.engine.flyToCalls.single;
+    expect((call.lat, call.lng, call.zoom), (50.06, 19.94, null));
+  });
+
+  testWidgets('without a location nothing moves', (tester) async {
+    final h = await MapHarness.pump(tester);
+    expect(h.engine.userLocation, isNull);
+    expect(h.engine.flyToCalls, isEmpty);
+  });
+
+  group('the map credits (FR-008)', () {
+    final credits = find.byType(MapAttribution);
+
+    testWidgets('show above the slim sheet, then above the card',
+        (tester) async {
+      final h = await MapHarness.pump(tester);
+      final atRest = tester.getRect(credits);
+      final sheet = tester.getRect(find.byType(SheetSurface));
+      expect(atRest.bottom, lessThanOrEqualTo(sheet.top));
+
+      h.engine.tapMarker(karim.id);
+      await tester.pumpAndSettle();
+      final card = tester.getRect(find.byType(PlaceCard));
+      expect(tester.getRect(credits).bottom, lessThanOrEqualTo(card.top));
+      expect(card.top, lessThan(atRest.top));
+    });
+
+    for (final locale in const [Locale('pl'), Locale('ar')]) {
+      testWidgets(
+          'are on the left, clear of the locate button (${locale.languageCode})',
+          (tester) async {
+        await MapHarness.pump(tester, locale: locale, textScale: 2);
+        final bar = tester.getRect(credits);
+        expect(bar.left, lessThan(20));
+        expect(
+          bar.right,
+          lessThan(tester.getRect(find.byType(LocateMeFab)).left),
+        );
+      });
+    }
   });
 }

@@ -7,7 +7,7 @@ import 'package:halal_map_polskie/core/places/presentation/category_style.dart';
 import 'package:halal_map_polskie/core/routing/app_router.dart';
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
-import 'package:halal_map_polskie/shared/widgets/pressable_scale.dart';
+import 'package:halal_map_polskie/shared/widgets/tappable.dart';
 
 import '../state/bookmarks_notifier.dart';
 
@@ -30,38 +30,41 @@ class PlaceCard extends ConsumerWidget {
       bookmarksProvider.select((s) => s.contains(place.id)),
     );
 
-    return PressableScale(
+    return Tappable(
+      borderRadius: BorderRadius.circular(HmpRadii.cardCompact),
       semanticLabel: place.name,
       onTap: () => context.push(placeDetailLocation(place.id)),
-      child: Container(
+      child: Ink(
         width: width,
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(HmpRadii.cardCompact),
           boxShadow: HmpShadows.card,
         ),
-        clipBehavior: Clip.antiAlias,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _imageArea(l10n, bookmarked, () {
-              ref.read(bookmarksProvider.notifier).toggle(place.id);
-            }),
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Text(
-                place.name,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontFamily: HmpFonts.ui,
-                  fontWeight: FontWeight.w700,
-                  fontSize: HmpType.cardTitle,
-                  color: HmpColors.cocoa900,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(HmpRadii.cardCompact),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _imageArea(l10n, bookmarked, () {
+                ref.read(bookmarksProvider.notifier).toggle(place.id);
+              }),
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(
+                  place.name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontFamily: HmpFonts.ui,
+                    fontWeight: FontWeight.w700,
+                    fontSize: HmpType.cardTitle,
+                    color: HmpColors.plum900,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -81,11 +84,7 @@ class PlaceCard extends ConsumerWidget {
           Positioned.fill(
             child: DecoratedBox(
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [place.category.color, HmpColors.cocoa800],
-                ),
+                color: place.category.color,
               ),
             ),
           ),
@@ -179,7 +178,7 @@ class _BookmarkButton extends StatelessWidget {
                 child: Icon(
                   bookmarked ? Icons.bookmark : Icons.bookmark_border,
                   size: 16,
-                  color: HmpColors.cocoa800,
+                  color: HmpColors.plum800,
                 ),
               ),
             ),

@@ -61,7 +61,8 @@ void main() {
     await tester.pump();
 
     expect(find.text('Bar Halal'), findsOneWidget);
-    expect(find.text('RESTAURACJE'), findsOneWidget);
+    // 006 FR-017: the category kicker is no longer uppercased.
+    expect(find.text('Restauracje'), findsOneWidget);
     expect(find.text('Zweryfikowane przez społeczność'), findsOneWidget);
     expect(find.text('Świetny kebab przy dworcu'), findsOneWidget);
   });

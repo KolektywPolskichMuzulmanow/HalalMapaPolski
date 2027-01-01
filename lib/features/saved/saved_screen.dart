@@ -13,8 +13,7 @@ import 'package:halal_map_polskie/core/routing/app_router.dart';
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/features/home/presentation/state/bookmarks_notifier.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
-import 'package:halal_map_polskie/shared/widgets/geometric_motif.dart';
-import 'package:halal_map_polskie/shared/widgets/pressable_scale.dart';
+import 'package:halal_map_polskie/shared/widgets/tappable.dart';
 
 /// The Zapisane tab (design "Saved", guest-first — no sign-in CTA). Lists the
 /// bookmarked places from the shared guest bookmark set with category filter
@@ -40,17 +39,13 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
       backgroundColor: Colors.transparent,
       body: DecoratedBox(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [HmpColors.parchment, HmpColors.homeBgGradientEnd],
-          ),
+          color: HmpColors.cream50,
         ),
         child: SafeArea(
           bottom: false,
           child: placesAsync.when(
             loading: () => const Center(
-              child: CircularProgressIndicator(color: HmpColors.cocoa800),
+              child: CircularProgressIndicator(color: HmpColors.plum800),
             ),
             error: (_, __) => _EmptyState(l10n: l10n),
             data: (places) {
@@ -122,11 +117,11 @@ class _SavedList extends ConsumerWidget {
                 Text(
                   l10n.tabSaved,
                   style: const TextStyle(
-                    fontFamily: HmpFonts.display,
-                    fontWeight: FontWeight.w500,
+                    fontFamily: HmpFonts.ui,
+                    fontWeight: FontWeight.w700,
                     fontSize: HmpType.homeH1,
                     height: 1.1,
-                    color: HmpColors.cocoa900,
+                    color: HmpColors.plum900,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -135,7 +130,7 @@ class _SavedList extends ConsumerWidget {
                   style: const TextStyle(
                     fontFamily: HmpFonts.ui,
                     fontSize: 13,
-                    color: HmpColors.cocoa700,
+                    color: HmpColors.plum700,
                   ),
                 ),
               ],
@@ -180,7 +175,7 @@ class _SavedList extends ConsumerWidget {
             thickness: 1,
             indent: HmpSpacing.screenH,
             endIndent: HmpSpacing.screenH,
-            color: Color(0x14261713),
+            color: Color(0x142A2021),
           ),
           itemBuilder: (context, i) => _SavedRow(place: visible[i]),
         ),
@@ -209,13 +204,14 @@ class _FilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PressableScale(
+    return Tappable(
+      borderRadius: BorderRadius.circular(HmpRadii.pill),
       semanticLabel: '$label ($count)',
       onTap: onTap,
-      child: Container(
+      child: Ink(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
         decoration: BoxDecoration(
-          color: active ? HmpColors.cocoa800 : HmpColors.cream100,
+          color: active ? HmpColors.plum800 : HmpColors.cream100,
           borderRadius: BorderRadius.circular(HmpRadii.pill),
         ),
         child: Row(
@@ -236,16 +232,16 @@ class _FilterChip extends StatelessWidget {
               label,
               style: TextStyle(
                 fontFamily: HmpFonts.ui,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w700,
                 fontSize: HmpType.chip,
-                color: active ? HmpColors.cream50 : HmpColors.cocoa800,
+                color: active ? HmpColors.cream50 : HmpColors.plum800,
               ),
             ),
             const SizedBox(width: 5),
             Text(
               '$count',
               style: TextStyle(
-                fontFamily: HmpFonts.mono,
+                fontFamily: HmpFonts.ui,
                 fontSize: 11,
                 color: active ? HmpColors.sand300 : HmpColors.muted,
               ),
@@ -278,7 +274,7 @@ class _SavedRow extends ConsumerWidget {
       if (place.comment != null && place.comment!.isNotEmpty) place.comment!,
     ].join(' · ');
 
-    return PressableScale(
+    return Tappable(
       semanticLabel: place.name,
       onTap: () => context.push(placeDetailLocation(place.id)),
       child: Padding(
@@ -294,11 +290,7 @@ class _SavedRow extends ConsumerWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(14),
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [place.category.color, HmpColors.cocoa800],
-                ),
+                color: place.category.color,
               ),
               child: Text(
                 place.category.glyph,
@@ -318,7 +310,7 @@ class _SavedRow extends ConsumerWidget {
                       fontFamily: HmpFonts.ui,
                       fontWeight: FontWeight.w700,
                       fontSize: 14,
-                      color: HmpColors.cocoa900,
+                      color: HmpColors.plum900,
                     ),
                   ),
                   const SizedBox(height: 3),
@@ -329,7 +321,7 @@ class _SavedRow extends ConsumerWidget {
                     style: const TextStyle(
                       fontFamily: HmpFonts.ui,
                       fontSize: 11.5,
-                      color: HmpColors.cocoa700,
+                      color: HmpColors.plum700,
                     ),
                   ),
                 ],
@@ -340,10 +332,10 @@ class _SavedRow extends ConsumerWidget {
               Text(
                 distance,
                 style: const TextStyle(
-                  fontFamily: HmpFonts.display,
-                  fontWeight: FontWeight.w500,
+                  fontFamily: HmpFonts.ui,
+                  fontWeight: FontWeight.w700,
                   fontSize: 15,
-                  color: HmpColors.cocoa800,
+                  color: HmpColors.plum800,
                 ),
               ),
             const SizedBox(width: 6),
@@ -375,7 +367,7 @@ class _UnsaveButton extends ConsumerWidget {
         child: const SizedBox(
           width: HmpSpacing.minTapTarget,
           height: HmpSpacing.minTapTarget,
-          child: Icon(Icons.bookmark, size: 20, color: HmpColors.cocoa800),
+          child: Icon(Icons.bookmark, size: 20, color: HmpColors.plum800),
         ),
       ),
     );
@@ -392,10 +384,6 @@ class _EmptyState extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        GeometricMotif(
-          color: HmpColors.cocoa900.withValues(alpha: 0.04),
-          cell: 96,
-        ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 36),
           child: Column(
@@ -412,7 +400,7 @@ class _EmptyState extends StatelessWidget {
                 child: const Icon(
                   Icons.bookmark_border,
                   size: 28,
-                  color: HmpColors.umber600,
+                  color: HmpColors.mauve600,
                 ),
               ),
               const SizedBox(height: 18),
@@ -420,10 +408,10 @@ class _EmptyState extends StatelessWidget {
                 l10n.savedEmptyTitle,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontFamily: HmpFonts.display,
-                  fontWeight: FontWeight.w500,
+                  fontFamily: HmpFonts.ui,
+                  fontWeight: FontWeight.w700,
                   fontSize: 22,
-                  color: HmpColors.cocoa900,
+                  color: HmpColors.plum900,
                 ),
               ),
               const SizedBox(height: 8),
@@ -441,7 +429,7 @@ class _EmptyState extends StatelessWidget {
               FilledButton(
                 onPressed: () => context.go('/map'),
                 style: FilledButton.styleFrom(
-                  backgroundColor: HmpColors.cocoa800,
+                  backgroundColor: HmpColors.plum800,
                   foregroundColor: HmpColors.cream50,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 24,

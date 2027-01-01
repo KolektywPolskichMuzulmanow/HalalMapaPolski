@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:halal_map_polskie/core/map/map_engine.dart';
 import 'package:halal_map_polskie/core/places/data/place_repository.dart';
 import 'package:halal_map_polskie/core/places/domain/category.dart';
 import 'package:halal_map_polskie/core/places/domain/place.dart';
@@ -10,11 +9,11 @@ import 'package:halal_map_polskie/core/search/place_match.dart';
 import 'package:halal_map_polskie/core/search/recent_searches.dart';
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
-import 'package:halal_map_polskie/shared/widgets/pressable_scale.dart';
+import 'package:halal_map_polskie/shared/widgets/tappable.dart';
 
 import '../state/map_filter_notifier.dart';
 import '../state/map_search_notifier.dart';
-import '../state/map_selection_notifier.dart';
+import 'category_tile.dart';
 
 /// Full-screen map search overlay (design "Search functionality"): a focused
 /// field with "Anuluj", over a parchment panel grouped Ostatnie / Podpowiedzi /
@@ -22,14 +21,19 @@ import '../state/map_selection_notifier.dart';
 /// the active filter); selecting a result clears the filter if needed, selects
 /// the pin, flies the camera, and closes. (FR-016/FR-017)
 class MapSearchOverlay extends ConsumerStatefulWidget {
-  const MapSearchOverlay({super.key});
+  const MapSearchOverlay({required this.onPlaceSelected, super.key});
+
+  /// Shows the chosen place on the map.
+  final ValueChanged<Place> onPlaceSelected;
 
   @override
   ConsumerState<MapSearchOverlay> createState() => _MapSearchOverlayState();
 }
 
 class _MapSearchOverlayState extends ConsumerState<MapSearchOverlay> {
-  static const int _limit = 8;
+  /// High enough that every place stays reachable now that the list has no
+  /// text filter of its own (007).
+  static const int _limit = 50;
   late final TextEditingController _controller;
   late final FocusNode _focus;
 
@@ -60,15 +64,8 @@ class _MapSearchOverlayState extends ConsumerState<MapSearchOverlay> {
     if (active.isNotEmpty && !active.contains(place.category)) {
       ref.read(activeCategoriesProvider.notifier).clear();
     }
-    ref.read(selectedPlaceIdProvider.notifier).select(place.id);
-    final reduceMotion = MediaQuery.of(context).disableAnimations;
-    ref.read(mapEngineProvider).flyTo(
-          lat: place.lat,
-          lng: place.lng,
-          zoom: 15,
-          animate: !reduceMotion,
-        );
     _close();
+    widget.onPlaceSelected(place);
   }
 
   void _selectCategory(Category category) {
@@ -91,7 +88,7 @@ class _MapSearchOverlayState extends ConsumerState<MapSearchOverlay> {
             .toList(growable: false);
 
     return ColoredBox(
-      color: const Color(0xF7FBF8EF),
+      color: HmpColors.cream50,
       child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -146,26 +143,34 @@ class _MapSearchOverlayState extends ConsumerState<MapSearchOverlay> {
                     runSpacing: 8,
                     children: [
                       for (final c in categories)
-                        PressableScale(
+                        Tappable(
+                          borderRadius: BorderRadius.circular(12),
                           onTap: () => _selectCategory(c),
                           semanticLabel: c.label(l10n),
-                          child: Container(
+                          child: Ink(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 12,
                               vertical: 8,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0x0D261713),
+                              color: const Color(0x0D2A2021),
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            child: Text(
-                              '${c.glyph}  ${c.label(l10n)}',
-                              style: const TextStyle(
-                                fontFamily: HmpFonts.ui,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 12,
-                                color: HmpColors.cocoa900,
-                              ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(c.icon, size: 16, color: c.color),
+                                const SizedBox(width: 8),
+                                Text(
+                                  c.label(l10n),
+                                  style: const TextStyle(
+                                    fontFamily: HmpFonts.ui,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 13,
+                                    color: HmpColors.plum900,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
@@ -202,12 +207,12 @@ class _Field extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(HmpRadii.search),
-        border: Border.all(color: HmpColors.cocoa800, width: 2),
+        border: Border.all(color: HmpColors.plum800, width: 2),
         boxShadow: HmpShadows.card,
       ),
       child: Row(
         children: [
-          const Icon(Icons.search, size: 20, color: HmpColors.cocoa800),
+          const Icon(Icons.search, size: 20, color: HmpColors.plum800),
           const SizedBox(width: 10),
           Expanded(
             child: TextField(
@@ -216,11 +221,11 @@ class _Field extends StatelessWidget {
               autofocus: true,
               onChanged: onChanged,
               textInputAction: TextInputAction.search,
-              cursorColor: HmpColors.cocoa800,
+              cursorColor: HmpColors.plum800,
               style: const TextStyle(
                 fontFamily: HmpFonts.ui,
                 fontSize: 15,
-                color: HmpColors.cocoa900,
+                color: HmpColors.plum900,
               ),
               decoration: InputDecoration(
                 isCollapsed: true,
@@ -242,7 +247,7 @@ class _Field extends StatelessWidget {
                 fontFamily: HmpFonts.ui,
                 fontWeight: FontWeight.w700,
                 fontSize: 13,
-                color: HmpColors.cocoa800,
+                color: HmpColors.plum800,
               ),
             ),
           ),
@@ -261,13 +266,13 @@ class _GroupLabel extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 14, 4, 6),
       child: Text(
-        text.toUpperCase(),
+        text,
         style: const TextStyle(
           fontFamily: HmpFonts.ui,
           fontWeight: FontWeight.w700,
           fontSize: 10,
           letterSpacing: 0.4,
-          color: HmpColors.umber600,
+          color: HmpColors.mauve600,
         ),
       ),
     );
@@ -281,7 +286,7 @@ class _RecentRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PressableScale(
+    return Tappable(
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
@@ -297,7 +302,7 @@ class _RecentRow extends StatelessWidget {
                 style: const TextStyle(
                   fontFamily: HmpFonts.ui,
                   fontSize: 14,
-                  color: HmpColors.cocoa900,
+                  color: HmpColors.plum900,
                 ),
               ),
             ),
@@ -316,26 +321,14 @@ class _ResultRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return PressableScale(
+    return Tappable(
       onTap: onTap,
       semanticLabel: place.name,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Row(
           children: [
-            Container(
-              width: 36,
-              height: 36,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: place.category.color,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Text(
-                place.category.glyph,
-                style: const TextStyle(fontSize: 16),
-              ),
-            ),
+            CategoryTile(category: place.category, size: 36),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -349,7 +342,7 @@ class _ResultRow extends StatelessWidget {
                       fontFamily: HmpFonts.ui,
                       fontWeight: FontWeight.w700,
                       fontSize: 14,
-                      color: HmpColors.cocoa900,
+                      color: HmpColors.plum900,
                     ),
                   ),
                   const SizedBox(height: 2),
@@ -358,7 +351,7 @@ class _ResultRow extends StatelessWidget {
                     style: const TextStyle(
                       fontFamily: HmpFonts.ui,
                       fontSize: 11,
-                      color: HmpColors.cocoa700,
+                      color: HmpColors.plum700,
                     ),
                   ),
                 ],

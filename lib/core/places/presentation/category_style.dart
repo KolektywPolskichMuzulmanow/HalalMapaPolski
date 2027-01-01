@@ -20,7 +20,7 @@ extension CategoryStyle on Category {
         Category.cemetery => HmpColors.catCem,
       };
 
-  /// Emoji glyph used on chips, badges, and map pins (handoff §4.3/§4.4).
+  /// Emoji glyph used on Home and Saved chips and badges (handoff §4.3).
   String get glyph => switch (this) {
         Category.restaurant => '🍴',
         Category.masjid => '🕌',
@@ -28,6 +28,17 @@ extension CategoryStyle on Category {
         Category.butcher => '🥩',
         Category.shop => '🛍',
         Category.cemetery => '✦',
+      };
+
+  /// White line icon used on the Map tab: pins, chips, list rows and the place
+  /// card (007 FR-005, constitution-frontend §XIII).
+  IconData get icon => switch (this) {
+        Category.restaurant => Icons.restaurant,
+        Category.masjid => Icons.mosque,
+        Category.grocer => Icons.local_grocery_store,
+        Category.butcher => Icons.kebab_dining,
+        Category.shop => Icons.shopping_bag,
+        Category.cemetery => Icons.nightlight_round,
       };
 
   String label(AppLocalizations l10n) => switch (this) {

@@ -8,7 +8,6 @@ import '../../../../core/permissions/permissions_service.dart';
 import '../../../../core/theme/tokens.dart';
 import '../state/onboarding_notifier.dart';
 import '../widgets/language_picker.dart';
-import '../widgets/soft_bg.dart';
 
 /// The location pre-prompt shown when the user taps "Kontynuuj" on
 /// Onboard 3 and the OS-level location decision is still pending (FR-010).
@@ -39,7 +38,6 @@ class LocationPermissionScreen extends ConsumerWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          const SoftBg(),
           SafeArea(
             child: Padding(
               padding:
@@ -62,14 +60,14 @@ class LocationPermissionScreen extends ConsumerWidget {
                     width: 88,
                     height: 88,
                     decoration: BoxDecoration(
-                      color: HmpColors.cocoa800.withValues(alpha: 0.08),
+                      color: HmpColors.plum800.withValues(alpha: 0.08),
                       shape: BoxShape.circle,
                     ),
                     alignment: Alignment.center,
                     child: const Icon(
                       Icons.location_on_outlined,
                       size: 40,
-                      color: HmpColors.cocoa800,
+                      color: HmpColors.plum800,
                     ),
                   ),
 
@@ -92,7 +90,7 @@ class LocationPermissionScreen extends ConsumerWidget {
                     child: FilledButton(
                       onPressed: () => _allow(context, ref),
                       style: FilledButton.styleFrom(
-                        backgroundColor: HmpColors.cocoa800,
+                        backgroundColor: HmpColors.plum800,
                         foregroundColor: HmpColors.cream50,
                         padding: const EdgeInsets.symmetric(
                           vertical: HmpSpacing.buttonV,
@@ -110,7 +108,7 @@ class LocationPermissionScreen extends ConsumerWidget {
                     child: TextButton(
                       onPressed: () => _notNow(context, ref),
                       style: TextButton.styleFrom(
-                        foregroundColor: HmpColors.cocoa700,
+                        foregroundColor: HmpColors.plum700,
                         padding: const EdgeInsets.symmetric(
                           vertical: HmpSpacing.buttonV,
                         ),

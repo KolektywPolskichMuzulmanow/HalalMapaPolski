@@ -6,7 +6,6 @@ import 'package:halal_map_polskie/features/auth/domain/onboarding_state.dart';
 import 'package:halal_map_polskie/features/auth/presentation/state/locale_notifier.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
 import 'package:halal_map_polskie/shared/widgets/back_header.dart';
-import 'package:halal_map_polskie/shared/widgets/fade_rise_in.dart';
 import 'package:halal_map_polskie/shared/widgets/group_card.dart';
 import 'package:halal_map_polskie/shared/widgets/setting_row.dart';
 
@@ -22,8 +21,7 @@ class LanguageScreen extends ConsumerStatefulWidget {
   ConsumerState<LanguageScreen> createState() => _LanguageScreenState();
 }
 
-class _LanguageScreenState extends ConsumerState<LanguageScreen>
-    with TickerProviderStateMixin, EntranceController<LanguageScreen> {
+class _LanguageScreenState extends ConsumerState<LanguageScreen> {
   String _nativeName(AppLocalizations l10n, AppLocale locale) =>
       switch (locale) {
         AppLocale.pl => l10n.languageNamePl,
@@ -46,50 +44,33 @@ class _LanguageScreenState extends ConsumerState<LanguageScreen>
     return Scaffold(
       body: DecoratedBox(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              HmpColors.homeBgGradientStart,
-              HmpColors.homeBgGradientEnd,
-            ],
-          ),
+          color: HmpColors.cream50,
         ),
         child: SafeArea(
           child: ListView(
             padding: const EdgeInsets.only(top: 16, bottom: 32),
             children: [
-              FadeRiseIn(
-                controller: entrance,
-                start: 0.0,
-                end: 0.45,
-                child: BackHeader(
-                  kicker: l10n.languageKicker,
-                  title: l10n.languageTitle,
-                ),
+              BackHeader(
+                kicker: l10n.languageKicker,
+                title: l10n.languageTitle,
               ),
               const SizedBox(height: 22),
-              FadeRiseIn(
-                controller: entrance,
-                start: 0.12,
-                end: 0.6,
-                child: GroupCard(
-                  sectionLabel: l10n.chooseLanguage,
-                  rows: [
-                    for (final locale in AppLocale.pickerOrder)
-                      SettingRow(
-                        label: _nativeName(l10n, locale),
-                        labelFontFamily: locale.isRtl ? HmpFonts.arabic : null,
-                        trailingValue: _englishName(l10n, locale),
-                        valueTextDirection: TextDirection.ltr,
-                        trailing: SettingRowTrailing.radio,
-                        selected: locale == active,
-                        onTap: () => ref
-                            .read(localeNotifierProvider.notifier)
-                            .setLocale(locale),
-                      ),
-                  ],
-                ),
+              GroupCard(
+                sectionLabel: l10n.chooseLanguage,
+                rows: [
+                  for (final locale in AppLocale.pickerOrder)
+                    SettingRow(
+                      label: _nativeName(l10n, locale),
+                      labelFontFamily: locale.isRtl ? HmpFonts.arabic : null,
+                      trailingValue: _englishName(l10n, locale),
+                      valueTextDirection: TextDirection.ltr,
+                      trailing: SettingRowTrailing.radio,
+                      selected: locale == active,
+                      onTap: () => ref
+                          .read(localeNotifierProvider.notifier)
+                          .setLocale(locale),
+                    ),
+                ],
               ),
             ],
           ),

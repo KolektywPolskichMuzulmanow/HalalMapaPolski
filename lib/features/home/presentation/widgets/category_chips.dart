@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:halal_map_polskie/core/places/presentation/category_style.dart';
 import 'package:halal_map_polskie/core/theme/tokens.dart';
 import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
-import 'package:halal_map_polskie/shared/widgets/pressable_scale.dart';
+import 'package:halal_map_polskie/shared/widgets/tappable.dart';
 
 import '../state/home_notifier.dart';
 
@@ -69,18 +69,19 @@ class _Chip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PressableScale(
+    return Tappable(
+      borderRadius: BorderRadius.circular(HmpRadii.tile - 1),
       semanticLabel: label,
       onTap: onTap,
-      child: Container(
+      child: Ink(
         padding: const EdgeInsetsDirectional.symmetric(
           horizontal: 14,
           vertical: 9,
         ),
         decoration: BoxDecoration(
-          color: active ? HmpColors.cocoa800 : const Color(0xD9FFFDF7),
+          color: active ? HmpColors.plum800 : const Color(0xD9FFFDF7),
           borderRadius: BorderRadius.circular(HmpRadii.tile - 1),
-          border: Border.all(color: const Color(0x0F261713)),
+          border: Border.all(color: const Color(0x0F2A2021)),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -102,9 +103,9 @@ class _Chip extends StatelessWidget {
               label,
               style: TextStyle(
                 fontFamily: HmpFonts.ui,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w700,
                 fontSize: HmpType.chip,
-                color: active ? HmpColors.cream50 : HmpColors.cocoa800,
+                color: active ? HmpColors.cream50 : HmpColors.plum800,
               ),
             ),
           ],

@@ -16,7 +16,7 @@ class _Launcher implements ExternalLinkLauncher {
 }
 
 void main() {
-  testWidgets('Map credits wrap and open the correct pages', (tester) async {
+  testWidgets('the map credits open the correct pages', (tester) async {
     final launcher = _Launcher();
     await tester.pumpWidget(
       ProviderScope(
@@ -26,7 +26,7 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: Center(
-              child: SizedBox(width: 280, child: MapAttribution()),
+              child: SizedBox(width: 200, child: MapAttribution()),
             ),
           ),
         ),

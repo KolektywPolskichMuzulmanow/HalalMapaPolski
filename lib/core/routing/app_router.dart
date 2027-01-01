@@ -1,10 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/auth/presentation/screens/animated_splash_screen.dart';
 import '../../features/auth/presentation/screens/location_permission_screen.dart';
 import '../../features/auth/presentation/screens/onboard_intro_screen.dart';
-import '../../features/contribute/contribute_screen.dart';
+import '../../features/auth/presentation/screens/splash_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/map/map_screen.dart';
 import '../../features/places/place_detail_screen.dart';
@@ -13,6 +12,7 @@ import '../../features/profile/language_screen.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/profile/qibla_screen.dart';
 import '../../features/saved/saved_screen.dart';
+import '../../features/shops/presentation/shops_screen.dart';
 import 'scaffold_with_tabs.dart';
 
 /// Canonical push location for a place detail page. Ids are derived from
@@ -27,7 +27,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       // Splash decides whether to route to onboarding or home.
       GoRoute(
         path: '/splash',
-        builder: (_, __) => const AnimatedSplashScreen(),
+        builder: (_, __) => const SplashScreen(),
       ),
 
       // Onboarding flow — sits outside the 5-tab shell so the bottom nav
@@ -67,8 +67,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/contribute',
-                builder: (_, __) => const ContributeScreen(),
+                path: '/shops',
+                builder: (_, __) => const ShopsScreen(),
               ),
             ],
           ),

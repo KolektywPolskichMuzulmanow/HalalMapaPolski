@@ -34,9 +34,9 @@ class ScaffoldWithTabs extends StatelessWidget {
             label: l10n.tabMap,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.add_circle_outline),
-            selectedIcon: const Icon(Icons.add_circle),
-            label: l10n.tabAdd,
+            icon: const Icon(Icons.shopping_bag_outlined),
+            selectedIcon: const Icon(Icons.shopping_bag),
+            label: l10n.tabShops,
           ),
           NavigationDestination(
             icon: const Icon(Icons.bookmark_outline),

@@ -1,0 +1,20 @@
+# Native launch screens (006 US3, contracts/splash.md §2).
+# Regenerate after changing assets/splash/*:
+#   dart run flutter_native_splash:create
+# The in-app SplashScreen draws the same two layers at the same logical size,
+# so the hand-off from the OS launch screen is invisible. The app is
+# light-only, so there are no *_dark keys: dark mode falls back to these
+# resources, and a second (night) copy would only grow the bundle (NFR-003).
+flutter_native_splash:
+  background_image: assets/splash/splash_background.png
+  image: assets/splash/splash_composition.png
+
+  # Android 12+ shows only a centred icon on a solid colour: plum + map mark.
+  android_12:
+    color: "#2A2021"
+    image: assets/splash/android12_mark.png
+
+  android: true
+  ios: true
+  web: false
+  fullscreen: false
