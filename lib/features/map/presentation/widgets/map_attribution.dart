@@ -9,13 +9,14 @@ import 'package:halal_map_polskie/core/theme/tokens.dart';
 /// hides the text until it is tapped.
 ///
 /// The logo is https://api.maptiler.com/resources/logo.svg, drawn for a dark
-/// background, so the pill is dark.
+/// background, so the pill is dark. It is as small and see-through as it can
+/// be while the text still has 4.5:1 contrast on the map's base colour.
 class MapAttribution extends ConsumerWidget {
   const MapAttribution({super.key});
 
   /// Space above and below the pill that still belongs to the links, so they
   /// are easy to tap while the pill covers little of the map.
-  static const double _tapMargin = 9;
+  static const double _tapMargin = 12;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -28,7 +29,7 @@ class MapAttribution extends ConsumerWidget {
               constraints:
                   const BoxConstraints(minHeight: HmpSpacing.minTapTarget),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 3),
                 child: Center(widthFactor: 1, heightFactor: 1, child: child),
               ),
             ),
@@ -38,7 +39,7 @@ class MapAttribution extends ConsumerWidget {
     return DefaultTextStyle.merge(
       style: const TextStyle(
         fontFamily: HmpFonts.ui,
-        fontSize: 10,
+        fontSize: 8,
         color: HmpColors.cream50,
       ),
       child: Stack(
@@ -48,7 +49,7 @@ class MapAttribution extends ConsumerWidget {
             bottom: _tapMargin,
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: HmpColors.plum900.withValues(alpha: 0.85),
+                color: HmpColors.plum900.withValues(alpha: 0.65),
                 borderRadius: BorderRadius.circular(HmpRadii.iconSm),
               ),
             ),
@@ -62,8 +63,8 @@ class MapAttribution extends ConsumerWidget {
                   'https://www.maptiler.com/',
                   Image.asset(
                     'assets/maptiler.png',
-                    width: 54,
-                    height: 16,
+                    width: 40,
+                    height: 12,
                     semanticLabel: 'MapTiler',
                   ),
                 ),
