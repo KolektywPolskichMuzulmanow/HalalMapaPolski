@@ -27,23 +27,42 @@ abstract final class Env {
 
   // Profile external destinations (004-profile-screen). Placeholder values for
   // v1 — overridable via `--dart-define` once real URLs exist (no screen change).
-  // The notify button and both "Suggest a place" controls share [suggestFormUrl].
+  // Every "Suggest a place" control shares [suggestFormUrl].
   static const suggestFormUrl = String.fromEnvironment(
     'SUGGEST_FORM_URL',
-    defaultValue: 'https://forms.gle/REPLACE-suggest-place',
+    defaultValue:
+        'https://docs.google.com/forms/d/e/1FAIpQLSfo_VYwGFPhDV0q1kwJXcy9lhJFMgnCq4c7p-9bv50IPse9qg/viewform',
   );
   static const websiteUrl = String.fromEnvironment(
     'WEBSITE_URL',
-    defaultValue: 'https://example.pl',
+    defaultValue: 'https://kolektywpolskichmuzulmanow.com/',
   );
   static const privacyUrl = String.fromEnvironment(
     'PRIVACY_URL',
-    defaultValue: 'https://example.pl/privacy',
+    defaultValue:
+        'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/public/privacy-policy.md',
   );
   static const termsUrl = String.fromEnvironment(
     'TERMS_URL',
-    defaultValue: 'https://example.pl/terms',
+    defaultValue:
+        'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/public/terms.md',
+  );
+  static const copyrightUrl = String.fromEnvironment(
+    'COPYRIGHT_URL',
+    defaultValue:
+        'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/public/copyright.md',
   );
 
+  static const sourceCodeUrl = String.fromEnvironment(
+    'SOURCE_CODE_URL',
+    defaultValue:
+        'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski',
+  );
+
+  static const acknowledgementsUrl = String.fromEnvironment(
+    'ACKNOWLEDGEMENTS_URL',
+    defaultValue:
+        'https://github.com/KolektywPolskichMuzulmanow/HalalMapaPolski/blob/main/public/acknowledgements.md',
+  );
   const Env._();
 }

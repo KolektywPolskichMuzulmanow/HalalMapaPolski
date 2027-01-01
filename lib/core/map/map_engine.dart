@@ -59,8 +59,8 @@ abstract class MapEngine {
   ///
   /// [loadIcons] returns the pin images (PNG bytes at the device's pixel
   /// density) by icon name. [onCameraChanged] fires during and after every
-  /// camera move. [attributionBottom] lifts the attribution button clear of
-  /// whatever covers the bottom of the map.
+  /// camera move. The surface shows no map credits itself; the screen must show
+  /// them on top of it (007 FR-008).
   Widget buildMap({
     required CameraTarget initialCamera,
     required String styleJson,
@@ -69,7 +69,6 @@ abstract class MapEngine {
     void Function(String markerId)? onTapMarker,
     void Function(double lat, double lng)? onTapCluster,
     VoidCallback? onTapMap,
-    double attributionBottom = 0,
   });
 
   /// Moves the camera so the point lands in the middle of the area left free

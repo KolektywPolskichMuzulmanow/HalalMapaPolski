@@ -13,13 +13,11 @@ import 'package:halal_map_polskie/shared/widgets/back_header.dart';
 import 'package:halal_map_polskie/shared/widgets/group_card.dart';
 import 'package:halal_map_polskie/shared/widgets/setting_row.dart';
 
-import 'presentation/widgets/coming_soon_banner.dart';
 import 'presentation/widgets/profile_footer.dart';
 
-/// Screen 1 — the guest Profile landing (004-profile-screen): a coming-soon
-/// banner paired with minimal settings (Language / Suggest / About / Privacy)
-/// on one scrollable page inside the 5-tab shell. No login/account UI, no
-/// Dark-mode row (FR-001..FR-007).
+/// Screen 1 — the guest Profile landing (004-profile-screen): minimal settings
+/// (Language / Qibla / Suggest / About / Privacy) on one scrollable page inside
+/// the 5-tab shell. No login/account UI, no Dark-mode row (FR-001..FR-007).
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
 
@@ -54,8 +52,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             children: [
               BackHeader(title: l10n.profileTitle, showBack: false),
               const SizedBox(height: 18),
-              const ComingSoonBanner(),
-              const SizedBox(height: HmpSpacing.sectionGap),
               GroupCard(
                 sectionLabel: l10n.groupPreferences,
                 rows: [

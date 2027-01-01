@@ -4,15 +4,6 @@ import 'package:halal_map_polskie/core/env/env.dart';
 import '../../support/profile_test_harness.dart';
 
 void main() {
-  testWidgets('Notify button opens the suggest form URL', (tester) async {
-    final fake = await pumpProfile(tester);
-    final notify = find.text('Powiadom mnie, gdy będzie gotowe');
-    await tester.ensureVisible(notify);
-    await tester.tap(notify);
-    await tester.pumpAndSettle();
-    expect(fake.opened, [Uri.parse(Env.suggestFormUrl)]);
-  });
-
   // Also guards 006 TC-9 / FR-021: Suggest a place stays reachable from
   // Profile now that the Dodaj tab is gone.
   testWidgets('Suggest row opens the suggest form URL', (tester) async {

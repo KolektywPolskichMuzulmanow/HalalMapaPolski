@@ -1,10 +1,14 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:halal_map_polskie/core/places/domain/category.dart';
 import 'package:halal_map_polskie/features/map/presentation/pin_icons.dart';
 import 'package:halal_map_polskie/features/map/presentation/state/map_filter_notifier.dart';
 import 'package:halal_map_polskie/features/map/presentation/state/map_providers.dart';
+import 'package:halal_map_polskie/features/map/presentation/widgets/locate_me_fab.dart';
+import 'package:halal_map_polskie/features/map/presentation/widgets/map_attribution.dart';
+import 'package:halal_map_polskie/features/map/presentation/widgets/place_card.dart';
+import 'package:halal_map_polskie/features/map/presentation/widgets/sheet_surface.dart';
 
-import '../../../support/fake_map_engine.dart';
 import '../../../support/map_harness.dart';
 
 void main() {
@@ -64,12 +68,35 @@ void main() {
     expect(h.engine.flyToCalls, isEmpty);
   });
 
-  testWidgets('the attribution button stays above the slim sheet (FR-008)',
-      (tester) async {
-    final h = await MapHarness.pump(tester);
-    final sheetTop = tester.getTopLeft(find.text('2 miejsca w tym widoku')).dy;
-    final mapBottom =
-        tester.getBottomLeft(find.byKey(FakeMapEngine.surfaceKey)).dy;
-    expect(h.engine.attributionBottom, greaterThan(mapBottom - sheetTop));
+  group('the map credits (FR-008)', () {
+    final credits = find.byType(MapAttribution);
+
+    testWidgets('show above the slim sheet, then above the card',
+        (tester) async {
+      final h = await MapHarness.pump(tester);
+      final atRest = tester.getRect(credits);
+      final sheet = tester.getRect(find.byType(SheetSurface));
+      expect(atRest.bottom, lessThanOrEqualTo(sheet.top));
+
+      h.engine.tapMarker(karim.id);
+      await tester.pumpAndSettle();
+      final card = tester.getRect(find.byType(PlaceCard));
+      expect(tester.getRect(credits).bottom, lessThanOrEqualTo(card.top));
+      expect(card.top, lessThan(atRest.top));
+    });
+
+    for (final locale in const [Locale('pl'), Locale('ar')]) {
+      testWidgets(
+          'are on the left, clear of the locate button (${locale.languageCode})',
+          (tester) async {
+        await MapHarness.pump(tester, locale: locale, textScale: 2);
+        final bar = tester.getRect(credits);
+        expect(bar.left, lessThan(20));
+        expect(
+          bar.right,
+          lessThan(tester.getRect(find.byType(LocateMeFab)).left),
+        );
+      });
+    }
   });
 }

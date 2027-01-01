@@ -40,6 +40,28 @@ void main() {
     ]);
   });
 
+  testWidgets('Copyright / Source code / Acknowledgements rows open their URLs',
+      (tester) async {
+    final fake = await pumpProfile(tester, initialLocation: '/profile/about');
+
+    for (final label in const [
+      'Prawa autorskie',
+      'Kod źródłowy',
+      'Podziękowania',
+    ]) {
+      final row = find.text(label);
+      await tester.ensureVisible(row);
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+    }
+
+    expect(fake.opened, [
+      Uri.parse(Env.copyrightUrl),
+      Uri.parse(Env.sourceCodeUrl),
+      Uri.parse(Env.acknowledgementsUrl),
+    ]);
+  });
+
   testWidgets('Open-source licenses opens the native license page (no URL)',
       (tester) async {
     final fake = await pumpProfile(tester, initialLocation: '/profile/about');

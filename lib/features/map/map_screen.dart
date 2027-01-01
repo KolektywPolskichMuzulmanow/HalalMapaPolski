@@ -16,6 +16,7 @@ import 'presentation/state/map_search_notifier.dart';
 import 'presentation/state/map_selection_notifier.dart';
 import 'presentation/widgets/filter_sheet.dart';
 import 'presentation/widgets/locate_me_fab.dart';
+import 'presentation/widgets/map_attribution.dart';
 import 'presentation/widgets/map_category_chips.dart';
 import 'presentation/widgets/map_empty_error.dart';
 import 'presentation/widgets/map_search_bar.dart';
@@ -345,18 +346,33 @@ class _MapBodyState extends ConsumerState<_MapBody> {
 
           ValueListenableBuilder<double>(
             valueListenable: _covered,
-            builder: (context, covered, fab) {
+            builder: (context, covered, controls) {
               final fits =
                   widget.height - covered > _chromeBottom + 12 + 48 + _gap;
-              // Physically right in every language: the attribution button
-              // sits bottom-left.
               return Positioned(
+                left: 8,
                 right: 14,
                 bottom: covered + 12,
-                child: fits ? fab! : const SizedBox.shrink(),
+                child: fits ? controls! : const SizedBox.shrink(),
               );
             },
-            child: LocateMeFab(onTap: _locateMe),
+            // The credits are physically left and the button right in every
+            // language.
+            child: Row(
+              textDirection: TextDirection.ltr,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                const Expanded(
+                  child: Align(
+                    alignment: Alignment.bottomLeft,
+                    heightFactor: 1,
+                    child: MapAttribution(),
+                  ),
+                ),
+                const SizedBox(width: _gap),
+                LocateMeFab(onTap: _locateMe),
+              ],
+            ),
           ),
 
           // Kept while a card is open, so closing it returns to the same

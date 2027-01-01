@@ -79,6 +79,27 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                       applicationVersion: AppInfo.version,
                     ),
                   ),
+                  SettingRow(
+                    icon: Icons.copyright,
+                    label: l10n.rowCopyright,
+                    trailing: SettingRowTrailing.external,
+                    onTap: () =>
+                        openExternalLink(context, ref, Env.copyrightUrl),
+                  ),
+                  SettingRow(
+                    icon: Icons.code,
+                    label: l10n.rowSourceCode,
+                    trailing: SettingRowTrailing.external,
+                    onTap: () =>
+                        openExternalLink(context, ref, Env.sourceCodeUrl),
+                  ),
+                  SettingRow(
+                    icon: Icons.favorite_border,
+                    label: l10n.rowAcknowledgements,
+                    trailing: SettingRowTrailing.external,
+                    onTap: () =>
+                        openExternalLink(context, ref, Env.acknowledgementsUrl),
+                  ),
                 ],
               ),
               const SizedBox(height: 28),

@@ -55,7 +55,6 @@ class MapLibreEngine implements MapEngine {
     void Function(String markerId)? onTapMarker,
     void Function(double lat, double lng)? onTapCluster,
     VoidCallback? onTapMap,
-    double attributionBottom = 0,
   }) {
     _controller = null;
     _layersReady = false;
@@ -86,8 +85,8 @@ class MapLibreEngine implements MapEngine {
       tiltGesturesEnabled: false,
       // Feature dragging is unused, and it would compete with panning.
       dragEnabled: false,
-      attributionButtonPosition: ml.AttributionButtonPosition.bottomLeft,
-      attributionButtonMargins: math.Point(8, attributionBottom),
+      // The map screen shows the credits itself (MapAttribution).
+      attributionEnabled: false,
       onMapCreated: (controller) {
         _controller = controller;
         final move = _pendingMove;

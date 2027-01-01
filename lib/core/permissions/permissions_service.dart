@@ -13,19 +13,4 @@ class PermissionsService {
     final status = await Permission.locationWhenInUse.request();
     return status.isGranted || status.isLimited;
   }
-
-  Future<bool> requestCamera() async {
-    final status = await Permission.camera.request();
-    return status.isGranted;
-  }
-
-  Future<bool> requestPhotos() async {
-    final status = await Permission.photos.request();
-    return status.isGranted || status.isLimited;
-  }
-
-  Future<bool> requestNotifications() async {
-    final status = await Permission.notification.request();
-    return status.isGranted;
-  }
 }

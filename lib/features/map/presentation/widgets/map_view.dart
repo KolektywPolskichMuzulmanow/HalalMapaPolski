@@ -136,7 +136,6 @@ class _MapViewState extends ConsumerState<MapView> {
       onTapMarker: (id) => widget.onPlaceTap(id),
       onTapCluster: (lat, lng) => widget.onClusterTap(lat, lng),
       onTapMap: () => widget.onMapTap(),
-      attributionBottom: widget.restingPadding.bottom + 8,
     );
 
     return LayoutBuilder(

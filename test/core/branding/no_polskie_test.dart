@@ -20,7 +20,10 @@ void main() {
         final arb = jsonDecode(read('lib/l10n/app_$locale.arb'))
             as Map<String, dynamic>;
         expect(arb['appTitle'], name);
-        expect(arb['footerCopyright'], '© 2026 $name');
+        expect(
+          arb['footerCopyright'],
+          '© 2025–2026 Kolektyw Polskich Muzułmanów',
+        );
         final values = arb.values.whereType<String>();
         expect(values.where((v) => v.contains('Polskie')), isEmpty);
       });

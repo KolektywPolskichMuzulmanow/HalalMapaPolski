@@ -22,7 +22,6 @@ class FakeMapEngine implements MapEngine {
   List<MapMarker> markers = const [];
   MapMarker? selected;
   LatLng? userLocation;
-  double attributionBottom = 0;
 
   @override
   double zoom = 12;
@@ -52,10 +51,8 @@ class FakeMapEngine implements MapEngine {
     void Function(String markerId)? onTapMarker,
     void Function(double lat, double lng)? onTapCluster,
     VoidCallback? onTapMap,
-    double attributionBottom = 0,
   }) {
     zoom = initialCamera.zoom;
-    this.attributionBottom = attributionBottom;
     _onCameraChanged = onCameraChanged;
     _onTapMarker = onTapMarker;
     _onTapCluster = onTapCluster;

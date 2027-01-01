@@ -5,6 +5,30 @@ All notable changes to Halal Mapa Polski are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 1.0.0+8
+
+### Added
+
+- **Map credits**: the MapTiler logo and the MapTiler and OpenStreetMap links
+  are always visible at the bottom left of the map. They replace the (i)
+  button.
+- About: links to the copyright notice, the source code and the
+  acknowledgements.
+- Privacy policy, terms, copyright notice and acknowledgements in `public/`,
+  and the GPL-3.0 licence.
+
+### Changed
+
+- The place form, website, privacy policy and terms links open their real
+  pages instead of placeholders.
+- The copyright line in About names the Kolektyw Polskich Muzułmanów.
+
+### Removed
+
+- The "Accounts are on the way" banner and its "Notify me" button in Profile.
+- Unused camera, photo library and notification permission code, and the
+  camera and photo texts on iOS.
+
 ## [Unreleased] — 1.0.0+7
 
 Map redesign (spec `specs/007-map-redesign/`).
