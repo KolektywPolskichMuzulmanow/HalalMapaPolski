@@ -27,7 +27,7 @@ abstract final class Env {
 
   // Profile external destinations (004-profile-screen). Placeholder values for
   // v1 — overridable via `--dart-define` once real URLs exist (no screen change).
-  // The notify button and both "Suggest a place" controls share [suggestFormUrl].
+  // Every "Suggest a place" control shares [suggestFormUrl].
   static const suggestFormUrl = String.fromEnvironment(
     'SUGGEST_FORM_URL',
     defaultValue:

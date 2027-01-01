@@ -41,6 +41,13 @@ void main() {
     expect(find.textContaining('@'), findsNothing); // no email field/label
   });
 
+  testWidgets('does not announce accounts (004 FR-002)', (tester) async {
+    await pumpProfile(tester);
+    expect(find.textContaining('Konta'), findsNothing);
+    expect(find.textContaining('Wkrótce'), findsNothing);
+    expect(find.textContaining('Powiadom'), findsNothing);
+  });
+
   testWidgets('renders the footer', (tester) async {
     await pumpProfile(tester);
     expect(

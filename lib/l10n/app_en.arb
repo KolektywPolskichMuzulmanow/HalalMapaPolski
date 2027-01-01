@@ -123,11 +123,6 @@
   "detailNotFoundSub": "This place may have been removed from the list",
 
   "profileTitle": "Profile",
-  "comingSoonBadge": "Coming soon",
-  "comingSoonHeadlineBefore": "Accounts are ",
-  "comingSoonHeadlineAccent": "on the way",
-  "comingSoonSub": "We're working on sign-in, reviews and saved places. For now, use the app as a guest — the whole map is available without an account.",
-  "notifyButton": "Notify me when it's ready",
   "groupPreferences": "Preferences",
   "groupCommunity": "Community",
   "groupInfo": "Info",

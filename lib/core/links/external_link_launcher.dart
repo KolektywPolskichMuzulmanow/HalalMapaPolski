@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// Opens external URLs (suggest/notify form, website, privacy, terms) for the
+/// Opens external URLs (suggest form, website, privacy, terms) for the
 /// guest Profile (004-profile-screen FR-014/FR-016). Mirrors the shared
 /// `MapsLauncher` pattern so URL launching is testable and consistent.
 /// See contracts/external_link_launcher.md.

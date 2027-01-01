@@ -9,7 +9,7 @@ The app boots through the client's static splash into onboarding, then a 5-tab s
 | Onboarding & location-permission flow (single CTA — no login/guest split) | `specs/001-onboarding-flow/` | ✅ |
 | Home — greeting, search, category chips, prayer pill, mini-map, nearby places | `specs/002-home-screen/` | ✅ |
 | Map — MapLibre custom basemap, pins/clusters, filters, list/map toggle, locate-me | `specs/003-map-screen/` | ✅ |
-| Profile (guest) — coming-soon banner, Language (pl/en/ar live switch), Qibla, About | `specs/004-profile-screen/` | ✅ |
+| Profile (guest) — Language (pl/en/ar live switch), Qibla, About | `specs/004-profile-screen/` | ✅ |
 | Place detail — editorial page with community note, coordinates, Navigate/Save | — | ✅ |
 | Saved (Zapisane) — bookmark list, category filter chips, nearest-first | — | ✅ |
 | Prayer times — Mawaqit per-mosque times (yearly calendar cached offline), Home next-prayer pill | — | ✅ |
@@ -54,7 +54,7 @@ All keys are read in `lib/core/env/env.dart` (plus `lib/core/places/data/places_
 | `CLOTHING_SHOPS_SHEET_ID` | Published Google-Sheet id for the E-sklepy clothing list (not secret) | `1QLIQCSvU69s-cOG0IyROi0FSHA8MHvewYvHZe-fK9T8` |
 | `API_BASE_URL` | Backend base URL (future) | `http://localhost:8080` |
 | `SENTRY_DSN` | Crash reporter (opt-in; empty = disabled) | *(empty)* |
-| `SUGGEST_FORM_URL` | "Suggest a place" / "Suggest a shop" / notify form | the Kolektyw's Google Form, see `env.dart` |
+| `SUGGEST_FORM_URL` | "Suggest a place" / "Suggest a shop" form | the Kolektyw's Google Form, see `env.dart` |
 | `WEBSITE_URL` | Profile → website link | `https://kolektywpolskichmuzulmanow.com/` |
 | `PRIVACY_URL` | Profile → privacy policy link | `public/privacy-policy.md` in the public repository |
 | `TERMS_URL` | Profile → terms link | `public/terms.md` in the public repository |

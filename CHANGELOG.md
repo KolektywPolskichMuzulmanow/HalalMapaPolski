@@ -25,6 +25,7 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Removed
 
+- The "Accounts are on the way" banner and its "Notify me" button in Profile.
 - Unused camera, photo library and notification permission code, and the
   camera and photo texts on iOS.
 
