@@ -16,8 +16,10 @@ flutter_export_environment.sh
 .idea/
 .vscode/
 
-# Claude
-specs/design/
+# Local development files
+/.ai/
+/.ai_project_memory/
+/specs/
 .claude/
 
 # iOS
@@ -41,17 +43,26 @@ lib/l10n/generated/
 
 # Environment
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
 # Local secrets passed via --dart-define-from-file (e.g. MAP_TILES_KEY). Never commit.
-dart_define.local.json
+dart_define*.json
+!dart_define.example.json
 
 # OS
 .DS_Store
 Thumbs.db
 
 # Android release signing (upload keystore + credentials). Never commit.
-android/key.properties
+*.p8
+*.p12
+*.pem
+*.key
+*.mobileprovision
 *.jks
 *.keystore
+
+*.aab
+*.apk
+*.ipa

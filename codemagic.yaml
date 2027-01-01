@@ -1,0 +1,30 @@
+# Halal Mapa Polski — pull request checks
+definitions:
+  instance: &instance
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+
+workflows:
+  # ---------------------------------------------------------------------------
+  # Analyze + unit/widget tests (no signing, no device). Auto-runs on PRs only.
+  # ---------------------------------------------------------------------------
+  test:
+    <<: *instance
+    name: Analyze & Test
+    environment:
+      flutter: stable
+    triggering:
+      events:
+        - pull_request
+      branch_patterns:
+        - pattern: '*'
+          include: true
+    scripts:
+      - name: Get packages
+        script: flutter pub get
+      - name: Generate localizations
+        script: flutter gen-l10n
+      - name: Analyze
+        script: flutter analyze
+      - name: Unit + widget tests
+        script: flutter test

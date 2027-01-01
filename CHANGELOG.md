@@ -31,7 +31,7 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased] — 1.0.0+7
 
-Map redesign (spec `specs/007-map-redesign/`).
+Map redesign.
 
 ### Changed
 
@@ -70,11 +70,11 @@ Map redesign (spec `specs/007-map-redesign/`).
 
 ## [Unreleased] — 1.0.0+6
 
-Client feedback release (spec `specs/006-shops-and-rebrand/`, ADR-001).
+E-sklepy and visual updates.
 
 ### Added
 
-- **E-sklepy tab** (replaces the empty "Dodaj" placeholder): the client's
+- **E-sklepy tab** (replaces the empty "Dodaj" placeholder): the
   curated online shops in two sections, *Mięso halal* and *Odzież*, read
   live from two published Google Sheets in sheet order. Tapping a shop opens
   its website or Instagram outside the app; pull-to-refresh, offline cache,
@@ -87,12 +87,12 @@ Client feedback release (spec `specs/006-shops-and-rebrand/`, ADR-001).
 
 - **The app is called "Halal Mapa Polski"** (English "Halal Map Poland",
   Arabic "خريطة حلال بولندا") everywhere it shows its name.
-- **Splash**: the client's own loading-screen artwork, rendered from their
+- **Splash**: the loading-screen artwork, rendered from the
   design file, static, sharp on modern phones, and identical between the system launch screen and the
   app (Android 12+ starts with the plum background and the map mark). It
   stays up at least 1.5 s on first launch and 0.8 s afterwards.
 - **New look**: one Helvetica-style typeface (TeX Gyre Heros) with Noto Sans
-  Arabic for Arabic; the client's plum-brown and cream palette; flat surfaces.
+  Arabic for Arabic; the plum-brown and cream palette; flat surfaces.
   All text meets WCAG AA contrast.
 - **Less decoration**: gradients, pattern overlays, glows, frosted glass,
   italic serif accents, uppercase label rows, entrance/stagger animations,

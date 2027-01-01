@@ -3,7 +3,7 @@
 /// Shared across features (Home today, Map next). The launch Google Sheet
 /// provides only four of these (masjid, shop, restaurant, cemetery); grocer
 /// and butcher exist in the model for forward-compatibility but are not yet
-/// present in the data. See specs/002-home-screen.
+/// present in the data.
 enum Category {
   restaurant,
   masjid,

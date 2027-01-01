@@ -96,7 +96,7 @@ flutter build appbundle --release --dart-define=MAP_TILES_KEY=YOUR_MAPTILER_KEY
 flutter build ipa --release --dart-define=MAP_TILES_KEY=YOUR_MAPTILER_KEY
 ```
 
-Release builds require signing credentials. The iOS build requires macOS and Xcode. See [codemagic.yaml](codemagic.yaml) for the project's build and signing configuration.
+Release builds require signing credentials. The iOS build requires macOS and Xcode. The public [Codemagic workflow](codemagic.yaml) runs analysis and tests only. The release builds use Flutter 3.47.7.
 
 Build variables, fonts, splash screens and project structure are described in [docs/development.md](docs/development.md).
 

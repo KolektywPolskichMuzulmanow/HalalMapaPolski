@@ -2,7 +2,6 @@ import 'shop_section.dart';
 
 /// An online shop from one of the client's sheets. Shops have no location, so
 /// they never appear on the map or in distance-based lists (006 FR-033).
-/// See specs/006-shops-and-rebrand/data-model.md.
 class Shop {
   const Shop({
     required this.section,

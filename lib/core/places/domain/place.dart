@@ -2,7 +2,7 @@ import 'category.dart';
 
 /// A halal-relevant location. v1 fields mirror the launch Google Sheet
 /// (name, category, coordinates, optional comment/mawaqit). Shared by Home
-/// and the future Map feature. See specs/002-home-screen/data-model.md.
+/// and the future Map feature.
 class Place {
   const Place({
     required this.id,
