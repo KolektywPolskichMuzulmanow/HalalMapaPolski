@@ -1,22 +1,20 @@
 # Halal Mapa Polski
 
-![showcase](public/showcase.jpeg)
-
-## Desciption / Opis
+## Description / Opis
 
 **EN**
 
-Halal Mapa Polski is a free and open-source simple mobile app that lets users find places related to Islam in Poland.
+Halal Mapa Polski is a free and open-source mobile app that lets users find places related to Islam in Poland.
 It is not always easy to find these places around you, and many places in Poland do not advertise catering to Muslims (or being halal) online or on Google Maps.
 This app intends to list these places by gathering information from users, who can propose a new place to be added, and from contributors from Kolektyw Polskich Muzułmanów (collective of Polish Muslims), who created this project.
 
 **PL**
 
-Halal Mapa Polski to prosta aplikacja mobilna, będąca wolnym i otwartym oprogramowaniem, umożliwiająca użytkownikom znalezienie miejsc związanych z Islamem w Polsce.
-Nie zawsze jest łatwo znaleźć takie miejsca wokół siebie. Wiele miejsc nie reklamuje się jako miejsca dla Muzułmanów (bądź będące halal) w internecie lub na mapach Google.
+Halal Mapa Polski to aplikacja mobilna, będąca wolnym i otwartym oprogramowaniem, umożliwiająca użytkownikom znalezienie miejsc związanych z islamem w Polsce.
+Nie zawsze jest łatwo znaleźć takie miejsca wokół siebie. Wiele miejsc nie reklamuje się jako miejsca dla muzułmanów (bądź będące halal) w internecie lub na mapach Google.
 Aplikacja ma na celu zbudowanie listy takich miejsc poprzez zbieranie informacji od użytkowników, którzy mogą zaproponować nowe miejsce oraz od członków Kolektywu Polskich Muzułmanów, którzy założyli ten projekt.
 
-## Instalation / Instalacja
+## Installation / Instalacja
 
 iOS:
 
@@ -26,37 +24,19 @@ Android:
 
 [![Get it on Google Play](https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg)](https://play.google.com/store/apps/details?id=pl.kolektywmuzulmanow.halalmapapolski)
 
-## Current version / Obecna wersja 
+## What's new in version 1.0.0 / Co nowego w wersji 1.0.0
 
 **EN**
 
-The current version of the app is very simple, presenting only basic features. This involves a map with places, a basic filtering feature, favorite places, location services, and proposing new places.
+We rebuilt Halal Mapa Polski in Flutter for Android and iOS. The new version is available in Polish, English and Arabic.
+
+You can switch between the map and a list of places, filter by category and save your favourite places. Each place has its own page with details and directions. You can also check prayer times for selected mosques and use the Qibla compass.
 
 **PL**
 
-Obecna wersja jest bardzo podstawowa, posiada ona tylko proste funkcje. W tym mapę z miejscami, lokalizacje użytkownika, ulubione miejsca i możliwość proponowania nowych miejsc.
+Nową wersję Halal Mapy Polski na Androida i iOS stworzyliśmy od podstaw we Flutterze. Aplikacja jest dostępna po polsku, angielsku i arabsku.
 
-## Future plans / Przyszłe plany
-
-**EN**
-
-The app is ready for the first version release, as the need for the app in the community is somewhat high. Development will continue once the usefulness and interest are tested in practice.
-
-Our rough goals for the future development include:
-1. Better look and UI with proper styles
-2. Online shops section for shops based in Poland or with convenient delivery in Poland
-3. Adding a page for each place with a description and potentially a review system
-4. English language support (and any other language, if there is a need in the community)
-
-**PL**
-
-Aplikacja jest gotowa do wydania w pierwszej wersji, z powodu zapotrzebowania w społeczności. Rozwijanie aplikacji będzie kontynuowane, jak aplikacja spotka się z zainteresowaniem.
-
-Generalne plany dalszego rozwoju:
-1. Lepszy wygląd i UI
-2. Sekcje sklepów online, ze sklepami bazującymi w Polsce bądź oferujące dobre dostawy do Polski
-3. Dodanie strony każdego miejsca, wraz z opisami tych miejsc i możliwymi opiniami użytkowników
-4. Dodanie języka angielskiego (bądź innych języków, zależnie od zapotrzebowania w społeczności)
+Możesz przełączać się między mapą a listą miejsc, filtrować je według kategorii i zapisywać ulubione miejsca. Na stronie każdego miejsca znajdziesz szczegółowe informacje i odnośnik do nawigacji. Możesz też sprawdzić godziny modlitw w wybranych meczetach i wyznaczyć kierunek modlitwy za pomocą kompasu.
 
 ## Contributing / współtworzenie
 
@@ -64,7 +44,7 @@ Generalne plany dalszego rozwoju:
 
 We welcome contributions in various forms, including:
 1. Reporting issues in the issues tab
-2. Adding new places using the Google Forms in the app or under this [link](https://docs.google.com/forms/d/e/1FAIpQLSfo_VYwGFPhDV0q1kwJXcy9lhJFMgnCq4c7p-9bv50IPse9qg/viewform)
+2. Adding new places using this Google Forms [link](https://docs.google.com/forms/d/e/1FAIpQLSfo_VYwGFPhDV0q1kwJXcy9lhJFMgnCq4c7p-9bv50IPse9qg/viewform)
 3. Contributing to the code
 
 We are very thankful for all contributions!
@@ -73,47 +53,52 @@ We are very thankful for all contributions!
 
 Chętnie przyjmiemy wsparcie w różnej postaci:
 1. Raportowanie problemów w sekcji "issues"
-2. Dodawanie nowych miejsc używając Google Forms w aplikacji bądź pod tym [linkiem](https://docs.google.com/forms/d/e/1FAIpQLSfo_VYwGFPhDV0q1kwJXcy9lhJFMgnCq4c7p-9bv50IPse9qg/viewform)
+2. Dodawanie nowych miejsc przez formularz Google pod tym [linkiem](https://docs.google.com/forms/d/e/1FAIpQLSfo_VYwGFPhDV0q1kwJXcy9lhJFMgnCq4c7p-9bv50IPse9qg/viewform)
 3. Współtworzenie kodu
 
 Za każdą pomoc dziękujemy!
 
 ## Development
 
-The app uses EXPO platform to create a single React Native app, building for both Android and iOS. Development builds are required to test the app, as the project uses custom code not hanndled inside Expo Go app.
-This makes contributing harder, as contributors need to build development builds using their own EXPO project and Google API keys.
+The app uses Flutter and Dart for Android and iOS. Maps are rendered with MapLibre using MapTiler tiles. Place listings are loaded from a published Google Sheet.
 
 Prerequisites:
-1. Node.js
-2. npm
-3. expo-cli
-4. Expo Go app on a mobile device or Android Studio emulator
+1. Flutter 3.47.7 (the version our release builds use)
+2. Android SDK and an Android device or emulator, or Xcode on macOS and an iOS device or simulator
+3. Your own MapTiler API key to display the map
 
 Setup after cloning the repository:
-1. Create EXPO project. You can read more about it [here](https://docs.expo.dev/tutorial/create-your-first-app/)
-2. Create Google Project and API keys for Google Maps SDK. More about it [here](https://developers.google.com/maps/documentation/android-sdk/overview?section=start)
-3. Configure app.config.js with your projectID and Google Maps SDK API key
+
+1. Install the dependencies and generate the translations from the repository root
+
+```
+flutter pub get
+flutter gen-l10n
+```
+
+2. Run the app on a connected device or emulator, replacing `YOUR_MAPTILER_KEY` with your own key. Do not commit your key to the repository.
+
+```
+flutter run --dart-define=MAP_TILES_KEY=YOUR_MAPTILER_KEY
+```
+
+3. Run static analysis and tests
+
+```
+flutter analyze
+flutter test
+```
 
 How to build:
 
-1. Run from inside the repository to install the third-party packages
-
 ```
-npm install 
-```
-
-2. Build development builds. You might be asked to log in to your project beforehand
-
-```
-eas build --platform android --profile development
-eas build --platform ios --profile development
+flutter build appbundle --release --dart-define=MAP_TILES_KEY=YOUR_MAPTILER_KEY
+flutter build ipa --release --dart-define=MAP_TILES_KEY=YOUR_MAPTILER_KEY
 ```
 
-3. Start expo server
+Release builds require signing credentials. The iOS build requires macOS and Xcode. The public [Codemagic workflow](codemagic.yaml) runs analysis and tests only. The release builds use Flutter 3.47.7.
 
-```
-npx expo start
-```
+Build variables, fonts, splash screens and project structure are described in [docs/development.md](docs/development.md).
 
 ## Acknowledgements / Podziękowania
 
@@ -125,7 +110,7 @@ Member who took publishing under their name on the app stores. As well as contri
 Special thanks to all the people providing information about places we list in the app.
 
 Moreover, we would like to thank all the free and open-source developers for creating software and infrastructure allowing us to create this app.
-For third-party acknowledgments, see the appropriate section of the app or [here](public/licenses.md)
+For third-party acknowledgments, see the appropriate section of the app or [here](public/acknowledgements.md)
 
 **PL**
 
@@ -135,13 +120,13 @@ Członkowi, który użyczył swojego imienia w celu dystrybucji projektu. Oraz w
 Specjalne podziękowania wszystkim osobom, które przekazały informacje o miejscach wylistowanych w aplikacji.
 
 Dodatkowo chcielibyśmy podziękować całej społeczności wolnego i otwartego oprogramowania za tworzenie oprogramowania i infrastruktury umożliwiającej nam zrobienie tej aplikacji.
-Informacje komponentach tworzonych przez inne osoby można znaleźć w odpowiedniej sekcji aplikacji, bądź [tutaj](public/licenses.md)
+Informacje o komponentach tworzonych przez inne osoby można znaleźć w odpowiedniej sekcji aplikacji, bądź [tutaj](public/acknowledgements.md)
 
 ## Copyright
 
 **EN**
 
-Halal Mapa Polski — v0.1.0
+Halal Mapa Polski — v1.0.0
 Copyright © 2025-2026 Kolektyw Polskich Muzułmanów
 
 This program is free software: you can redistribute it and/or modify
@@ -157,28 +142,11 @@ General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program. If not, see https://www.gnu.org/licenses/.
 
-All original visual designs, layouts, branding elements, name "Halal Mapa Polski"
-and compositions presented in this app are copyrighted by © 2025-2026 Kolektyw Polskich
-Muzułmanów. They are not covered by the GPL license and may not be reused without
-permission from their rightful owner.
-
-Some visual materials within this app incorporate assets licensed from third-party
-providers such as Depositphotos. These materials have been modified and integrated
-into original derivative works created by Kolektyw Polskich Muzułmanów. Copyright
-in the original stock materials remains with their respective owners; copyright in
-the derivative compositions belongs to Kolektyw Polskich Muzułmanów.
-
-Certain design elements (such as icons, images, and templates) were sourced from
-Canva and are used under Canva’s Free Content License and/or Pro Content License,
-as applicable. These elements remain the intellectual property of their respective
-creators and licensors.
-
-This app uses Google Maps SDK for Android/iOS © Google LLC. Used under license. Google
-Maps data and imagery are subject to Google’s Terms of Service.
+See [Copyright](public/copyright.md) for details on the project’s visual identity and [Acknowledgements](public/acknowledgements.md) for third-party artwork, fonts, map data and software licences.
 
 **PL**
 
-Halal Mapa Polski — v0.1.0
+Halal Mapa Polski — v1.0.0
 Copyright © 2025-2026 Kolektyw Polskich Muzułmanów
 
 Ten program jest wolnym oprogramowaniem: możesz go rozprowadzać dalej i/lub modyfikować
@@ -192,24 +160,5 @@ Więcej szczegółów znajdziesz w Powszechnej Licencji Publicznej GNU.
 
 Kopia Powszechnej Licencji Publicznej GNU powinna być dołączona do tego programu.
 Jeśli nie, zobacz: https://www.gnu.org/licenses/
-        
-Wszystkie oryginalne projekty wizualne, układy, elementy brandingu, nazwa
-"Halal Mapa Polski" i kompozycje prezentowane w tej aplikacji są objęte prawami
-autorskimi © 2025-2026 Kolektyw Polskich Muzułmanów. Nie są one objęte Powszechną
-Licencją Publiczną GNU i nie mogą być wykorzystywane bez zgody właściciela.
 
-Niektóre materiały wizualne w tej aplikacji zawierają zasoby licencjonowane od
-zewnętrznych dostawców, takich jak Depositphotos. Materiały te zostały
-zmodyfikowane i zintegrowane z oryginalnymi dziełami pochodnymi stworzonymi przez
-Kolektyw Polskich Muzułmanów. Prawa autorskie do oryginalnych materiałów
-stockowych należą do ich odpowiednich właścicieli; prawa autorskie do kompozycji
-pochodnych należą do Kolektyw Polskich Muzułmanów.
-
-Niektóre elementy projektu (takie jak ikony, obrazy i szablony) pochodzą z serwisu
-Canva i są wykorzystywane na podstawie licencji Canva Free Content License i/lub
-licencji Pro Content License, w zależności od przypadku. Elementy te pozostają
-własnością intelektualną ich twórców i licencjodawców.
-
-Ta aplikacja wykożystuje Google Maps SDK for Android/iOS © Google LLC. Wykorzystywane
-na podstawie licencji. Dane i obrazy map Google podlegają Warunkom korzystania z
-usług Google.
+Informacje o identyfikacji wizualnej projektu znajdziesz w sekcji [Prawa autorskie](public/copyright.md), a informacje o grafikach, krojach pisma, danych mapowych i licencjach oprogramowania innych autorów w sekcji [Podziękowania](public/acknowledgements.md).

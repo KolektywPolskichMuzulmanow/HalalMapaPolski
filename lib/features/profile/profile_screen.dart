@@ -1,0 +1,112 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import 'package:halal_map_polskie/core/env/env.dart';
+import 'package:halal_map_polskie/core/links/external_link_launcher.dart';
+import 'package:halal_map_polskie/core/links/open_external_link.dart';
+import 'package:halal_map_polskie/core/theme/tokens.dart';
+import 'package:halal_map_polskie/features/auth/domain/onboarding_state.dart';
+import 'package:halal_map_polskie/features/auth/presentation/state/locale_notifier.dart';
+import 'package:halal_map_polskie/l10n/generated/app_localizations.dart';
+import 'package:halal_map_polskie/shared/widgets/back_header.dart';
+import 'package:halal_map_polskie/shared/widgets/group_card.dart';
+import 'package:halal_map_polskie/shared/widgets/setting_row.dart';
+
+import 'presentation/widgets/profile_footer.dart';
+
+/// Screen 1 — the guest Profile landing (004-profile-screen): minimal settings
+/// (Language / Qibla / Suggest / About / Privacy) on one scrollable page inside
+/// the 5-tab shell. No login/account UI, no Dark-mode row (FR-001..FR-007).
+class ProfileScreen extends ConsumerStatefulWidget {
+  const ProfileScreen({super.key});
+
+  @override
+  ConsumerState<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends ConsumerState<ProfileScreen> {
+  String _activeLanguageName(AppLocalizations l10n, AppLocale locale) {
+    return switch (locale) {
+      AppLocale.pl => l10n.languageNamePl,
+      AppLocale.en => l10n.languageNameEn,
+      AppLocale.ar => l10n.languageNameAr,
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final locale = ref.watch(localeNotifierProvider).locale;
+
+    return Scaffold(
+      extendBody: true,
+      body: DecoratedBox(
+        decoration: const BoxDecoration(
+          color: HmpColors.cream50,
+        ),
+        child: SafeArea(
+          bottom: false,
+          child: ListView(
+            padding: const EdgeInsets.only(top: 16, bottom: 104),
+            children: [
+              BackHeader(title: l10n.profileTitle, showBack: false),
+              const SizedBox(height: 18),
+              GroupCard(
+                sectionLabel: l10n.groupPreferences,
+                rows: [
+                  SettingRow(
+                    icon: Icons.language,
+                    label: l10n.rowLanguage,
+                    trailingValue: _activeLanguageName(l10n, locale),
+                    onTap: () => context.push('/profile/language'),
+                  ),
+                  SettingRow(
+                    icon: Icons.explore_outlined,
+                    label: l10n.rowQibla,
+                    onTap: () => context.push('/profile/qibla'),
+                  ),
+                ],
+              ),
+              const SizedBox(height: HmpSpacing.sectionGap),
+              GroupCard(
+                sectionLabel: l10n.groupCommunity,
+                rows: [
+                  SettingRow(
+                    icon: Icons.add_location_alt_outlined,
+                    label: l10n.rowSuggestPlace,
+                    sub: l10n.rowSuggestPlaceSub,
+                    trailing: SettingRowTrailing.external,
+                    accent: true,
+                    onTap: () =>
+                        openExternalLink(context, ref, Env.suggestFormUrl),
+                  ),
+                ],
+              ),
+              const SizedBox(height: HmpSpacing.sectionGap),
+              GroupCard(
+                sectionLabel: l10n.groupInfo,
+                rows: [
+                  SettingRow(
+                    icon: Icons.info_outline,
+                    label: l10n.rowAbout,
+                    trailingValue: 'v ${AppInfo.version}',
+                    onTap: () => context.push('/profile/about'),
+                  ),
+                  SettingRow(
+                    icon: Icons.shield_outlined,
+                    label: l10n.rowPrivacy,
+                    trailing: SettingRowTrailing.external,
+                    onTap: () => openExternalLink(context, ref, Env.privacyUrl),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 28),
+              ProfileFooter(secondLine: l10n.footerMission),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

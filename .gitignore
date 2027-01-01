@@ -1,37 +1,68 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+flutter_export_environment.sh
 
-# dependencies
-node_modules/
+# IDE
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
 
-# Expo
-.expo/
-dist/
-web-build/
-expo-env.d.ts
+# Local development files
+/.ai/
+/.ai_project_memory/
+/specs/
+.claude/
 
-# Native
-.kotlin/
-*.orig.*
-*.jks
+# iOS
+ios/Flutter/.last_build_id
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/flutter_export_environment.sh
+ios/Runner.xcworkspace/xcuserdata/
+ios/Runner.xcodeproj/xcuserdata/
+ios/Runner.xcodeproj/project.xcworkspace/xcuserdata/
+
+# Android
+android/.gradle/
+android/captures/
+android/local.properties
+android/key.properties
+android/app/release/
+
+# Generated localizations
+lib/l10n/generated/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Local secrets passed via --dart-define-from-file (e.g. MAP_TILES_KEY). Never commit.
+dart_define*.json
+!dart_define.example.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Android release signing (upload keystore + credentials). Never commit.
 *.p8
 *.p12
+*.pem
 *.key
 *.mobileprovision
+*.jks
+*.keystore
 
-# Metro
-.metro-health-check*
-
-# debug
-npm-debug.*
-yarn-debug.*
-yarn-error.*
-
-# macOS
-.DS_Store
-*.pem
-
-# local env files
-.env*.local
-
-# typescript
-*.tsbuildinfo
+*.aab
+*.apk
+*.ipa
