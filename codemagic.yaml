@@ -12,7 +12,7 @@ workflows:
     <<: *instance
     name: Analyze & Test
     environment:
-      flutter: stable
+      flutter: 3.47.7
     triggering:
       events:
         - pull_request
